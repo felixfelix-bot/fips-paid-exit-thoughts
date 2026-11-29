@@ -262,19 +262,47 @@ That is the framework's own verdict on using this list to decide who gets access
 
 ### And the traffic itself?
 
-The mechanism is in `netd`, and it is worth stating precisely because it explains
-why no app can fix this.
+![Why a hotspot packet can never enter the VPN: two disjoint ip rule namespaces](assets/netd-two-rule-tables.png)
 
-Android keeps two disjoint `ip rule` namespaces. Tethering installs
-`RULE_PRIORITY_TETHERING` (21000), matched on the **ingress interface** and
-pointing at the uplink's route table. `VpnService` rules sit at 24000/25000 and
-always match on **UID range + `iif lo`**. A packet arriving on `ap0` has
-`iif=ap0`, so it can never match a VPN rule: it hits 21000 first and leaves via
-the physical uplink, unencrypted.
+The figure is the whole argument, and it is worth walking through, because it
+explains why no app can fix this.
 
-`TetherController` only ever MASQUERADEs `intIface→extIface`, never `out tun0`.
-`UpstreamNetworkMonitor` explicitly excludes networks lacking
-`NET_CAPABILITY_NOT_VPN`. `Tethering.java` contains zero occurrences of "vpn".
+**Read the top row first.** The packet arrives from a customer on the hotspot with
+`iif = ap0` — it entered on the hotspot interface. And it has no uid: the kernel is
+*forwarding* it, not generating it on behalf of an app.
+
+**Now the rules, in priority order.** `netd` picks one rule by priority:
+
+- **21000 — `RULE_PRIORITY_TETHERING`.** Matches on `iif = ap0`, points at table
+  1002, the uplink.
+- **24000 — `RULE_PRIORITY_VPN_OUTPUT_TO_LOCAL`.** Matches on a uid range plus
+  `iif lo`, points at `tun0`.
+- **25000 — `RULE_PRIORITY_VPN_OVERRIDE_SYSTEM`.** Same shape, uid plus `iif lo`.
+
+Two independent reasons the packet goes to the uplink, and either alone is enough:
+
+1. It matches **21000 first**, so no VPN rule is ever reached.
+2. Even if it did reach them, a VPN rule requires `iif = lo` and a uid it can
+   name. This packet has `iif = ap0` and belongs to no uid — **it cannot match.**
+
+The two lower cards in the figure are the same decision made twice more, so this
+is not a single leaky rule:
+
+- `TetherController` only ever installs `MASQUERADE intIface → extIface`, **never
+  `intIface → tun0`.**
+- `UpstreamNetworkMonitor` selects a tethering upstream only from networks that
+  have `NET_CAPABILITY_NOT_VPN`. A VPN is excluded from being an upstream *by
+  construction*.
+
+That is why "routing around the VPN" is not an Android quirk — it is how the rule
+table is shaped, and a `VpnService` tunnel was always a policy on locally
+originated traffic. Forwarded traffic is the normal case; the VPN is the
+exception.
+
+And the bottom row is the practical answer: on a stock phone the working paths are
+**none**. Root/Shizuku works by exploiting the 20500–20900 gap *below* 21000. The
+"Allow clients to use VPN" toggle is a downstream OEM patch, absent on AOSP. Both
+require a device you do not control.
 
 Google closed the exact request — issuetracker **472139317**, *"Route
 tethered/hotspot traffic via system default route when VPN is active"* — as
