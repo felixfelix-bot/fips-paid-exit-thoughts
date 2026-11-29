@@ -19,7 +19,47 @@ access. Two variants were floated.
   something from it.
 
 The answer turned out to be: partly out of scope, partly impossible, and the
-impossible part is not where anyone expected it.
+impossible part is not where anyone expected it. Two of my own earlier claims
+were too generous and are corrected below — marked **Correction**.
+
+## Correction: paying needs a portal, and a phone cannot be one
+
+I wrote earlier that "scan a QR, paste a token" needs no app, and that a TollGate
+already accepts a raw Cashu token as `text/plain` to `POST :2121/`. Both are true
+*of the router*. They are not true of a phone, and the gap is the whole design.
+
+A captive portal is an interception: to show a payment page, the seller must be
+the customer's default gateway and must redirect the first HTTP/DNS request. On
+Android that is exactly the tethering→`VpnService` path the platform forbids (see
+below). So on a phone there is no portal to host. The payment has to happen
+**outside** the connection the customer has not yet paid for:
+
+- a QR on the seller's screen, scanned with the customer's own cellular data;
+- or a printed code / session URL.
+
+That is the pay leg only. Paying can need no app; **paying through a portal needs
+a router.**
+
+## Correction: fips2go is a buyer, not a seller
+
+I said Model A "works today, on a stock phone". It does — but I described the
+wrong party as the seller. Reading v0.14.0:
+
+- The phone runs a real node. The APK ships `lib/arm64-v8a/libfips_android.so`,
+  a pinned `fr34aky/fips@android-hooks` build, inside a `VpnService`.
+- **It refuses to be an exit itself.** `shim/src/exit.rs:377`:
+  `return Err("exit node npub: that is this phone's own npub".into());`
+- The exit half is a separate Linux Docker container (`exit-node/`) that needs
+  `ip6tnl` per client, nftables, NAT and a rootful netns.
+- And it never starts a hotspot: no `startLocalOnlyHotspot`, no
+  `startTethering`, no `TetheringManager`, no `SoftAp` anywhere in the tree.
+
+So the phone is the **customer**, and the seller is a box. "FIPS Hotspot" in the
+fips2go docs means the app *joins* an existing open SSID named `!FIPS` as a
+station — not that it creates one.
+
+This is the finding that reorganises the whole design: **the phone can buy, the
+phone cannot sell.**
 
 ## First, the thing that already works
 
@@ -76,6 +116,45 @@ fn admits(&self, proto: i32, src: &[u8; 16], inner: &[u8]) -> Verdict<()> {
 
 `by_v6` is keyed on 16-byte `fd…` addresses. Then, for IPv6, it requires
 `inner[8..24] == src[..]` — the packet's *inner source* must be the *outer source*.
+
+And that address is not something a client can claim. On the receive path the
+inner source is not read from the packet at all — it is **reconstructed from the
+authenticated session**:
+
+```rust
+// repos/fips-upstream/src/node/handlers/session.rs:678-687
+Ipv6Address::from_node_addr(src_addr)
+```
+
+`src_addr` is "an envelope field the sender chooses"
+(`session.rs:426-429`), and FIPS routes it "which nothing binds to the peer that
+sent it" (`core/src/proto/routing/core.rs:203-215`) — but the handshake does bind
+it. A peer's address claim is held as `Bond::Claimed(addr)` and accepted only if
+the completed Noise handshake's static key derives to that same address:
+
+```rust
+// repos/fips-upstream/core/src/proto/rekey/proof.rs:72-93
+Self::Claimed(addr) => done.remote.addr() == *addr,
+```
+
+And the address is derived from the key, so possessing the address *means*
+possessing the key:
+
+```
+node_addr = SHA-256(x-only pubkey)[0..16]        core/src/identity/node_addr.rs:12-46
+fd…       = 0xfd || node_addr[0..15]             core/src/identity/address.rs:38-43
+```
+
+**That is why a MAC cannot be substituted for a key: it is not a name you can be
+given, it is a hash of a secret you must hold.**
+
+There is one interesting laxity. The control socket will accept an arbitrary
+`fd…` string as a member — `address()` only checks that it parses as an IPv6
+literal starting `0xfd` (`src/main.rs:1260-1266`), and `member_list()` only checks
+duplicates and `MAX_MEMBERS = 32` (`:1268-1286`). So you *can* write a
+non-existent address into a member list. It is useless: admission is keyed on the
+outer source of an authenticated mesh packet, and no one can produce one for an
+address whose key they do not have.
 
 So admission is by address, and the address is proved by the mesh session. No
 login, no token for identity. A device with no key cannot pass, and no change to
@@ -183,15 +262,55 @@ That is the framework's own verdict on using this list to decide who gets access
 
 ### And the traffic itself?
 
-fips2go's `docs/features.md` is unambiguous:
+The mechanism is in `netd`, and it is worth stating precisely because it explains
+why no app can fix this.
+
+Android keeps two disjoint `ip rule` namespaces. Tethering installs
+`RULE_PRIORITY_TETHERING` (21000), matched on the **ingress interface** and
+pointing at the uplink's route table. `VpnService` rules sit at 24000/25000 and
+always match on **UID range + `iif lo`**. A packet arriving on `ap0` has
+`iif=ap0`, so it can never match a VPN rule: it hits 21000 first and leaves via
+the physical uplink, unencrypted.
+
+`TetherController` only ever MASQUERADEs `intIface→extIface`, never `out tun0`.
+`UpstreamNetworkMonitor` explicitly excludes networks lacking
+`NET_CAPABILITY_NOT_VPN`. `Tethering.java` contains zero occurrences of "vpn".
+
+Google closed the exact request — issuetracker **472139317**, *"Route
+tethered/hotspot traffic via system default route when VPN is active"* — as
+**Infeasible**, noting that root/ROMs prove it is technically possible but that it
+will not be supported.
+
+The working non-root path: none. The working root paths: `Mygod/VPNHotspot`
+(which exploits the 20500–20900 rule gap) and `magisk-vpn-tether`. The
+"Allow clients to use VPN" toggle some people remember is a **downstream OEM
+patch** (`TETHERING_ALLOW_VPN_UPSTREAMS`) on LineageOS/Samsung/Calyx — absent on
+Pixel, AOSP and GrapheneOS. So a phone that offers it is the exception, and you
+cannot ship against it.
+
+fips2go's `docs/features.md` says the same from the app side:
 
 > "Android gives an app no way to route a tethered client's traffic into the
 > tunnel: the kernel forwards it, no app owns it, and tethering never uses a VPN
 > as its upstream."
 
-From its `CLAUDE.md`, with the mechanism: *"tethered traffic is kernel-forwarded
-with no UID, netd's VPN rule matches `iif lo uidrange` only."* No UID means no
-per-app routing rule can match it. This is why VPNHotspot needed Shizuku.
+### Can the app at least start the hotspot?
+
+No. `startLocalOnlyHotspot` gives no internet *by design* and dies with the
+requesting process (`ERROR_INCOMPATIBLE_MODE` unless foreground, killed on
+requestor death). `TetheringManager.startTethering` requires `TETHER_PRIVILEGED`,
+a signature|privileged permission. `setWifiApEnabled` is `@hide` and removed.
+There is no non-privileged way to turn a phone into a hotspot programmatically.
+
+iOS is worse. Apple DTS is explicit on the same question:
+
+> "you are connecting via a personal hotspot interface… and are not able to
+> reach the tun1 interface directly" — and *"An iPhone is not meant to be used as
+> a Proxy Server."*
+
+There is no API to even enable Personal Hotspot. `NEHotspotConfiguration` only
+joins networks; `NEHotspotHelper` is join-side captive-portal auth behind an
+Apple-granted entitlement.
 
 ### So: is Model B ruled out?
 
@@ -202,9 +321,17 @@ per-app routing rule can match it. This is why VPNHotspot needed Shizuku.
 | A device that owns its forwarding path (router-class) | Buildable — this is what `fips-exitd` was written for. |
 
 The blocker is neither the daemon nor an API gap that better code would close. It
-is that **Android does not let an app own forwarded traffic**, and the one list
-that names the clients is a system API the framework itself says is unfit for
-security decisions.
+is that **Android does not let an app own forwarded traffic** — Google has ruled
+this out as Infeasible — and the one list that names the clients is a system API
+the framework itself says is unfit for security decisions.
+
+There is a second, independent reason, and it survives the first one being
+"fixed" by root. **MACs are the wrong identifier.** Android 10+ randomises the MAC
+per SSID, and iOS uses a Private Wi-Fi Address by default, so the same customer
+presents a *new* MAC on reconnect. A design that keys access on a MAC hands out a
+fresh identity every time the customer rejoins — which is why the "small frequent
+payments, top up rather than hold a balance" instinct was right, but for a reason
+that makes the identifier useless as an account key rather than merely weak.
 
 ## The two payment ideas that came up
 
@@ -232,24 +359,36 @@ splits, no reissue. Not weak — unsafe.
 
 ## What I would build
 
-1. **The QR + Cashu token path is the no-prerequisite answer, and it already
-   exists.** Make it the default. It needs no app, no key, no mesh.
+The experiments changed this. The minimum shippable architecture is **three
+tiers**, not two, and the phone is at the bottom of it:
+
+```
+   customer                    seller                      upstream
+   ────────                    ──────                      ────────
+   pay:  QR / browser  ──►     OpenWrt / Linux box  ──►    paid FIPS exit
+   route: fips2go       ──►    + gateway + meter           (or internet)
+
+   the phone: ordinary hotspot + uplink. Not the gate.
+```
+
+1. **The QR + Cashu-token pay leg is the no-prerequisite answer** — but it needs
+   something other than a phone to serve the portal. A router already does.
 2. **Publish the kind-10021 advert to relays.** It is built and signed and never
    sent. That is the difference between "a gate you must already be inside" and
    "a gate you can find."
-3. **For routed access, require FIPS — and make that acceptable.** Model A works
-   today on a stock phone via mDNS over the hotspot. The hard part is
-   distribution, not engineering: Android can sideload an APK from the portal, iOS
-   cannot. A small free allowance before payment is what makes the download
-   possible at all.
-4. **For keyless customers, put the meter where the forwarding happens.** A
-   router-class device, or a phone whose OS actually grants the app that path.
+3. **For routed access, require FIPS — and put the gate on the box.** Model A
+   works, but the seller must be a device that owns its kernel. The customer
+   installs fips2go; the seller runs `fips-exitd` and `fips-gateway`. The hard
+   part is distribution, not engineering: Android can sideload from a portal, iOS
+   cannot.
+4. **If the seller genuinely wants to be a phone**, then the product is not
+   "a gate on a phone" — it is "a phone that pays a gate." That is a real product,
+   and fips2go already is it.
 
 The uncomfortable finding is that the two halves of the original idea pull in
 opposite directions: the valve needs to own the packets, and a phone app is
-precisely the thing Android forbids from owning them. The way out is not to fight
-that — it is to let the *customer* be a peer (Model A), or to put the valve on a
-device that genuinely owns the network (router-class Model B).
+precisely the thing every mobile OS forbids from owning them. The way out is not
+to fight that — it is to accept **the phone can buy, and only a box can sell.**
 
 ## The one that got routed around the VPN
 
@@ -315,48 +454,57 @@ route distribution. A device that owns its kernel can run `fips-gateway` *and*
 
 ## Questions for fr34aky
 
-These came out of reading the code, and I would rather ask than assume.
+These came out of reading the code, and I would rather ask than assume. Some have
+changed since the experiments — I have marked where an earlier framing turned out
+to be wrong.
 
-1. **`fips-gateway` as the Model B answer.** The outbound gateway masquerades LAN
-   clients onto `fips0` under the gateway's own identity, so a paid exit would see
-   one peer and could be metered by an account keyed to the gateway. Is that the
-   intended path for "sell access to clients that do not run FIPS"? If so, is
-   there a reason not to put `fips-gateway` and `fips-exitd` on the same box and
-   let the gateway's account be the seller's only mesh identity?
+1. **Is `fips2go` deliberately buy-only, and is that a permanent boundary?**
+   `shim/src/exit.rs:377` refuses with *"exit node npub: that is this phone's own
+   npub"*, and `exit-node/` is a Linux container needing `ip6tnl`, nftables and a
+   rootful netns. I read that as a considered decision rather than an unfinished
+   corner. Was there a `VpnService`-fd path you tried and abandoned, or is a phone
+   simply never the seller in your model?
 
-2. **Does the exit care that it is metering a gateway rather than a person?**
-   `admits()` checks `inner source == outer source`, which holds for masqueraded
-   traffic because the gateway *is* the outer source. So per-customer metering has
-   to happen at the gateway, not the exit. Is that the split you intended, or did
-   you have a per-member idea the exit was supposed to enforce?
+2. **`fips-gateway` as the keyless path.** It masquerades LAN clients onto `fips0`
+   under the gateway's own identity, and the design doc says plainly *"There is no
+   per-client authentication; access restriction is a network-level concern."* Is
+   that the intended way to sell access to clients without FIPS — gateway account
+   pays, per-customer accounting is the LAN owner's problem? And is
+   `CAP_NET_ADMIN` genuinely unavoidable, or is there a userspace mode I missed?
 
-3. **A phone-side exit at all.** Given `fips-exitd` binds raw sockets, opens
-   `/dev/net/tun` by interface *name*, and keeps accounts only in memory — is a
-   `VpnService`-fd variant something you would take a PR for, or is the phone
-   meant to be a client only and the exit always a box? If the former, would
-   `--tun-fd` plus a persistent ledger be acceptable, or does that break the
-   daemon's "one dependency, root, no payments" rule?
+3. **Where should per-customer metering live?** Given (2), the exit cannot
+   distinguish two customers behind one gateway — the masquerade makes them
+   identical, and that is by design. So either the meter is at the gateway, or
+   there is a per-member idea the exit was supposed to enforce that the masquerade
+   forecloses. Which do you intend?
 
-4. **Hotspot discovery in fips2go.** The README says a tethered device running
-   fips is found over the hotspot LAN by mDNS, and that it was device-verified.
-   Does that work with the app's own hotspot *and* the OS hotspot, and does the
-   mDNS advert survive when the phone's uplink is cellular only? We would be
-   relying on exactly this for Model A.
+4. **Hotspot discovery in fips2go, for the customer side.** The README says a
+   tethered device running fips is found over the hotspot LAN by mDNS and that it
+   was device-verified on 0.6.0. Does that work when the phone's uplink is cellular
+   only, and does it survive the app being backgrounded? We would be relying on
+   exactly this for the customer's first contact.
 
-5. **Distribution.** For a customer to be routed they must already run fips, and
-   on iOS there is no sideloading path from a captive portal. Do you see iOS as
-   app-store-only indefinitely, or is there a TestFlight/enterprise route you
-   would consider for a venue deployment?
+5. **Distribution.** For a customer to be routed they must run fips, and on iOS
+   there is no sideloading path from a captive portal — and no portal at all if the
+   seller is a phone. Do you see iOS as app-store-only indefinitely, or is there a
+   TestFlight/enterprise route you would consider for a venue deployment?
 
 6. **The advert.** `fips-exit` publishes its kind-30078 advert with a 3-hour TTL,
-   republished hourly. TollGate builds a kind-10021 advert and never publishes it
-   at all. Would you want TollGate-gated exits to announce through your relay
-   list, and would "behind a TollGate gate" be an `access` word distinct from
-   `paid`? Your note that a TollGate-gated exit must *not* say `paid` is the thing
-   I want to get right — otherwise fips2go buyers land on a shop that is not
-   there.
+   republished hourly. TollGate builds a kind-10021 advert and never publishes it.
+   Would you want TollGate-gated exits announcing through your relay list, and
+   would "behind a TollGate gate" be an `access` word distinct from `paid`? Your
+   note that a TollGate-gated exit must *not* say `paid` is the thing I want to get
+   right — otherwise fips2go buyers land on a shop that is not there.
 
-7. **One dependency.** If the per-customer meter should live in the exit rather
-   than the gateway, is there appetite for that given the daemon's rule of one
-   dependency and no payment knowledge — or is "the gate decides, the exit
-   applies" a line you want held even when the gate is on the same box?
+7. **Accounts are memory-only, and Android has no systemd.** On Linux, a restart
+   is recovered within ~2 s by payd's epoch-diff re-`put`. On a phone there is no
+   restart policy, no `/run`, and Doze reaps both processes. If the seller is
+   always a box, this is moot — but if you have ever considered the phone as a
+   seller, what is your answer to a customer whose access silently stops? I would
+   want a persisted snapshot and a visible "tunnel down" signal, not silent
+   fail-closed.
+
+8. **The daemon's one-dependency rule.** If the per-customer meter belongs at the
+   gateway rather than the exit, is that a split you want held even when both run
+   on the same box — "the gate decides, the exit applies" — or is co-location
+   permission to let the exit know about money?
