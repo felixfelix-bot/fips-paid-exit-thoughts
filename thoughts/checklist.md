@@ -34,6 +34,26 @@ the tasks first is how you build the wrong thing twice.
   - **One fork remains open, see §0.5** — a *keyless* customer cannot be billed by an
     exit that cannot see them, so the router either becomes a payment system itself or
     serves them sponsored. Only the client-knows-only-IP case is affected.
+
+  **What the decision buys, checked in the code.** TollGate already has the shape:
+  `src/upstream_session_manager/` holds `UpstreamTollgate`, `UpstreamSessionManagerInterface`,
+  `ProofForwarderTarget.ForwardFirstProof(token)`, `UsageTrackerInterface` and a
+  `TollGateProber` — an upstream that is probed, negotiated with, paid, metered and
+  renewed. A reseller buys from upstream and sells downstream already; **only the
+  upstream *kind* is missing**, so this is a second provider behind an existing seam,
+  not a new subsystem.
+
+  Two things that seam does **not** give us, and they must not be assumed:
+
+  - **The existing "reseller mode" is a different feature.** `ResellerMode` in
+    `wireless_gateway_manager` buys upstream **Wi-Fi** from another TollGate's captive
+    portal (`HandleGatewayConnected(interface, mac, gatewayIP)`, portal login, saved
+    backup). An exit is not a portal on a scanned SSID: it has no BSSID, no portal page
+    and no MAC to key on. It is a new upstream provider, not a config flag.
+  - **A router buying metered access still has to bill its own customers.** Whether the
+    upstream is a portal or a fips exit, the router must know who bought what — so §3's
+    client accounting is required under *both* answers to the §0.1 question, and is the
+    one item this decision does not shrink.
 - ❓ **How the gate learns the customer's identity.** Under A the customer *is* a key
   and `selling-access.md` says a device "is put in by nobody but itself: it asks,
   from its own address" — so the gate listens rather than guesses. Whether fips2go
@@ -109,6 +129,7 @@ The most work, and the only mode that reaches a device which speaks nothing but 
 | `fips-gateway` (DNAT/SNAT to the mesh) | ✅ | exists in fips, needs `CAP_NET_ADMIN` + nftables — router-only by construction |
 | **downstream accounting** (who bought what, used how much) | ⬜ | **the real work.** The exit collects upstream, but it cannot see a C client, so the router's own ledger lands entirely in TollGate |
 | upstream supply: router buys a package at the exit | ⬜ | no new accounting — the ordinary fips-exit-pay client path. Proves the reseller model |
+| **a fips-exit provider behind `upstream_session_manager`** | ⬜ | the code change the decision implies. The seam exists (`UpstreamSessionManagerInterface`, `ProofForwarderTarget`, `UsageTrackerInterface`, `TollGateProber`); what is missing is an upstream *kind* that speaks to an exit instead of to a portal. **Not** a `ResellerMode` flag — that path scans SSIDs and logs into a portal page, and an exit has neither |
 | billing keyless customers at a reseller | ❓ | §0.5. Either the router becomes a payment system, or they are served sponsored |
 | per-client sessions that survive restart | 🟡 | TollGate keeps sessions in memory; restart loses metering |
 | C-open variant (sponsored hotspot) | ⬜ | no billing at all — everybody on the LAN gets out. Nearly free, and a separate product |
@@ -320,7 +341,8 @@ cross-device discovery path. We hold both sides — the ESP32 repo and the route
 
 ## 7 · Suggested order
 
-1. **§0.1** — who collects. Nothing else is safe to build first.
+1. ✅ **§0.1 — who collects.** Settled: the exit collects, the router resells. Nothing
+   downstream is blocked on it any more; §0.5 is the one fork it left open.
 2. **gate client against a real daemon** — the biggest test gap, and we own the
    bench. Evidence before code.
 3. **§4.1 opt-in discovery** — small, useful, merges in our repo, needs none of the
