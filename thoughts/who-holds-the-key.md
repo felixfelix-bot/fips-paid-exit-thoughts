@@ -153,9 +153,15 @@ A npub is the bech32 form of a node's secp256k1 x-only key. `NodeAddr::from_pubk
 `SHA-256(pubkey)[..16]` — one-way, no salt, no per-host input. So a npub is a stable
 long-term identity, and it gives you three things this design needs:
 
-- **`pubkeys = [B]` is a npub.** The spend condition names the transporter by key. No
-  PKI, no account system. FIPS nodes already prove control of these keys in the Noise
-  handshake, so the binding is free.
+- **`pubkeys = [B]` is a npub in form, not in bytes.** The spend condition names the
+  transporter by key, and FIPS nodes already prove control of those keys in the Noise
+  handshake — but NUT-11 needs the **33-byte compressed** pubkey, and an x-only npub does
+  not carry the parity bit. Nutshell rejects an x-only lock as a malformed compressed key
+  (measured, `0003-payer-binding.md`, Exp F). So "the binding is free" is one sign bit too
+  generous: either B derives its compressed key from its own secret, or it publishes the
+  compressed key with a Schnorr signature over a message binding both forms — otherwise C
+  has no way to tell B's real key from one C cannot spend, and a sender embedding a key it
+  controls could build a lock B can never claim and then take the refund.
 - **Attribution at the exit.** The overlay source address is the client's key hash. B
   knows who is paying without being told.
 - **A receipt both sides can sign**, under identities the network already authenticated.
