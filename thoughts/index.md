@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: Five notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, and what is left to build.
+description: Six notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
 status: ""
 date: 2026-11-30
 ---
@@ -73,6 +73,17 @@ the register of what turning it on costs and an acceptance test that proves it w
 
 *Start here if you are wondering what to do next.*
 
+### [What we should claim, and what we should leave alone](contributing.html)
+
+The build list sorted by *who can finish each item* rather than by size. Most of it is
+not ours: the exit daemon moved three releases in a day, the OpenWrt client is days
+away, and rebuilding either would produce a second half-working copy. What is ours is
+the part only we can do — a real `fips-exitd` on a bench router to test our own client
+against, a measured hardware matrix, and an advert publisher in a repo we can merge.
+Ends with four things to do this week that need nobody's permission.
+
+*A short note, and the only one that is mostly a plan.*
+
 ## What is settled, and what is not
 
 | Question | State |
@@ -81,7 +92,7 @@ the register of what turning it on costs and an acceptance test that proves it w
 | Can a phone serve a captive portal? | **No.** Redirecting the first HTTP/DNS request needs the phone to be the default gateway — the path Android forbids. |
 | **Can a phone sell at all?** | **Yes, under A** — to customers who also run fips. It cannot host a portal, which is a narrower limit than "cannot sell". |
 | Can a phone-owning app meter hotspot customers? | **No**, for any app — Google closed the request as **Infeasible**. Root or a router only. |
-| Can `fips2go` be the exit its customers need? | **Not today.** It refuses its own npub (`shim/src/exit.rs:377`), ships no hotspot code, and its exit half is a Linux container. That is a product decision, not a platform wall. |
+| Can `fips2go` be the exit its customers need? | **Not today** — it has no exit role and no forwarding path. But nothing refuses it: `shim/src/exit.rs:329` only stops a client picking its **own** npub as its exit. Missing feature, not a platform wall. |
 | Can a keyless customer be routed through a paid exit? | Not through `fips-exitd`. Member addresses are `0xfd‖SHA-256(pubkey)`, so possessing the address *is* possessing the key. |
 | Does fips have a relay for keyless clients? | **Yes** — `fips-gateway`, masquerading LAN clients under its own identity. Needs `CAP_NET_ADMIN`, so router only. |
 | Can an ESP32 sell? | **Yes** — it is a complete portal gate: AP, captive portal, Cashu, NAPT. It just can never be a fips peer. |

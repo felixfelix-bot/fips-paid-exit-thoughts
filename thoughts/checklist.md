@@ -64,13 +64,17 @@ missing branch.
 
 | Item | Status | Notes |
 |---|---|---|
-| phone refuses to be its own exit | ❌ | `shim/src/exit.rs:377`: "exit node npub: that is this phone's own npub" |
+| fips2go has no exit role | ⬜ | not a refusal. `shim/src/exit.rs:329` only stops a client selecting **its own** npub as its exit (loop prevention). No exit implementation and no forwarding path exist in the app |
 | `fips-exitd` on Android | ⬜ | needs raw sockets on `fips0` and a TUN by name; an app has neither |
 | phone finds another phone's exit by mDNS | 🟡 | freaky: "should be working already when mDNS is enabled on the SSIDs" — **not verified** |
 | phase plan for phone-as-exit | ⬜ | ask him; there is no design doc |
 
 **Depends on §0 item 2** — even if the phone were an exit, the buyer still has to be
 seated, and that path is unverified.
+
+**Note:** the exit role itself is not blocked by Android. A phone's own traffic passes
+through the VPN interface normally, so a phone serving a *fips* customer is an app that
+terminates and forwards. What is missing is the implementation.
 
 ## 3 · C — client knows only IP
 
@@ -84,6 +88,7 @@ The most work, and the only mode that reaches a device which speaks nothing but 
 | per-client sessions that survive restart | 🟡 | TollGate keeps sessions in memory; restart loses metering |
 | C-open variant (sponsored hotspot) | ⬜ | no billing at all — everybody on the LAN gets out. Nearly free, and a separate product |
 | ESP32 as a C client | ✅ | it is already a complete classic-portal gate on its own |
+| ESP32 as a seller or gateway | ⬜ | firmware only: `esp_netif` NAPT + DHCP + portal are ordinary ESP-IDF. The chip is the router, so no netfilter is involved |
 
 ## 4 · Discovery — and the opt-in relay feature
 
@@ -157,6 +162,8 @@ advert must say only what they configured — nothing inferred.
 
 ## 6 · Who should do it, and why
 
+*Expanded into its own note: [What we should claim, and what we should leave alone](contributing.html).*
+
 The useful question is not "what is left" but "what is ours". Three things decide it:
 **who owns the code**, **who can test it**, and **who can merge it**.
 
@@ -177,8 +184,14 @@ The useful question is not "what is left" but "what is ours". Three things decid
 
 Our unique asset is not code, it is the ability to say *"this works on a real
 router"*. We have merge rights to `tollgate-module-basic-go` and
-`tollgate-installer`, a labgrid bench of OpenWrt routers, and
+`tollgate-installer`, a labgrid bench of OpenWrt routers wired into the fleet, and
 `physical-router-test-automation` to drive them.
+
+Three venues, which matters for scheduling: a **physical router** on the bench, a
+**local QEMU VM** (about two minutes to iterate), and a **cloud venue** for
+fire-and-forget runs. All three support a **fakewallet mint**, so the payment path can
+be proven with free tokens and the real money swapped in afterwards — the difference
+between a test that runs nightly and one that runs when someone has coins.
 
 - **gate client ⇄ a real `fips-exitd`** (🟡→): the client exists but has **only ever
   run against a fake daemon**. That is the largest untested seam in the whole design,
