@@ -65,6 +65,37 @@ So in the three-party case the exchange does what was asked: **C cannot decrypt 
 pays, and B cannot be paid without the key becoming public.** Both directions, from the
 same act.
 
+## The exact theorem, pinned
+
+The previous notes used the fair-exchange literature loosely. Here is the specific result,
+because "it is impossible" is a claim that should carry a citation or not be made.
+
+**Pagnia and Gärtner's Theorem 2**: *"There exists no asynchronous strong fair exchange
+protocol tolerant against misbehaving nodes."* The conditions are the whole content of it:
+asynchronous message passing, parties that may crash or stop, **strong** fairness (resolved
+inside the protocol, no external dispute), and no trusted third party. Under those
+assumptions the result is a reduction to consensus, which FLP already forbids.
+
+Two things follow that matter here.
+
+- **The conditions are escapable, and this design escapes one of them.** The construction
+  above is not claimed to be *strongly* fair. It is fair up to a bounded loss with an
+  ordering, which is the weaker thing the literature permits. Saying "impossible" without
+  the conditions hides the escape hatch that makes the design worth building.
+- **Gradual release does not rescue it either.** Pagnia and Gärtner again: with an
+  all-or-nothing item there is a point after which one more bit makes the other side's item
+  useful, and a party that stops there has full advantage. Their remedy is to make each
+  stop cost the stopper comparably — which is the bounded-loss shape, not fairness.
+
+And for the case where delivery is supposed to be *atomic* rather than bounded, **Herlihy's
+Theorem 3.5** is the sharper tool: a swap protocol is atomic **if and only if** the graph of
+obligations is strongly connected — and the paper says explicitly that the model assumes
+every transfer is recorded on some ledger. Delivery of a ciphertext to a recipient is not on
+a ledger, and cannot be made so. So the reason bytes-on-payment is impossible is not
+timidity: **off-chain delivery removes the edge the atomicity theorem needs.** Key-on-payment
+works because the key moves on the ledger; bytes-on-payment does not, and no tag combination
+changes that.
+
 ## The hole the tags cannot close
 
 Here is what survives, stated as plainly as I can.
@@ -128,6 +159,18 @@ Measured on a live mint today, `mint.minibits.cash`: `7, 11, 14, 17, 19, 20` all
 advertised as supported. So the construction is runnable on real infrastructure, not
 just in theory.
 
+And it is not one mint's habit. Both reference implementations enforce NUT-11 and NUT-14 at
+the transaction level, **store the witness in the spent-proof record**, and return it from
+`/v1/checkstate` — Nutshell since at least 0.22.1 (`cashu/core/nuts/nuts.py`,
+`BOOLEAN_SUPPORTED_NUTS`) and CDK in `nut14/mod.rs`. Neither needs an operator setting:
+both advertise `11` and `14` unconditionally, with a bare `supported`, so there is no
+configuration in which the check passes and the enforcement is absent. That is the one
+place where a design like this can be lucky, and it is.
+
+It also confirms the earlier warning was right to be sharp: because support is a bare
+boolean with no per-NUT fields, an `info` response tells you a mint *claims* the condition,
+not that its enforcement is correct. The probe still has to be a real locked spend.
+
 ## The deepest constraint is in the transport, not the mint
 
 All of the above is about gating *a secret*. It says nothing about whether bytes arrived,
@@ -149,9 +192,20 @@ either party could point a mint at.
 
 They matter more than I first said, and in a specific way.
 
-A npub is the bech32 form of a node's secp256k1 x-only key. `NodeAddr::from_pubkey` is
-`SHA-256(pubkey)[..16]` — one-way, no salt, no per-host input. So a npub is a stable
-long-term identity, and it gives you three things this design needs:
+The identity is a Nostr keypair, verbatim — `core/src/identity/README.md` says "A node's
+identity is a Nostr secp256k1 keypair." An npub is bech32 over the 32-byte x-only public key,
+and there is **no HD derivation anywhere in the tree**: the nsec *is* the secret. That is
+good for this design, because a key that is a key is a key in both places.
+
+It also means **the daemon can already produce BIP-340 Schnorr signatures over arbitrary
+bytes** — `Identity::sign` in `core/src/identity/local.rs`. Cashu's P2PK and HTLC paths want
+exactly that primitive over exactly that curve. But no CLI, control-socket field, or native
+API exposes it today, so "sign the manifest with your npub" is a small addition inside the
+daemon, not a call a sidecar can make. Worth saying plainly, because it is the difference
+between a weekend and a fork.
+
+`NodeAddr::from_pubkey` is `SHA-256(pubkey)[..16]` — one-way, no salt, no per-host input. So a
+npub is a stable long-term identity, and it gives you three things this design needs:
 
 - **`pubkeys = [B]` is a npub in form, not in bytes.** The spend condition names the
   transporter by key, and FIPS nodes already prove control of those keys in the Noise
