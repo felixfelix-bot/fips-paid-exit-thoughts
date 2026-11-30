@@ -43,55 +43,11 @@ the tasks first is how you build the wrong thing twice.
   phone run `fips-exitd` itself — which would make it B, not A — or does it broker to
   a separate exit? The prose in these notes says a phone sells under A; the mechanism
   is not written down anywhere.
-- ❓ **Is `fips-exit-pay` a TollGate, or a TollGate-shaped thing?** See §0.1 below.
-  This decides whether "reuse the shop" is a day of wiring or a rewrite.
-
-### 0.1 · `fips-exit-pay` against the TollGate specification
-
-The observation that prompted this: **`fips-exit-pay` already looks like a complete
-TollGate** — it sells packages, takes Lightning, on-chain and Cashu, mints a Spilman
-channel for pay-as-you-go, meters what each buyer uses and stops carrying when it runs
-out. Functionally that is the whole product.
-
-The TollGate spec, though, is a set of *interfaces*, not a feature list. It lives in
-[`OpenTollGate/tollgate`](https://github.com/OpenTollGate/tollgate) as layers:
-
-| Spec | Covers |
-|---|---|
-| **TIP-01** | Nostr events: **kind 10021** advert (metric, step_size, min_steps, tips), **kind 1022** session, **kind 21023** notice |
-| **TIP-02** | per-mint pricing inside the advert |
-| **HTTP-01** | `POST /` with the token in the body → a `1022` session; `GET /` → a `10021` advert, on port 2121 |
-| HTTP-02 / 03, NOSTR-01, WIFI-01 | the other transport and negotiation layers |
-
-Against that, `fips-exit-pay` today has **different event vocabulary and no HTTP
-surface**: its advert is kind 30078 `d=fips-exit` with `access=paid`, its sessions are
-its own objects, and its control plane is a Unix socket. A client that implements the
-TollGate spec — a captive portal, a browser, an ESP32 — cannot pay it, not because the
-shop is missing but because `POST :2121/` does not exist.
-
-**So the honest framing is: same function, different protocol layers.** Which makes
-this a specification question, and the spec says as much about itself — *"designed to
-work across any combination of physical media and negotiation interfaces"*. The fips
-mesh is a legitimate third transport the spec does not yet describe.
-
-**The task, as two options that need a decision**
-
-- ⬜ **Compare, don't assume.** Produce a field-by-field diff: `fips-exit-pay`'s actual
-  behaviour against TIP-01, TIP-02 and HTTP-01. Every row is one of: *matches*,
-  *differs but equivalent*, *missing*, or *the spec has no equivalent*. This is the
-  document that settles the question — the claims below are a hypothesis from reading
-  both, not the diff.
-- ⬜ **Option 1 — extend the spec.** Add a fips transport/discovery profile: kind 30078
-  `d=fips-exit` recognised alongside 10021, session mapping defined, and the mesh
-  named as a transport layer. Bigger, but it is honest about the third transport.
-- ⬜ **Option 2 — adapt `fips-exit-pay`.** Publish a 10021 advert beside its own, and
-  accept `POST /` so TollGate clients can reach it. Smaller, but adds a second
-  interface to a system that already works, and the mesh semantics are still outside
-  the spec.
-
-**What the comparison must not do:** call it "not a TollGate". It is one in function.
-The gap is *which interfaces it speaks*, and a spec that cannot describe a working
-implementation is a spec with a hole in it — not an implementation with a defect.
+- ❓ **Is `fips-exit-pay` a TollGate, or a TollGate-shaped thing?** Answered as a
+  four-layer comparison in [Pay service vs protocol](pay-vs-spec.html): yes as a
+  product, no as a protocol. It is ahead of TollGate on continuous payment (Cashu
+  channels) and behind on serving a keyless customer. The follow-on work is an
+  interoperability task list, not a merge — tracked in §4.2.
 
 ---
 
