@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: "Ten notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it."
+description: Seven notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
 status: ""
 date: 2026-11-30
 ---
@@ -109,28 +109,16 @@ Pagnia–Gärtner, applied to a link that might be LoRa.
 
 *One table. Read this before designing an escrow.*
 
-### [The recipient already has the key](the-recipient-already-has-the-key.html)
+### [Who holds the key? The three-party case](who-holds-the-key.html)
 
-The requirement "the recipient can only decrypt if delivery was paid" cannot be built
-as written, and the reason is a contradiction rather than a missing primitive:
-decryption is not scarce. Works through the only four places a key can live — the
-recipient's, the transporter's, the sender's, a third party's — and shows that each
-answer moves the problem rather than solving it. Ends with the honest restatement that
-*is* achievable, and names the two things the design must admit or it is dishonest.
+The two-party version of atomic pay-on-delivery is genuinely impossible, and three
+independent reviews said so with the spec open. The three-party version is not — because
+the party who funds and the party who spends can be different people. Works the
+construction end to end, states the one hole the tags cannot close (the transporter holds
+the key before delivery), and locates the real impossibility: FIPS mesh is *"best-effort
+delivery. No acknowledgment, no retransmission"* — there is no delivery fact to bind to.
 
-*One note, and it is mostly an argument. Read it before the next one.*
-
-### [Key for coin](key-for-coin.html)
-
-The half that can be built. Split the payload into an inner layer encrypted to the
-recipient and an outer layer encrypted under a throwaway key; put that key's hash in a
-NUT-14 lock; and let the transporter's own claim publish the key. Adds the piece that
-makes verification possible — a sender-signed manifest binding payload hash, key hash,
-price and link identity — so the recipient can check what arrived without trusting the
-transporter. Includes the exact sequence, every cheat it does and does not stop, and
-what FIPS npubs do and do not buy you.
-
-*Ten-row cheat table. The one to read if you want to build something.*
+*The follow-up to the HTLC note. Read with it.*
 
 ## What is settled, and what is not
 
@@ -147,8 +135,6 @@ what FIPS npubs do and do not buy you.
 | Is a MAC a usable account key? | **No.** Android 10+ and iOS randomise it per SSID, so a customer arrives with a new identity on every reconnect. |
 | Is mining-for-access viable? | **No.** A phone yields ~0.0015 sat/hour; a 1,000-sat pass is ~76 years of hashing. |
 | Can a secret be derived from the MAC? | **No.** It is broadcast in cleartext, has 2^24 bits of real entropy, and the gate could spend it. |
-| Can decryption be gated on payment? | **Not as stated.** Decryption is not scarce and a key copies for free. It can be gated as *access to a key*, and only if the sender holds that key — see *Key for coin*. |
-| Can the transporter be paid only on delivery? | **Only by the recipient's acknowledgement, or by its own claim publishing the key.** Both are public-or-signed events; neither is provable to a third party. |
 
 ## Where to start
 
@@ -156,5 +142,3 @@ what FIPS npubs do and do not buy you.
 - **Want to know why the obvious plan failed?** *Selling Wi-Fi from a phone*.
 - **Want to build something?** *What still needs to be built*, and pick a 🟡.
 - **Want the argument that took longest?** *Same letters, different questions*.
-- **Want to know whether payment can be made atomic with delivery?** *The recipient
-  already has the key*, then *Key for coin*.
