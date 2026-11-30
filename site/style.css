@@ -253,6 +253,18 @@ img {
   background: var(--surface);
 }
 
+/* Diagrams are rendered at 2x for print and are dense. Given a 760px column they
+   lose their labels, so let figure blocks break out of the reading measure on
+   wide screens. Pandoc emits <figure><img>, not <p><img>. */
+@media (min-width: 1180px) {
+  main figure {
+    width: min(94vw, 1240px);
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 /* tables */
 table {
   width: 100%;

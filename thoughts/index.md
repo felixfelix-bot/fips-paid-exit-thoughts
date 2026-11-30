@@ -25,7 +25,14 @@ Android then closes the alternative: an app cannot own forwarded hotspot traffic
 and the one API that names tethered clients is one the framework itself says not
 to use for security decisions.
 
-*Code: [`fips-exit`](https://github.com/fr34aky/fips-exit) · [`fips`](https://github.com/fr34aky/fips) · [`fips2go`](https://github.com/fr34aky/fips2go) · [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go)*
+### [Interoperability: who can sell to whom](interoperability.html)
+
+The four quadrants — which pairs of devices can sell and buy, under which model —
+plus the three discovery channels and the reason they are not interchangeable.
+Where the seller owns a kernel, both A and B are reachable; where the seller is a
+phone, only A is, and only once a phone can be an exit. **Four figures.**
+
+*Code: [`fips`](https://github.com/jmcorgan/fips) · [`fips-exit`](https://github.com/fr34aky/fips-exit) · [`fips2go`](https://github.com/fr34aky/fips2go) · [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go)*
 
 ## What is settled, and what is not
 
