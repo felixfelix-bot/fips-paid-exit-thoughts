@@ -11,10 +11,15 @@ The question that started this: can we make packet delivery and packet payment
 atomic, so the recipient only gets the bytes if the transporter got paid, and the
 transporter only gets paid if the bytes arrived?
 
-The short answer is that **one half of that is a payment problem and the other half
-is not a payment problem at all**. NUT-14 is a good primitive and it solves the first
-half. The second half is where the design has to make a choice it cannot engineer
-away.
+The short answer is that **the key exchange can be made atomic, and the delivery
+question cannot.** Those are two different problems that sound like one. NUT-14 solves
+the first. The second is a judgement call about what counts as delivery, and no mint
+opcode can make it for you.
+
+*(This note was corrected in place: I first argued that gating decryption on payment
+was impossible. That was wrong — a key held as an HTLC preimage is a scarce resource,
+because spending publishes it. The section on the second half explains the
+construction and what it still does not fix.)*
 
 This note works through the primitive first, because a lot of designs get into
 trouble by assuming the mint can see things it cannot.
@@ -89,24 +94,59 @@ atomic. It is *bounded-loss release*. The transporter goes first, for one chunk.
 
 ### Half two: the recipient decrypts only if delivery was paid
 
-I think this half is close to impossible, and it is worth being blunt about why.
+I got this wrong on the first pass, and the correction is more interesting than the
+claim was.
 
-Decryption is not a scarce resource that ecash can gate. Consider who holds the key:
+**What is true:** decryption is not a scarce resource in itself. If the transporter
+simply holds a key, they can hand it over before payment; a gate that gates nothing is
+a promise. That part stands.
 
-- **If the transporter holds it**, they can hand it over before payment. The gate is
-  a promise, not a lock.
-- **If the recipient holds it**, they already have it. There is nothing to withhold.
+**What I missed:** the key does not have to be a bare secret. It can be an *HTLC
+preimage*, and then it is a scarce resource after all — because the seller cannot
+collect the payment without publishing it.
 
-An HTLC gates *redemption of value*. It does not gate *access to bytes*. And a
-ciphertext the recipient cannot decrypt is not delivery — so to gate decryption on
-payment you must transmit something whose usability you cannot verify, which
-undermines the thing you were trying to guarantee.
+The construction:
 
-There is also a liveness problem that matters for your transport more than for a
-web service. Gating decryption on settlement means the link carries nothing useful
-until the payment resolves. On a LoRa link where a mint round-trip is measured in
-minutes, that is not a bounded loss — it is a stalled link with a customer who has
-paid and a transporter who cannot prove anything until the round-trip finishes.
+1. The customer locks a proof to the seller's key with an NUT-14 hashlock, where
+   `Secret.data = SHA256(preimage)`. The preimage is the packet decryption key.
+2. The `pubkeys` tag names the seller, so spending requires **both** the preimage and
+   a valid signature (NUT-14: "the receiver(s) listed in the `pubkeys` tag can spend
+   the proof by providing BOTH"). Without that tag the preimage alone spends it, and
+   then the preimage is public the moment the payment is broadcast.
+3. The seller transmits encrypted chunks and *keeps the preimage*.
+4. The customer verifies the chunks against signatures from the sender, then claims
+   the payment by revealing the preimage — which settles the ecash and hands over the
+   key in one act.
+
+So the exchange itself really is atomic, and my "close to impossible" was wrong. The
+sweep is real: the seller cannot be paid without the key becoming public, because
+spending *is* the publication.
+
+**What still is not solved, and this is the part that matters:**
+
+- **Verification is not delivery.** Point 4 needs the customer to verify the chunks
+  *before* releasing the preimage. Signatures prove *authorship* — that the sender
+  authored these bytes. They do not prove the bytes are the ones the customer needed,
+  that the customer's stack can parse them, or that they were not replayed from an
+  earlier chunk. If the customer must accept on faith, the seller can deliver garbage
+  and still be paid; if the customer must verify semantically, they are the oracle
+  again and can refuse.
+- **Chunk granularity, not byte granularity.** One preimage per chunk means a
+  round-trip per chunk. On LoRa with minute-scale round trips, that is the liveness
+  problem again, just moved from "gate on settlement" to "gate on each chunk".
+- **The customer can still walk.** They can leave without revealing the preimage. The
+  seller's loss is one chunk. That is the same bounded-loss release as the receipt
+  option, only with the key doing double duty as the receipt.
+- **Mint support is not optional-optional.** NUT-14 is an optional NUT. If the mint
+  does not advertise it, there is no hashlock and the whole construction collapses to
+  a bare secret — which is the case I originally (correctly) called a promise.
+
+The honest summary: **an HTLC key-swap makes the key transfer atomic with the payment,
+and that is a genuinely better primitive than a bare secret.** It does not make
+*delivery* atomic with payment, because delivery is not a thing the mint can see. The
+gap moved from "does the seller publish the key" — now solved — to "does the customer
+accept the bytes as delivery" — which is a judgement call, and judgement calls cannot
+be enforced by a mint.
 
 ## Why the two-party case cannot be fully fixed
 
@@ -136,7 +176,7 @@ window and say who carries it."
 |---|---|---|---|
 | **Prepaid token** (status quo) | Seller paid before forwarding; customer cannot ride free | Seller may take a token and not forward | Customer: one prepaid increment. Seller: ~none |
 | **NUT-14 HTLC, bare preimage** | Conditional claim; sender refunds after locktime | That delivery happened. Whoever holds the preimage spends | Both, bounded by locktime capital |
-| **HTLC + customer receipt** | Claim requires customer's signed acknowledgement | Mint does not check the receipt — it only sees `Proof.secret` | Transporter: one interval of free forwarding |
+| **HTLC key-swap** (preimage = decryption key) | Key transfer is atomic with payment; seller cannot be paid without the key becoming public | That the bytes the key opens are the bytes the customer needed | Customer: accepts garbage. Seller: one unrevealed chunk |
 | **Post-paid signed receipt** (no HTLC) | Customer pays only for bytes it acknowledges | Transporter is unpaid until the receipt arrives | Transporter: one interval |
 | **Spilman channel** | Streaming micropayments with incremental signed balances | Customer can withhold the last update | Seller: value of the last unsigned increment |
 | **Mint/escrow attestor** | Both sides made whole on dispute | Trustless-ness; the attestor must observe delivery it cannot see | Both: trust in a third party that cannot verify either |
@@ -147,29 +187,34 @@ something in it.
 
 ## What I would do with this
 
-The HTLC is worth having in the toolbox, but for escrow and for coupling to a
-Lightning HTLC — the use case the NUT was written for. It is not a delivery oracle,
-and no amount of tag-wrangling makes it one.
+The HTLC key-swap is the best of the options above and I would prototype it — but
+know what you are prototyping. You are testing *the exchange*, and the exchange is the
+part that already works. The uncertain part is the acceptance rule at point 4.
 
-The cheapest thing that actually moves you toward the stated goal is the **customer-
-signed meter receipt**: it fits the existing session state machine, needs no mint
-support, keeps offline admission intact, and shifts the residual risk to the
-transporter for one measurable interval. Then measure that interval, because that
-number is the whole argument.
+Concretely, the thing worth measuring first is: **what does a customer have to check
+before it is safe to reveal the preimage?** If the answer is "a signature from the
+sender over the chunk", you have a working system with a bounded loss. If the answer is
+"the decoded packet parses and is the one I asked for", then the customer is an oracle
+and you are back to the fair-exchange impossibility with a key as the token.
 
-The honest alternative is to keep prepaid and shorten the increment. That is not a
-defeat. It is the same bounded-loss design with a smaller bound, and it does not add
-a counterparty that breaks the privacy and liveness properties the rest of the design
-works to preserve.
+Start with the cheap mechanical check and see how far it gets before it needs to know
+what the bytes mean.
+
+The fallback remains the **customer-signed meter receipt**: no mint support needed, fits
+the existing session state machine, keeps offline admission intact. And the honest
+baseline is still prepaid with a shorter increment — the same bounded-loss design with a
+smaller bound and no new counterparty.
 
 ## The part I am not sure about
 
 Two things in this note are argued rather than measured, and should be tested rather
 than believed:
 
-- **The decryption-gating claim.** I have argued it from the structure of the
-  primitive. A prototype that actually tries to gate a key on an HTLC would either
-  confirm it or find the loophole I have not seen.
+- **The decryption-gating claim.** Corrected once already: a *bare* key cannot be
+  gated, but an *HTLC preimage* can, because spending publishes it. What I still have
+  not tested is point 4's verification step — whether "signed by the sender" is enough
+  for a customer to accept a chunk as delivered, or whether it needs semantic
+  verification that puts the customer back in the oracle seat.
 - **The loss-window numbers.** "One interval" is doing a lot of work in the table
   above. Its size depends entirely on the transport, and I have not measured it here.
 
