@@ -1,6 +1,6 @@
 ---
 title: What still needs to be built
-description: A checklist of every component, in dependency order, with what exists today, what is design-only, and what nobody has written down. Includes TollGate-service discovery over Nostr relays as an opt-in feature.
+description: Every component in dependency order, then who owns it and why — with what exists today, what is design-only, what nobody has started, and which items are ours to claim because we have merge rights and a hardware bench.
 status: "Checklist · 2026-11-30"
 date: 2026-11-30
 ---
@@ -12,6 +12,9 @@ design-only, or do not exist at all. Letters follow
 **Status key:** ✅ exists and is released · 🟡 design or partial, not released ·
 ⬜ nobody has started · ❌ refused by design · ❓ an open question that blocks the
 item above it.
+
+**Owner key** (§6): **us** · **fr34aky** · **joint** — who should do it, not who
+wrote it.
 
 ---
 
@@ -31,6 +34,10 @@ the tasks first is how you build the wrong thing twice.
 - ❓ **One identity or two on a C router.** Can `fips-gateway` and `fips-exitd` share
   a node's fips identity, or must they be separate? This is the same question as the
   two-roles-on-one-node refusal, and it sits under every C deployment.
+- ❓ **When a phone sells under A, what actually opens the door?** Does a selling
+  phone run `fips-exitd` itself — which would make it B, not A — or does it broker to
+  a separate exit? The prose in these notes says a phone sells under A; the mechanism
+  is not written down anywhere.
 
 ---
 
@@ -148,14 +155,101 @@ advert must say only what they configured — nothing inferred.
 
 ---
 
-## Suggested order
+## 6 · Who should do it, and why
 
-1. **§0 item 1** — who collects. Nothing else is safe to build first.
-2. **`fips-exitd` musl build** — smallest, fully independent, unblocks A.
-3. **gate client against a real daemon** — closes the biggest test gap.
-4. **§4.1 opt-in discovery** — small, useful, and it does not need any of the above.
-5. **§3 client accounting** — the largest piece, and only needed for C.
-6. **§2 phone-as-exit** — wait for freaky's answer; do not build toward it blind.
+The useful question is not "what is left" but "what is ours". Three things decide it:
+**who owns the code**, **who can test it**, and **who can merge it**.
 
-Items 2, 3 and 4 can run in parallel. Item 5 should not start before item 1 is
-answered, or it will be built twice.
+### What is not ours to claim
+
+- **The exit itself** — `fips-exitd`, the mesh relay, the advert format. That is
+  fr34aky's code and he moved three releases in one day. A PR from us would slow him
+  down, not speed him up. We are a consumer here.
+- **The Android exit (§2).** A deliberate product decision on his side. Worth asking
+  about; not worth building toward blind.
+- **`fips-exit-client` for OpenWrt.** "Hopefully available in a few days." Building it
+  ourselves now means building it twice.
+- **Packaging `fips`.** He already ships `.ipk` and `.apk`. Zero work for us.
+
+### What we should claim, in value order
+
+**1 · Prove it on hardware — the thing nobody else can do.**
+
+Our unique asset is not code, it is the ability to say *"this works on a real
+router"*. We have merge rights to `tollgate-module-basic-go` and
+`tollgate-installer`, a labgrid bench of OpenWrt routers, and
+`physical-router-test-automation` to drive them.
+
+- **gate client ⇄ a real `fips-exitd`** (🟡→): the client exists but has **only ever
+  run against a fake daemon**. That is the largest untested seam in the whole design,
+  and we own the router needed to close it.
+- **end-to-end on hardware** (⬜): router sells, phone buys, real money on testnet,
+  access opens, expires, stops.
+- **a measured four-device matrix**: ESP32 (we have one), router, phone, x86 — the
+  table the interoperability note draws on paper, filled in with measurements.
+
+Reputationally this is worth more than any integration PR: "we showed it on hardware"
+is a stronger claim than "we built the wiring".
+
+**2 · Client accounting — after §0.1 is answered.**
+
+The largest single item on this page, and it lands entirely on TollGate. But it hangs
+off "who collects", and building it before that is answered means building it twice —
+once for "router collects", once for "exit collects". Do not start without §0.1.
+
+**3 · Opt-in discovery.**
+
+Genuinely ours: `merchant.go` builds and signs the kind-10021 advert and never sends
+it. The advert exists; the publisher does not. A small PR in a repo we can merge.
+
+The honest caveat: this also carries the most *product* risk. An advert reveals
+location and price, so it must be opt-in and not opt-out-with-a-note.
+
+**4 · Make the installer an interop tool.**
+
+The wizard already deploys to OpenWrt over SSH. Letting it also roll out `fips`,
+`fips-exitd` and the gate as optional roles turns "flash a router" into "stand up a
+gate that can sell". Small work, and ours to merge.
+
+The second use is bigger: **drive the hardware matrix every night** through
+installer + labgrid + PRTA. That is a test machine nobody else has.
+
+**5 · Reconcile the two OUI conventions.**
+
+`C0:FF:EE` (ESP32) against `21:21:21` (router). A day's work, and it blocks every
+cross-device discovery path. We hold both sides — the ESP32 repo and the router repo.
+
+### The split, as a table
+
+| Item | Who | Why |
+|---|---|---|
+| exit, mesh relay, advert format | fr34aky | his code, and he is fast |
+| `fips` / `fips-exitd` packaging | fr34aky | already shipping |
+| Android exit (§2) | fr34aky | his product decision |
+| **gate client ⇄ real daemon** | **us** | we have the router |
+| **end-to-end + hardware matrix** | **us** | only we can run it |
+| **opt-in discovery** | **us** | our repo, our merge rights |
+| **installer roles** | **us** | our merge rights |
+| **OUI reconciliation** | **us**, with his agreement | his format, our two repos |
+| client accounting | **us**, after §0.1 | largest TollGate-only item |
+| the four §0 questions | **joint** | nothing gets built before these |
+
+---
+
+## 7 · Suggested order
+
+1. **§0.1** — who collects. Nothing else is safe to build first.
+2. **gate client against a real daemon** — the biggest test gap, and we own the
+   bench. Evidence before code.
+3. **§4.1 opt-in discovery** — small, useful, merges in our repo, needs none of the
+   above.
+4. **A end-to-end on hardware**, with testnet money. This is the claim that counts.
+5. **§3 client accounting** — largest piece, and only after step 1.
+6. **§2 phone-as-exit** — wait for his answer; do not build toward it blind.
+
+Steps 2, 3 and 5 are independent and can run in parallel. Step 5 must not start
+before step 1 is answered.
+
+**What not to do:** open a large integration PR against `tollgate-module-basic-go`
+before steps 1 and 2 stand. We would be merging code tested only against a stub, and
+covering the test gap with authority.
