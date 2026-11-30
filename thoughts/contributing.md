@@ -102,18 +102,43 @@ through installer + labgrid + `physical-router-test-automation`. That is a test 
 nobody else in this project has, and it is the durable contribution — not any single
 feature.
 
-## Claim, but wait for an answer: client accounting
+## Claim: client accounting — now unblocked
 
-The largest item on the list, and entirely TollGate's to build: when a router carries
-clients that speak only IP, no exit can see them, so per-client sessions, meters and
-cutoffs all land on the router.
+**The decision has been taken: the exit collects, and the router resells.** That
+settles the shape of the work, and it is worth being precise about what it settles and
+what it does not, because one reading of it would be wrong.
 
-It is blocked by one unanswered question — **who collects the money** — and the two
-answers produce different software. Router collects and exit opens access; or exit
-collects and the router is a reseller. Building before that is settled means building
-it twice, once for each answer.
+**What it settles.** The router is a *reseller*, not a marketplace. It buys access
+from an exit as an ordinary paying customer and sells connectivity onward. So the
+router must know its own customers — who bought what, used how much, when to stop —
+and it must know its own position with the exit. That is two ledgers, not one, and
+they are different problems:
 
-The honest position: this is our biggest opportunity and we should not start it yet.
+- **Upstream**, the router holds a package at the exit. The exit meters it, because the
+  exit already can: it sees the router's traffic and bills the router's address. **This
+  side needs no new accounting at all** — it is the fips-exit-pay client path.
+- **Downstream**, the router meters its own customers. The exit cannot help here,
+  because the exit never sees them. This is entirely TollGate's to build, and it is the
+  largest item on the list.
+
+**What it does not settle.** The awkward case is a *keyless* customer at the reseller:
+someone with no fips key and nothing installed. The exit cannot bill them, because it
+cannot see them. So either the router bills them itself — which means the router needs
+its own payment rail, its own portal, its own settlement, and is no longer a pure
+reseller — or such customers are served under the sponsored model where nobody is
+billed at all.
+
+That fork only appears in the client-knows-only-IP case. For a fips customer the
+reseller's job is trivial: the customer pays the router, the router pays the exit, and
+the router's own upstream package is the thing that runs out first. **Worth confirming
+with whoever made the call**, because it decides whether the downstream ledger is a
+payment system or a metering system.
+
+**What to build first, now that it is decided.** The upstream half: a router that buys
+a package from a fips exit and treats it as its supply. That needs no new billing code,
+validates the reseller relationship end to end, and is testable on the bench with the
+fakewallet mint. The downstream ledger follows, and it is only worth writing once the
+keyless question above is answered.
 
 ## Ask, do not build: the two-role question and the OUI collision
 
@@ -151,7 +176,7 @@ Steps 1 and 2 above are the antidote, and they are cheap.
 | **A end-to-end with payment** | **us** | the claim that counts |
 | **opt-in discovery publisher** | **us** | our repo, our merge rights |
 | **installer roles + nightly matrix** | **us** | our merge rights, our bench |
-| client accounting | **us**, after the money question | largest TollGate-only item |
+| client accounting — downstream only | **us** | the exit collects, so the router's upstream ledger is fips-exit-pay's |
 | two-role design | joint | his architecture, our requirement |
 | OUI reconciliation | us, with his agreement | his format, our two repos |
 
@@ -160,7 +185,10 @@ Steps 1 and 2 above are the antidote, and they are cheap.
 1. Put a real `fips-exitd` on a bench router and run the gate client against it.
 2. Record the result, including what broke, before writing any integration code.
 3. Publish the gate's advert behind a default-off flag.
-4. Ask the two questions — two roles on one node, and which OUI wins — with the
-   evidence from step 1 attached.
+4. **Stand up the reseller relationship**: a router that buys a package at a fips exit
+   and treats it as its supply. No new billing code — this is the fips-exit-pay client
+   path — and it proves the model that was just chosen.
+5. Ask the two questions — two roles on one node, and which OUI wins — with the
+   evidence from step 1 attached, plus the keyless-reseller question below.
 
-Nothing on that list requires a decision from anyone else.
+Only item 5 needs anyone else's input.

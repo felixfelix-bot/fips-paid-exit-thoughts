@@ -23,15 +23,17 @@ wrote it.
 These are not tasks. They are answers that determine what the tasks are, and doing
 the tasks first is how you build the wrong thing twice.
 
-- ⬜ **Who collects the money — and it is an interoperability question, not a
-  choice of one system.** `fips-exit-pay` has a complete shop (packages, Lightning,
-  on-chain, Cashu, Spilman channels) and TollGate has its own Cashu rail. Both on one
-  gate means charging the customer twice, so the answer to "which one" is very likely
-  **both, at different layers**: the router collects from its own customers and buys
-  from the exit as a fips client; or the exit collects and the router resells. Which
-  of those two is a business decision, but *making either work* is an interoperability
-  task — see [§4.2](#42-fips-exit-pay-against-the-tollgate-spec) and
-  [the comparison note](pay-vs-spec.html).
+- ✅ **Who collects the money — the exit collects, and the router resells.** Decided.
+  The router is a reseller: it buys access from an exit as an ordinary paying customer
+  and sells connectivity onward. Two consequences, and they are not symmetric:
+  - **Upstream needs no new accounting.** The exit already meters the router, because
+    it sees the router's traffic and bills the router's address. The router's supply is
+    a package bought through the ordinary fips-exit-pay client path.
+  - **Downstream is entirely TollGate's**, because the exit never sees the router's
+    customers. This is the largest item in §3.
+  - **One fork remains open, see §0.5** — a *keyless* customer cannot be billed by an
+    exit that cannot see them, so the router either becomes a payment system itself or
+    serves them sponsored. Only the client-knows-only-IP case is affected.
 - ❓ **How the gate learns the customer's identity.** Under A the customer *is* a key
   and `selling-access.md` says a device "is put in by nobody but itself: it asks,
   from its own address" — so the gate listens rather than guesses. Whether fips2go
@@ -48,6 +50,16 @@ the tasks first is how you build the wrong thing twice.
   product, no as a protocol. It is ahead of TollGate on continuous payment (Cashu
   channels) and behind on serving a keyless customer. The follow-on work is an
   interoperability task list, not a merge — tracked in §4.2.
+
+- ❓ **§0.5 — can a reseller bill a customer the exit cannot see?** The decision above
+  makes the router a reseller, which works cleanly for a fips customer: they pay the
+  router, the router pays the exit, and the router's upstream package is the thing that
+  runs out. It does **not** answer the keyless case. A customer with no key and nothing
+  installed is invisible to the exit, so the exit cannot bill them, so the router must
+  either bill them itself — its own rail, its own portal, its own settlement, no longer
+  a pure reseller — or serve them sponsored with nobody billed. Which of those is the
+  product decides whether the downstream ledger is a payment system or a metering
+  system, and that is the difference between two quite different implementations.
 
 ---
 
@@ -66,6 +78,7 @@ The mode with the most shipped parts, and the only one tested end to end on a ph
 | TollGate → payment → access wiring | ⬜ | the rail exists on the TollGate side; the exit side is unconnected |
 | publish TollGate's own advert | ⬜ | kind 10021 is built and signed but **never sent to a relay** |
 | end-to-end on hardware | ⬜ | router + phone + real money on testnet, never done |
+| **reseller path: router buys, customers pay the router** | ⬜ | the model just chosen (§0.1). Upstream half needs no new billing code |
 
 ## 2 · B — a phone IS the exit
 
@@ -94,7 +107,9 @@ The most work, and the only mode that reaches a device which speaks nothing but 
 |---|---|---|
 | `fips-exit-client` for OpenWrt | 🟡 | freaky: "hopefully available in a few days". `client.md` is phases 1–3 of 8; **no OpenWrt code in the tree today** |
 | `fips-gateway` (DNAT/SNAT to the mesh) | ✅ | exists in fips, needs `CAP_NET_ADMIN` + nftables — router-only by construction |
-| **client accounting** (who bought what, used how much) | ⬜ | **the real work.** No exit can see a C client, so this lands entirely in TollGate |
+| **downstream accounting** (who bought what, used how much) | ⬜ | **the real work.** The exit collects upstream, but it cannot see a C client, so the router's own ledger lands entirely in TollGate |
+| upstream supply: router buys a package at the exit | ⬜ | no new accounting — the ordinary fips-exit-pay client path. Proves the reseller model |
+| billing keyless customers at a reseller | ❓ | §0.5. Either the router becomes a payment system, or they are served sponsored |
 | per-client sessions that survive restart | 🟡 | TollGate keeps sessions in memory; restart loses metering |
 | C-open variant (sponsored hotspot) | ⬜ | no billing at all — everybody on the LAN gets out. Nearly free, and a separate product |
 | ESP32 as a C client | ✅ | it is already a complete classic-portal gate on its own |
@@ -174,8 +189,13 @@ the interoperability work, not a merge.
 | **Package ↔ step conversion rules** | ⬜ | Bytes convert cleanly. "Until 18:00" does not convert to steps without a clock, and the `until` clock already trusts the device's wall clock. Write the rules down or a translator will round silently |
 | **Propose an optional `access` tag on TIP-01** | ⬜ | `paid` / `open` / `allow-list`. Additive and ignorable, so existing clients keep working. The translator is the argument for it |
 | **A tag for channel / pay-as-you-go pricing** | ⬜ | Only if channels see use. TollGate cannot express continuous payment today |
-| **Fronting integration: router buys from a fips exit** | ⬜ | The cheap path — **needs no spec change at all**, because the exit sees one customer: the router |
+| **Reseller integration: router buys from a fips exit** | ⬜ | **Now the chosen model** (§0.1). Needs no spec change and no new billing code, because the exit sees one customer: the router |
 | **Interop test: one wallet, two gates** | ⬜ | Buy at a fips exit and at a TollGate with the same Cashu wallet and mint. If the tokens are not interchangeable the divergence is deeper than the advert |
+
+**What the reseller decision changes here.** With the exit collecting, the router's
+relationship to the exit is the ordinary client one, so §4.2's whole comparison is
+about *discovery and vocabulary*, not about payment plumbing. The translator matters
+more than ever; the rails do not need to agree.
 
 **The finding that matters most.** The question "how does the gate learn the customer's
 identity" — §0 item 2, unanswered for months — **does not arise between fips nodes**.
@@ -309,11 +329,11 @@ cross-device discovery path. We hold both sides — the ESP32 repo and the route
    discoverable, and is the evidence for the `access` tag proposal. Do it after step 2,
    because it is a test against the real advert, not a document.
 4. **A end-to-end on hardware**, with testnet money. This is the claim that counts.
-5. **§3 client accounting** — largest piece, and only after step 1.
+5. **§3 downstream accounting** — largest piece. No longer blocked by step 1, but see §0.5 for the keyless fork.
 6. **§2 phone-as-exit** — wait for his answer; do not build toward it blind.
 
-Steps 2, 3 and 5 are independent and can run in parallel. Step 5 must not start
-before step 1 is answered.
+Steps 2, 3 and 4 are independent and can run in parallel. Step 5's shape depends on
+§0.5, not on §0.1, which is now settled.
 
 **What not to do:** open a large integration PR against `tollgate-module-basic-go`
 before steps 1 and 2 stand. We would be merging code tested only against a stub, and
