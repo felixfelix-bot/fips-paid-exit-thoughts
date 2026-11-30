@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: Six notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
+description: Seven notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
 status: ""
 date: 2026-11-30
 ---
@@ -72,6 +72,20 @@ Includes **TollGate service discovery over Nostr relays as an opt-in feature**, 
 the register of what turning it on costs and an acceptance test that proves it works.
 
 *Start here if you are wondering what to do next.*
+
+### [Is fips-exit-pay already a TollGate implementation?](pay-vs-spec.html)
+
+A layer-by-layer comparison against TIP-01 and TIP-02, in both directions. The answer
+splits: **yes as a product** — metered network access sold for ecash, published on
+Nostr, enforced by dropping packets — and **no as a protocol**, because the two use
+different event shapes, different units of sale, and different notions of who the
+customer is. It is ahead of TollGate on one thing (continuous payment by Cashu
+channel) and behind on another (it cannot serve a keyless customer). Ends with the
+four additive spec changes that would make one advert readable by both, and the
+finding that the long-standing identity question **does not arise between fips nodes
+at all**.
+
+*One figure. The most useful note for deciding what to build.*
 
 ### [What we should claim, and what we should leave alone](contributing.html)
 

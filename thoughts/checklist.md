@@ -237,6 +237,7 @@ case. That narrows §0 item 2 from "a core unsolved problem" to "a problem in mo
 | `drop` then `usage` loses the last window | 🟡 | settle-then-drop, or a readable post-life |
 | the `until` clock depends on the device's wall clock | 🟡 | a clock ahead voids a package at birth |
 | payment rail trust model | ✅ | settlement authority must not be the issuer — settled, and why the earlier design was closed |
+| no continuous-payment model in TollGate | ⬜ | fips-exit has Cashu channels (pay per byte as you go); TollGate can only sell a prepaid block. A tag and a rail would both be new |
 
 ---
 
@@ -307,7 +308,17 @@ gate that can sell". Small work, and ours to merge.
 The second use is bigger: **drive the hardware matrix every night** through
 installer + labgrid + PRTA. That is a test machine nobody else has.
 
-**5 · Reconcile the two OUI conventions.**
+**5 · Be the interoperability layer between the two payment systems.**
+
+This is the item that fits our position better than any other. We can merge to
+TollGate, we cannot merge to `fips-exit`, and neither side is going to rewrite its
+payment rail to match the other. A **translator** — advert in, advert out — plus one
+optional spec tag is small, ours to merge, needs no coordination, and makes both
+systems mutually discoverable. It is also the only way the two shops coexist without
+either being rebuilt:
+[§4.2](#42-fips-exit-pay-against-the-tollgate-spec).
+
+**6 · Reconcile the two OUI conventions.**
 
 `C0:FF:EE` (ESP32) against `21:21:21` (router). A day's work, and it blocks every
 cross-device discovery path. We hold both sides — the ESP32 repo and the router repo.
@@ -325,6 +336,8 @@ cross-device discovery path. We hold both sides — the ESP32 repo and the route
 | **installer roles** | **us** | our merge rights |
 | **OUI reconciliation** | **us**, with his agreement | his format, our two repos |
 | client accounting | **us**, after §0.1 | largest TollGate-only item |
+| **advert translator + `access` tag** | **us** | our repo, no coordination needed (#4.2) |
+| fronting integration (router buys from the exit) | **us** | needs no spec change at all |
 | the four §0 questions | **joint** | nothing gets built before these |
 
 ---
@@ -336,6 +349,9 @@ cross-device discovery path. We hold both sides — the ESP32 repo and the route
    bench. Evidence before code.
 3. **§4.1 opt-in discovery** — small, useful, merges in our repo, needs none of the
    above.
+3b. **§4.2 advert translator** — makes a TollGate and a fips exit mutually
+   discoverable, and is the evidence for the `access` tag proposal. Do it after step 2,
+   because it is a test against the real advert, not a document.
 4. **A end-to-end on hardware**, with testnet money. This is the claim that counts.
 5. **§3 client accounting** — largest piece, and only after step 1.
 6. **§2 phone-as-exit** — wait for his answer; do not build toward it blind.
