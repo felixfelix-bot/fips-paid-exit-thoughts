@@ -112,22 +112,29 @@ Two more things the spec gives you that most designs miss, both of which matter 
 
 ## What this means for the ask
 
-The honest restatement is:
+The honest restatement depends on who is paying, and the two topologies are genuinely
+different. In the payer/transport case — a customer buying metered transit — it is:
 
-> The transporter is paid when, and only when, the recipient confirms receipt; the
-> recipient can decrypt only after the transporter has been paid; and the loss in each
-> failure mode is bounded by one payload.
+> The transporter is paid when, and only when, the payer acknowledges the bytes it
+> received; the loss in each failure mode is bounded by one interval.
 
-That is achievable. It is not atomic, and it is not symmetric — but it is strictly
-better than the status quo for the recipient, which is what was asked for.
+In the postage case — a sender paying a transporter to carry a payload to a recipient —
+the payer and the beneficiary are different parties, and the restatement is:
+
+> The transporter is paid only by releasing a key it received from the sender, and the
+> recipient can read the payload only once that key exists. The loss in each failure
+> mode is bounded by one payload.
+
+Both are achievable. Neither is atomic, and neither is symmetric — but both are strictly
+better than the status quo for the party that was previously unprotected.
 
 Two things must be stated with it, or the design is dishonest:
 
 - **Who bears the residual risk.** In the construction in the next note, the
-  transporter forwards one payload before it can be paid, and the sender could in
-  principle withhold release after the recipient confirms. The transporter's exposure
-  is one payload of airtime; the sender's is nothing but its own patience. Small, but
-  not zero, and not symmetric.
+  transporter forwards one payload before it can be paid, and a transporter that
+  delivers and then never claims leaves the recipient holding bytes it can never read.
+  The transporter's exposure is one payload of airtime; the recipient's is one payload
+  of delivery, unrecoverable. Neither is zero, and they are not the same size.
 - **What "delivery" means.** Bytes arriving is not the same as bytes being useful. A
   transporter can forward well-formed frames that the recipient's application discards.
   For a transport that is still delivery — it carried what it was given — but it must

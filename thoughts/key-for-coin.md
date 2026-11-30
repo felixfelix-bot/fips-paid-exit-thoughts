@@ -20,8 +20,9 @@ design:
 > **Claim publishes the delivery key.** The transporter can only be paid by revealing
 > the key that makes the payload readable, and the act of claiming makes that key public.
 
-That is a real property, it is available today, and it is the closest thing to what was
-asked for.
+That is a real property. Whether it is *available* depends on one measured fact, stated
+in full at the end — and the design should not be called buildable until that measurement
+exists.
 
 ## The two layers
 
@@ -64,10 +65,7 @@ manifest = sign_sender {
 
 **The manifest goes to both parties, not just the transporter.** This is not a detail.
 If the manifest travelled only with the payload, a transporter could withhold it and the
-recipient would have nothing to poll against and nothing to check. Sent directly by the
-sender — and verifiable by signature, so the channel it arrives on does not matter — the
-manifest becomes the thing the transporter cannot suppress. The transporter's only
-remaining lever is the ciphertext itself.
+recipient would have nothing to poll against and nothing to check.
 
 Four things fall out of that signature, and each one kills a class of dispute:
 
@@ -85,6 +83,30 @@ note explains why. What it does is make delivery **checkable by the only party t
 check it**, cheaply and unarguably — and that turns "trust the transporter" into "the
 transporter is caught within one payload."
 
+### How the manifest reaches the recipient
+
+This is the part a first draft gets wrong, and it is load-bearing: **if the manifest
+travels only with the payload, the transporter suppresses it and the recipient has
+nothing to check and nothing to poll.** The design needs a channel the transporter does
+not control, and there are only two honest options.
+
+- **In the payment preamble.** The recipient is already talking to the sender to agree a
+  price. The manifest goes there, before the first byte. It is signed, so the channel does
+  not need to be trusted — but it does need to *exist*, and a recipient who is not
+  addressable before the transfer cannot use this design.
+- **On a relay, addressed to the recipient's npub.** The design already treats a signed
+  advert on a relay as a hint and the signature as the identity; the manifest is the same
+  shape. It costs a publish, and it works when the recipient is unreachable directly.
+
+The obvious objection is that if the sender has a direct channel to the recipient anyway,
+the transporter is redundant. It is not, and the distinction matters: **the transporter
+carries the ciphertext, and the manifest is not the ciphertext.** One is small, published
+once, and useless on its own; the other is the payload. Sending a signed paragraph ahead
+does not move the bytes.
+
+If neither option exists — no pre-transfer exchange, no relay — then this design does not
+apply, and the fallback is the prepaid increment it was meant to improve on.
+
 ## The sequence
 
 ```text
@@ -95,7 +117,7 @@ sender                        transporter                      recipient
   |  manifest = sign(h, SHA256(outer), Y, price, ...)           |
   |  lock = HTLC(ecash, data=h, to=T, refund=S, locktime=L)     |
   |                                                              |
-  |---- manifest (direct) -------------------------------------->|
+  |---- manifest (preamble or relay) --------------------------->|
   |                                                              |
   |---- outer, lock --------------------------->|                |
   |                                            | verify sig     |
@@ -108,13 +130,28 @@ sender                        transporter                      recipient
   |<-------------------------------------------|                |
   |   mint records the witness → k is public   |                |
   |                                                              |
+  |                                            |--- k --------> |  decrypt now
+  |                                                              |  SHA256(k)==key_hash
+  |                                                              |
   |                                            |    NUT-07 checkstate(Y)
   |                                            |    → SPENT, witness.preimage = k
-  |                                            |                |
-  |                                            |   decrypt outer with k
-  |                                            |   decrypt inner with own key
-  |                                            |   verify manifest
+  |                                            |    (verification, not the only source)
 ```
+
+Note the two arrows out of the transporter. **It relays `k` directly *and* the claim
+publishes it.** That is not belt-and-braces; it removes the round-trip.
+
+- If the mint is up, both paths work and the recipient decrypts immediately.
+- If the mint is down after the claim, the direct relay still delivers the key, and the
+  recipient verifies `SHA256(k) == key_hash` against the manifest. Payment and delivery
+  both succeeded, and nothing is stranded.
+- If the transporter relays `k` but never claims, the recipient can *read* the payload,
+  the sender sees an unclaimed lock and refunds after `L`, and the transporter has worked
+  for nothing. That is the transporter's loss, not the recipient's.
+
+So the mint dependency is a **verification** dependency, not an availability dependency.
+That is the change which makes the design usable on a slow link: the recipient does not
+wait for a mint round-trip to read.
 
 Read the ordering carefully, because it is where the honesty lives.
 
@@ -126,30 +163,36 @@ permanent**. The sender learns of it — the spend is visible at the mint — an
 anyone the sender tells. A transporter that claims without delivering has converted one
 payload's fee into a reputation it cannot recover, and the sender stops funding.
 
-**The recipient's decrypt waits for one mint round-trip.** This is the real cost and it
-is not the cost the design brief worried about. Time-to-first-byte is unchanged; the
-transporter can forward immediately. What changes is **time-to-plaintext**: the
-recipient must wait for the claim to be visible before it can read. On a LoRa link where
-a round-trip is measured in minutes, that is minutes of a link carrying traffic that
-cannot be read yet. That number, not the admission latency, is the one that decides
-whether this ships.
+**The recipient's decrypt no longer waits for the mint.** That was the first draft's
+mistake and it is worth spelling out, because it inverted the conclusion. The
+transporter relays `k` on the same link the payload rode; the mint is for the *payment*
+and for anyone who wants independent proof of the claim. Time-to-first-byte is unchanged,
+and time-to-plaintext is unchanged too. What the claim costs is one mint round-trip
+somewhere in the session — not in the recipient's read path.
+
+That also means the failure to test first is **link drop between payload and key**, not
+"mint latency". If the link dies after the ciphertext and before `k`, the recipient waits
+on the mint instead. Measured, that is a different number from the one this note first
+guessed at, which is why it is in the list at the end.
 
 ## What it stops, and what it does not
 
 | Cheat | Outcome | Bounded by |
 |---|---|---|
-| Transporter takes the money and never forwards | Spend is public at the mint; recipient holds a key and no ciphertext | One payload's fee |
+| Transporter takes the money and never forwards | Spend is public at the mint; recipient holds a key and no ciphertext | One payload's fee, **per sender** |
 | Transporter reveals `k` before forwarding | Recipient can decrypt the moment bytes arrive, but has nothing until they do. Delivery is still gated by forwarding, not by the key. | Nothing lost; no advantage to the transporter |
-| Transporter forwards the payload but withholds the manifest | Cannot — the manifest is sender-signed and arrives direct | Nothing lost |
+| Transporter forwards the payload but withholds the manifest | Only possible if the manifest travelled in-band, which the design forbids | Nothing lost, if the out-of-band channel exists |
 | Transporter forwards garbage | Caught at the manifest hash. The fee is spent. | One payload's fee |
 | Transporter replays an old payload | `binding` and `payload_hash` reject it | Nothing lost |
-| Transporter withholds until the locktime, sender refunds | Transporter loses the airtime it spent | Transporter: one payload of transit |
+| Transporter forwards, relays `k`, never claims | Recipient reads the payload; sender refunds at `L`; transporter is unpaid | Transporter: one payload of transit |
+| Transporter withholds the claim until `L`, sender refunds | The lock refunds and `k` stays inside it, so the recipient holds ciphertext it can never read | **Delivery is lost.** The recipient's signal is expiry with no witness; it re-requests or gives up |
 | Sender never funds the lock | Transporter never forwards | Transporter: nothing |
 | Sender withholds the key after the recipient confirms | Not possible — the key is in the lock, not in the sender's hand | — |
 | Third party learns `k` | Gets the outer box; the inner layer stays shut | — |
-| Recipient refuses to pay after decrypting | Not possible — payment is the claim, and the claim is what releases the key | — |
+| Mint is down after the claim | Direct relay of `k` carries the key; the manifest hash verifies it | Nothing lost |
+| Mint lacks NUT-14 support | **Must be refused before a lock is built** — see the gate below | Would be a total loss if it happened |
 
-Two rows deserve their own paragraph, because they are the ones that changed.
+Three rows deserve their own paragraph, because they are the ones that changed.
 
 **The sender can no longer withhold.** In the previous note's abstract version, the
 sender held `k` and could decline to release it. Here the sender does not hold it: the
@@ -157,16 +200,45 @@ key lives inside the lock, and the transporter's own claim is what publishes it.
 asymmetry is gone. This is the improvement over the version that a first pass at this
 design usually lands on.
 
-**The transporter can still be paid for nothing — but only once.** There is no
-mechanism that prevents it, and pretending otherwise would be the dishonest part. What
-exists is a hard bound (one payload), immediate public detection, and a funding ladder
-that stops at the first failure. That is exactly the same shape as the prepaid
-increment it replaces — the loss moves from the payer to the transporter, and it stays
-small.
+**The transporter can still be paid for nothing — but only once per sender.** There is
+no mechanism that prevents it, and pretending otherwise would be the dishonest part. What
+exists is a hard bound, immediate public detection, and a funding ladder that stops at the
+first failure. That ladder is **per sender**: a transporter that cheats ten senders once
+each has taken ten payloads, and the protocol imposes no ceiling on that. The only
+aggregate backstop is reputation, which is a social property and not a protocol one. If
+that is unacceptable, the honest fix is a shared denylist or a published non-delivery
+proof — both of which are policy, not cryptography.
+
+**One failure mode is simply lost, and it should not be hidden.** A transporter that
+delivers the ciphertext and then walks away — never claims, lets `L` pass — leaves the
+recipient holding bytes it can never decrypt, the sender refunded, and no one at fault
+under the protocol. The refund protects the sender's money and destroys the delivery. The
+recipient's only remedy is to ask again. This is the price of putting the key inside the
+lock instead of in the sender's hand, and it is a fair price: the alternative was a sender
+who could withhold at will.
+
+## The runtime gate that must exist
+
+NUT-14 is **optional**, and the spec's warning is not decorative: a mint that does not
+support the spending condition **may treat such proofs as anyone-can-spend**. A lock
+built against an unsupporting mint is not a weak lock; it is a gift to whoever sees the
+proof first.
+
+So this is not an advisory line in a document. It is a check that must run:
+
+1. Before the first lock on a session, read `/v1/info` and confirm the mint advertises
+   NUT-14.
+2. Confirm it advertises **NUT-07** as well — without witness retrieval there is no
+   public claim, and the only key path left is the transporter's own relay.
+3. If either is missing, **refuse this payment method for that session** and fall back to
+   a prepaid increment. Do not degrade quietly: the payer would not know which kind of
+   lock it was paying into.
+4. Re-check per session, not per deployment. Mints change versions, and an `info` response
+   cached at install time is a claim about a mint that may no longer exist.
 
 ## Whether FIPS npubs help
 
-Yes, and in three specific ways — plus one cost that should be stated.
+Yes, and in three specific ways — plus two costs that should be stated.
 
 **The key types already agree.** A FIPS node identity is a secp256k1 key, x-only, shown
 as an `npub`. Cashu's P2PK lock is a Schnorr signature over `Proof.secret` on the same
@@ -176,44 +248,61 @@ bridge.
 **There is a known snag, and it is ours.** The lock needs the **33-byte compressed**
 public key, and an `npub` is x-only: the parity bit is not in it. This is not a theory;
 it is written down in `docs/0003-payer-binding.md` from an experiment where a reference
-mint rejected an x-only lock as malformed. The seller must derive the compressed key
-from its own secret, or the manifest must carry it. A design that passes npubs around
-and expects someone else to build the lock does not work.
+mint rejected an x-only lock as malformed.
+
+The obvious workaround — "let the transporter send its compressed key" — is a hole if
+left there, because nothing would tie it to the announced npub. A sender that embedded a
+key it controls would build a lock the transporter can never spend, and then refund at
+`L` having had the payload carried for free. So the compressed key must arrive with
+**proof that it is the same secret** as the announced x-only npub: a Schnorr signature
+over a message binding the two forms, made by the npub's own key, carried with the key
+itself. Verify that, then build the lock.
 
 **The link already gives you the binding.** A FIPS link has a handshake both ends
 performed; `docs/0003` already proposes binding a payment to the msg1 ephemeral so a
 captured preamble cannot be replayed onto another link. The manifest's `binding` field
 is where that goes, and it costs nothing new.
 
-**The cost: one key, two roles.** A routing identity is announced — in mDNS, in tree
-announcements, wherever a peer learns the npub. Using the same key as a payment
-identity links "this npub bought bytes" to "this npub is at this address at this time".
-The design already tolerates this for the *seller* (the advert is signed by the seller
-key). For a *buyer* it is a new linkage, and it is worth deciding deliberately rather
-than discovering later. Note that it does **not** break the bearer-rotation invariant:
-rotation still works, because what stops a fresh npub from getting free service is the
-price, not the identity.
+**Cost one: one key, two roles.** A routing identity is announced — in mDNS, in tree
+announcements, wherever a peer learns the npub. Using the same key as a payment identity
+links "this npub bought bytes" to "this npub is at this address at this time". The design
+already tolerates this for the *seller* (the advert is signed by the seller key). For a
+*buyer* it is a new linkage, and it is worth deciding deliberately rather than discovering
+later. It does **not** break the bearer-rotation invariant: rotation still works, because
+what stops a fresh npub getting free service is the price, not the identity.
+
+**Cost two: the manifest is a fingerprint.** It is signed by the sender, addressed to the
+recipient, and published somewhere so it can arrive out of band. On a relay that is a
+permanent record of who sent what to whom, when, and at what price. The ciphertext gets
+deniability from the inner layer; the manifest does not.
 
 ## The parts I would not ship without measuring
 
-Four claims in this note are argued rather than tested. In order of how much they would
+Five claims in this note are argued rather than tested. In order of how much they would
 change the design:
 
-1. **That the claim really publishes the key.** NUT-14 says the preimage "can be
-   retrieved using NUT-07", and NUT-07's response has a `witness` field. That is the
-   spec. Whether *this* mint implementation returns it, how long it keeps it, and
-   whether it is returned after the proof leaves the pending set — is empirical. The
-   whole construction collapses if the answer is no.
-2. **That NUT-14 is supported at all.** It is marked optional, and the spec warns that
-   a mint without support may treat such proofs as *anyone-can-spend*. Every mint has to
-   be probed, not assumed.
-3. **Time-to-plaintext.** The number that decides whether this is a transport feature or
-   a demo trick.
+1. **That the claim really publishes `k`.** NUT-14 says the preimage "can be retrieved
+   using NUT-07", and NUT-07's response carries a `witness` field. That is the spec.
+   Whether *this* mint implementation returns it, and whether it is returned after the
+   proof leaves the pending set, is empirical. Without it there is no public claim, and
+   the only key path is the transporter's relay — which is a promise again.
+2. **That NUT-14 and NUT-07 are supported at all.** See the gate above. Probe, never
+   assume, and treat a mint that fails the probe as a mint that cannot take this payment.
+   A smoke test that spends a NUT-14-locked proof and retrieves the preimage is the
+   precondition for calling any of this buildable.
+3. **That the direct relay of `k` survives the link.** It rides the same link the payload
+   rode, after a successful forward. If the link has already dropped, the recipient is
+   back to waiting on the mint. The interaction — link drop between payload and key — is
+   the one to test first.
 4. **What one payload costs to lose.** If a payload is 64 KB, the bound is not "one
-   increment" — it is "one payload", and that may be too much for a small buyer to
-   accept even once.
+   increment"; it is "one payload", and that may be too much for a small buyer to accept
+   even once.
+5. **Whether the out-of-band manifest channel exists.** Preamble, relay, or nothing. If
+   the honest answer is "nothing", the design is for a different deployment than the one
+   it was written for.
 
-Three of the four are a local mint and an afternoon. The fourth needs the link.
+The first two are a local mint and an afternoon. The third needs the link. The fifth is a
+product decision, not a measurement.
 
 ## Where this fits
 
