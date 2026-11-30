@@ -257,9 +257,12 @@ The compact answer to the whole question. Read it by row.
 **The ESP32 row is all classic-portal, and its fips-exit cell is empty.** That single empty cell
 is the argument: the cheapest gate cannot buy from a FIPS exit at any price.
 
-**The phone column is a seller column, and it is empty.** A phone cannot be a gate
-at all, so the one cell that works — an OS hotspot, marked `~` — is not a TollGate,
-it is just tethering.
+**The phone column narrows to one model, and that is the point.** A phone can sell
+under **A** — to customers who also run fips — because then nothing has to be
+intercepted: the customer's packet arrives already carrying its own mesh address. It
+cannot host a portal, so **C is closed to it**, and **B** waits on a phone being able
+to be an exit. "Cannot sell" was the wrong summary; "cannot be a portal gate" is the
+right one, and it is a much smaller claim.
 
 **Routers and Ubuntu are interchangeable sellers.** Both own a kernel, so both
 speak A and C; neither hosts a portal out of the box, which is a packaging gap rather than a

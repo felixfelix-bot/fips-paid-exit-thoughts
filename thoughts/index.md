@@ -1,14 +1,15 @@
 ---
 title: Notes
-description: What a phone can and cannot sell, what the FIPS exit daemon will actually admit, and where the platform — not the protocol — decides the answer.
+description: Five notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, and what is left to build.
 status: ""
-date: 2026-11-29
+date: 2026-11-30
 ---
 
 TollGate lets a network connection be sold for small frequent payments: no
 account, no subscription, no identity check. Normally the seller is a router that
-runs a captive portal and a firewall. This asks what happens when the seller is a
-phone, which can run neither.
+runs a captive portal and a firewall. These notes ask what happens when the seller
+is a phone, a microcontroller, or a laptop — and what that changes about who can
+sell to whom.
 
 The short version: **paying needs nothing installed, and routing does.** Those are
 two different products, and most of the confusion in this design comes from
@@ -16,59 +17,81 @@ treating them as one.
 
 ## The notes
 
-### [What still needs to be built](checklist.html)
+### [Selling Wi-Fi from a phone](selling-wifi-from-a-phone.html)
 
-A checklist in dependency order: what exists and is released, what is design-only,
-and what nobody has started. Includes **TollGate service discovery over Nostr relays
-as an opt-in feature**, with the acceptance test that proves it. Start here if you
-are wondering what to do next.
+A phone can't run a captive portal — no nftables, no ARP table, no control over its
+own access point. So if a phone is going to sell internet, something else has to be
+the valve. This one follows that idea down into the code: the exit daemon admits a
+packet only from a source it authenticated, so a customer without a key cannot be
+routed through it, and no change to the daemon helps because it has no concept of a
+MAC. Android then closes the other route for a different reason entirely. Ends with
+eight open questions for the author of the exit daemon.
+
+*Eight figures. The longest note.*
 
 ### [The alphabet, settled](alphabet.html)
 
-Written down once so the notes stop re-defining it: freaky's **A / B / C**, indexed on
-how much the arriving client knows, and what the letters do *not* distinguish.
+**A / B / C**, written down once so the notes stop re-defining it. Indexed on how
+much the arriving client knows: **A** the client runs fips and finds exits itself,
+**B** a phone *is* the exit and another finds it by mDNS, **C** the client knows only
+IP and a TollGate carries it. Also says what the letters do *not* distinguish — most
+usefully that C splits into a metered product and an open one, which share a
+transport and nothing else.
 
-### [Selling Wi-Fi from a phone](selling-wifi-from-a-phone.html)
-
-Two models for a phone-as-gate. The exit daemon admits a packet only from a
-source it authenticated, so a customer without a key cannot be routed through it —
-no tweak to the daemon changes that, because the daemon has no concept of a MAC.
-Android then closes the alternative: an app cannot own forwarded hotspot traffic,
-and the one API that names tethered clients is one the framework itself says not
-to use for security decisions.
+*A reference page rather than an argument. Start here if a letter confuses you.*
 
 ### [Same letters, different questions](three-letters.html)
 
-freaky's A/B/C is indexed on how much the *client* knows about FIPS; mine was
-indexed on whether the *customer* holds a key. Reading them as one alphabet is what
-made two consistent people keep disagreeing. His framing wins because it stacks into
-a build order — A, then B, then C — and his C is the only mode that reaches a device
-which knows nothing but IP. **Three figures**, including the mesh-relay change.
+Two people spent a conversation disagreeing while both being entirely consistent.
+The reason: the same three letters were indexed on different things — one on whether
+the **customer** holds a key, the other on how much the **client** knows about fips.
+This note maps the collision, explains why the second framing wins (it stacks into a
+build order instead of splitting into a choice), and then covers the change that
+actually matters technically: exit adverts now live on a relay that exists **only on
+the mesh**, so a customer can find a seller before they have internet.
+
+*Three figures.*
 
 ### [Interoperability: who can sell to whom](interoperability.html)
 
-The four quadrants — which pairs of devices can sell and buy, under which model —
-plus the three discovery channels and the reason they are not interchangeable.
-Where the seller owns a kernel, both A and B are reachable; where the seller is a
-phone, only A is, and only once a phone can be an exit. **Four figures.**
+Every pairing of ESP32, phone, router, Ubuntu and a fips exit, with which models
+each can speak and what each costs the customer. Wherever the seller owns a kernel,
+both A and C are reachable; wherever the seller is a phone, only A is. Includes the
+finding that reframed the whole question — **the ESP32 has no fips node at all**, so
+every fips-shaped pairing with it is dead, and a fips-only design silently excludes
+the cheapest gate being shipped.
 
-*Code: [`fips`](https://github.com/jmcorgan/fips) · [`fips-exit`](https://github.com/fr34aky/fips-exit) · [`fips2go`](https://github.com/fr34aky/fips2go) · [`tollgate-module-basic-go`](https://github.com/OpenTollGate/tollgate-module-basic-go)*
+*Eight figures: quadrants, capability grids, the device-overlap map, three discovery
+channels, and the full pairing matrix.*
+
+### [What still needs to be built](checklist.html)
+
+The whole programme reduced to statuses: what exists and is released, what is design
+only, what nobody has started, and which three decisions block everything else.
+Includes **TollGate service discovery over Nostr relays as an opt-in feature**, with
+the register of what turning it on costs and an acceptance test that proves it works.
+
+*Start here if you are wondering what to do next.*
 
 ## What is settled, and what is not
 
 | Question | State |
 |---|---|
-| Can a customer pay with no app? | **Yes** — but not through a phone-hosted portal. A portal is an interception, and a phone cannot be one. QR on the seller's screen works. |
+| Can a customer pay with no app? | **Yes** — but not through a phone-hosted portal. A portal is an interception, and a phone cannot be one. A QR on the seller's screen works. |
 | Can a phone serve a captive portal? | **No.** Redirecting the first HTTP/DNS request needs the phone to be the default gateway — the path Android forbids. |
-| Can a PWA hold the wallet? | Yes, but not from a captive-portal page — plain HTTP is not a secure context. |
+| **Can a phone sell at all?** | **Yes, under A** — to customers who also run fips. It cannot host a portal, which is a narrower limit than "cannot sell". |
 | Can a phone-owning app meter hotspot customers? | **No**, for any app — Google closed the request as **Infeasible**. Root or a router only. |
-| Can `fips2go` sell access from a phone? | **No.** It refuses to be its own exit (`shim/src/exit.rs:377`), ships no hotspot code, and its exit half is a Linux container. |
+| Can `fips2go` be the exit its customers need? | **Not today.** It refuses its own npub (`shim/src/exit.rs:377`), ships no hotspot code, and its exit half is a Linux container. That is a product decision, not a platform wall. |
 | Can a keyless customer be routed through a paid exit? | Not through `fips-exitd`. Member addresses are `0xfd‖SHA-256(pubkey)`, so possessing the address *is* possessing the key. |
-| Does FIPS have a relay for keyless clients? | **Yes** — `fips-gateway`, masquerading LAN clients under its own identity. It needs `CAP_NET_ADMIN` and nftables, so it cannot live in an app. |
-| Is a MAC a usable account key? | **No.** Android 10+ and iOS randomise it per SSID, so the same customer arrives with a new identity on every reconnect. |
+| Does fips have a relay for keyless clients? | **Yes** — `fips-gateway`, masquerading LAN clients under its own identity. Needs `CAP_NET_ADMIN`, so router only. |
+| Can an ESP32 sell? | **Yes** — it is a complete portal gate: AP, captive portal, Cashu, NAPT. It just can never be a fips peer. |
+| Is a MAC a usable account key? | **No.** Android 10+ and iOS randomise it per SSID, so a customer arrives with a new identity on every reconnect. |
 | Is mining-for-access viable? | **No.** A phone yields ~0.0015 sat/hour; a 1,000-sat pass is ~76 years of hashing. |
-| Can a secret be derived from the MAC? | **No.** It is broadcast in cleartext; 2^24 of real entropy; and the gate could spend it. |
-| **So can a phone be the seller at all?** | **Not as a gate.** The phone can *buy* — that is what fips2go is. Selling needs a box that owns its kernel. |
+| Can a secret be derived from the MAC? | **No.** It is broadcast in cleartext, has 2^24 bits of real entropy, and the gate could spend it. |
 
-The open questions are addressed to the author of the exit daemon and the phone
-app, at the end of the note.
+## Where to start
+
+- **Want the architecture in one sitting?** *Interoperability*, then *The alphabet*.
+- **Want to know why the obvious plan failed?** *Selling Wi-Fi from a phone*.
+- **Want to build something?** *What still needs to be built*, and pick a 🟡.
+- **Want the argument that took longest?** *Same letters, different questions*.
