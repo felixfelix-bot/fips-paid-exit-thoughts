@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">fips-exit-pay against the TollGate spec, layer by layer</title>
+<desc id="d">Four layers compared side by side. Advertisement: TollGate uses kind 10021 with metric, step_size and price_per_step tags; fips exits use a different parameterised event with an access value of open, allow-list or paid. Payment: TollGate sells prepaid steps in a metric; fips sells packages with an expiry and optionally a Cashu channel. Identity: TollGate names the customer in a session event's p tag; fips admits by the source address, which is the customer's own key. Enforcement: TollGate cuts off at the gate, fips cuts off at the exit. A bottom band states the consequence: the same job is done by both, with different vocabulary, so a client of one cannot read the other.</desc>
+
+<rect width="1240" height="760" fill="#fdfcf9"/>
+<text x="30" y="42" font-size="21" font-weight="700" fill="#14181f">The same four jobs, done in two vocabularies</text>
+<text x="30" y="68" font-size="13" fill="#4b5563">"fips-exit-pay is already a TollGate implementation" is true at the level of function, and false at the level of protocol.</text>
+
+<!-- column headers -->
+<text x="300" y="104" font-size="12" font-weight="700" fill="#15803d">TollGate TIP-01 / TIP-02</text>
+<text x="760" y="104" font-size="12" font-weight="700" fill="#0e7490">fips-exit-pay</text>
+<text x="40" y="104" font-size="11" font-weight="700" fill="#525a68">LAYER</text>
+
+<!-- ROW 1: advert -->
+<rect x="24" y="116" width="1192" height="118" rx="8" fill="#ffffff" stroke="#c7ced9"/>
+<text x="40" y="140" font-size="11.5" font-weight="700" fill="#14181f">1 · Advertising the offer</text>
+
+<rect x="292" y="124" width="470" height="102" rx="6" fill="#ecfdf3" stroke="#15803d" stroke-width="1.2"/>
+<text x="304" y="144" font-size="10" font-weight="700" fill="#15803d">kind 10021</text>
+<text x="304" y="162" font-size="9.5" fill="#4b5563">tags: metric (milliseconds | bytes), step_size, min_steps, tips</text>
+<text x="304" y="178" font-size="9.5" fill="#4b5563">TIP-02 adds price_per_step: asset, price, unit, mint_url, min_steps</text>
+<text x="304" y="196" font-size="9.5" fill="#4b5563">One offer per gate. No field says who may buy.</text>
+<text x="304" y="214" font-size="9.5" fill="#15803d">Signed by the gate's own key, served as the body of GET /</text>
+
+<rect x="774" y="124" width="430" height="102" rx="6" fill="#eff8fb" stroke="#0e7490" stroke-width="1.2"/>
+<text x="786" y="144" font-size="10" font-weight="700" fill="#0e7490">a parameterised replaceable event</text>
+<text x="786" y="162" font-size="9.5" fill="#4b5563">fields: access = open | allow-list | paid</text>
+<text x="786" y="178" font-size="9.5" fill="#4b5563">when paid: price, packages, mints, port</text>
+<text x="786" y="196" font-size="9.5" fill="#4b5563">optional name, about, country (unchecked claim)</text>
+<text x="786" y="214" font-size="9.5" fill="#0e7490">valid 3h, republished hourly, nothing withdraws it sooner</text>
+
+<!-- ROW 2: payment -->
+<rect x="24" y="242" width="1192" height="118" rx="8" fill="#ffffff" stroke="#c7ced9"/>
+<text x="40" y="266" font-size="11.5" font-weight="700" fill="#14181f">2 · Taking payment</text>
+
+<rect x="292" y="250" width="470" height="102" rx="6" fill="#ecfdf3" stroke="#15803d" stroke-width="1.2"/>
+<text x="304" y="270" font-size="10" font-weight="700" fill="#15803d">prepaid steps in a metric</text>
+<text x="304" y="288" font-size="9.5" fill="#4b5563">One Cashu token buys N steps of step_size (time or bytes).</text>
+<text x="304" y="304" font-size="9.5" fill="#4b5563">Cashu only, one or more mints, any unit the mint supports.</text>
+<text x="304" y="322" font-size="9.5" fill="#4b5563">Lightning arrives as a Cashu mint behind the gate; no native invoice rail.</text>
+<text x="304" y="340" font-size="9.5" fill="#15803d">No continuous payment: you buy a block or you do not.</text>
+
+<rect x="774" y="250" width="430" height="102" rx="6" fill="#eff8fb" stroke="#0e7490" stroke-width="1.2"/>
+<text x="786" y="270" font-size="10" font-weight="700" fill="#0e7490">packages, or a channel</text>
+<text x="786" y="288" font-size="9.5" fill="#4b5563">Package: "1gb", or until a time; holds members, has a key.</text>
+<text x="786" y="304" font-size="9.5" fill="#4b5563">Three rails: Cashu token, Lightning invoice, on-chain address.</text>
+<text x="786" y="322" font-size="9.5" fill="#4b5563">Optional Cashu payment channel: pays as it goes, per byte.</text>
+<text x="786" y="340" font-size="9.5" fill="#0e7490">A channel is the pay-as-you-go model TollGate lacks.</text>
+
+<!-- ROW 3: identity -->
+<rect x="24" y="368" width="1192" height="118" rx="8" fill="#ffffff" stroke="#c7ced9"/>
+<text x="40" y="392" font-size="11.5" font-weight="700" fill="#14181f">3 · Knowing who is buying</text>
+
+<rect x="292" y="376" width="470" height="102" rx="6" fill="#ecfdf3" stroke="#15803d" stroke-width="1.2"/>
+<text x="304" y="396" font-size="10" font-weight="700" fill="#15803d">a session event names the customer</text>
+<text x="304" y="414" font-size="9.5" fill="#4b5563">kind 1022 carries p = customer pubkey, allotment, metric,</text>
+<text x="304" y="430" font-size="9.5" fill="#4b5563">and an optional device-identifier.</text>
+<text x="304" y="448" font-size="9.5" fill="#4b5563">The gate is told who the customer is; it does not derive it.</text>
+<text x="304" y="466" font-size="9.5" fill="#9f1239">Nobody has written down how the gate learns that when the buyer is remote.</text>
+
+<rect x="774" y="376" width="430" height="102" rx="6" fill="#eff8fb" stroke="#0e7490" stroke-width="1.2"/>
+<text x="786" y="396" font-size="10" font-weight="700" fill="#0e7490">the address is the identity</text>
+<text x="786" y="414" font-size="9.5" fill="#4b5563">A client is admitted only from a listed address, and only when</text>
+<text x="786" y="430" font-size="9.5" fill="#4b5563">its inner source is that same address.</text>
+<text x="786" y="448" font-size="9.5" fill="#4b5563">No session event, no pubkey tag: the key proves itself.</text>
+<text x="786" y="466" font-size="9.5" fill="#0e7490">Nothing to hand over, because nothing is claimed.</text>
+
+<!-- ROW 4: enforcement -->
+<rect x="24" y="494" width="1192" height="118" rx="8" fill="#ffffff" stroke="#c7ced9"/>
+<text x="40" y="518" font-size="11.5" font-weight="700" fill="#14181f">4 · Cutting off</text>
+
+<rect x="292" y="502" width="470" height="102" rx="6" fill="#ecfdf3" stroke="#15803d" stroke-width="1.2"/>
+<text x="304" y="522" font-size="10" font-weight="700" fill="#15803d">at the gate</text>
+<text x="304" y="540" font-size="9.5" fill="#4b5563">nftables rules and a captive portal on the router that sells.</text>
+<text x="304" y="556" font-size="9.5" fill="#4b5563">The seller is local, so the seller is where the traffic is.</text>
+<text x="304" y="574" font-size="9.5" fill="#4b5563">Works for customers with nothing installed — that is the point.</text>
+<text x="304" y="592" font-size="9.5" fill="#15803d">Also why a phone cannot do it: the platform will not let an app.</text>
+
+<rect x="774" y="502" width="430" height="102" rx="6" fill="#eff8fb" stroke="#0e7490" stroke-width="1.2"/>
+<text x="786" y="522" font-size="10" font-weight="700" fill="#0e7490">at the exit</text>
+<text x="786" y="540" font-size="9.5" fill="#4b5563">The daemon drops traffic from an address with no credit,</text>
+<text x="786" y="556" font-size="9.5" fill="#4b5563">and an nftables table keeps clients off the host itself.</text>
+<text x="786" y="574" font-size="9.5" fill="#4b5563">The seller is remote, so enforcement lives where the uplink is.</text>
+<text x="786" y="592" font-size="9.5" fill="#0e7490">Cannot serve a keyless customer, by construction.</text>
+
+<!-- conclusion -->
+<rect x="24" y="628" width="1192" height="104" rx="10" fill="#fff8ec" stroke="#8a4a06" stroke-width="1.5"/>
+<text x="40" y="652" font-size="12.5" font-weight="700" fill="#8a4a06">Which is why the useful move is translation, not unification</text>
+<text x="40" y="674" font-size="10.5" fill="#4b5563">Both do the same four jobs. Neither can read the other's words, so no client of one reaches the other without a translator.</text>
+<text x="40" y="692" font-size="10.5" fill="#4b5563">A TollGate that fronts a fips exit needs only two shared things: a readable advert, and a way to name the buyer.</text>
+<text x="40" y="710" font-size="10.5" fill="#4b5563">Everything below those — the payment rail and the enforcement point — can stay different, because the router owns them.</text>
+<text x="40" y="726" font-size="9.5" fill="#525a68">Only if one advert must serve both kinds of client does the spec itself have to change.</text>
+
+</svg>

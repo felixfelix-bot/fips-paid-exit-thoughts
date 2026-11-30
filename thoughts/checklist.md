@@ -23,10 +23,15 @@ wrote it.
 These are not tasks. They are answers that determine what the tasks are, and doing
 the tasks first is how you build the wrong thing twice.
 
-- ⬜ **Who collects the money.** `fips-exit-pay` has a complete shop (packages,
-  Lightning, on-chain, Cashu, Spilman channels). TollGate has its own Cashu rail.
-  Both on one gate means charging the customer twice. Pick one: the router collects
-  and the exit opens access, or the exit collects and the router is a reseller.
+- ⬜ **Who collects the money — and it is an interoperability question, not a
+  choice of one system.** `fips-exit-pay` has a complete shop (packages, Lightning,
+  on-chain, Cashu, Spilman channels) and TollGate has its own Cashu rail. Both on one
+  gate means charging the customer twice, so the answer to "which one" is very likely
+  **both, at different layers**: the router collects from its own customers and buys
+  from the exit as a fips client; or the exit collects and the router resells. Which
+  of those two is a business decision, but *making either work* is an interoperability
+  task — see [§4.2](#42-fips-exit-pay-against-the-tollgate-spec) and
+  [the comparison note](pay-vs-spec.html).
 - ❓ **How the gate learns the customer's identity.** Under A the customer *is* a key
   and `selling-access.md` says a device "is put in by nobody but itself: it asks,
   from its own address" — so the gate listens rather than guesses. Whether fips2go
@@ -38,6 +43,55 @@ the tasks first is how you build the wrong thing twice.
   phone run `fips-exitd` itself — which would make it B, not A — or does it broker to
   a separate exit? The prose in these notes says a phone sells under A; the mechanism
   is not written down anywhere.
+- ❓ **Is `fips-exit-pay` a TollGate, or a TollGate-shaped thing?** See §0.1 below.
+  This decides whether "reuse the shop" is a day of wiring or a rewrite.
+
+### 0.1 · `fips-exit-pay` against the TollGate specification
+
+The observation that prompted this: **`fips-exit-pay` already looks like a complete
+TollGate** — it sells packages, takes Lightning, on-chain and Cashu, mints a Spilman
+channel for pay-as-you-go, meters what each buyer uses and stops carrying when it runs
+out. Functionally that is the whole product.
+
+The TollGate spec, though, is a set of *interfaces*, not a feature list. It lives in
+[`OpenTollGate/tollgate`](https://github.com/OpenTollGate/tollgate) as layers:
+
+| Spec | Covers |
+|---|---|
+| **TIP-01** | Nostr events: **kind 10021** advert (metric, step_size, min_steps, tips), **kind 1022** session, **kind 21023** notice |
+| **TIP-02** | per-mint pricing inside the advert |
+| **HTTP-01** | `POST /` with the token in the body → a `1022` session; `GET /` → a `10021` advert, on port 2121 |
+| HTTP-02 / 03, NOSTR-01, WIFI-01 | the other transport and negotiation layers |
+
+Against that, `fips-exit-pay` today has **different event vocabulary and no HTTP
+surface**: its advert is kind 30078 `d=fips-exit` with `access=paid`, its sessions are
+its own objects, and its control plane is a Unix socket. A client that implements the
+TollGate spec — a captive portal, a browser, an ESP32 — cannot pay it, not because the
+shop is missing but because `POST :2121/` does not exist.
+
+**So the honest framing is: same function, different protocol layers.** Which makes
+this a specification question, and the spec says as much about itself — *"designed to
+work across any combination of physical media and negotiation interfaces"*. The fips
+mesh is a legitimate third transport the spec does not yet describe.
+
+**The task, as two options that need a decision**
+
+- ⬜ **Compare, don't assume.** Produce a field-by-field diff: `fips-exit-pay`'s actual
+  behaviour against TIP-01, TIP-02 and HTTP-01. Every row is one of: *matches*,
+  *differs but equivalent*, *missing*, or *the spec has no equivalent*. This is the
+  document that settles the question — the claims below are a hypothesis from reading
+  both, not the diff.
+- ⬜ **Option 1 — extend the spec.** Add a fips transport/discovery profile: kind 30078
+  `d=fips-exit` recognised alongside 10021, session mapping defined, and the mesh
+  named as a transport layer. Bigger, but it is honest about the third transport.
+- ⬜ **Option 2 — adapt `fips-exit-pay`.** Publish a 10021 advert beside its own, and
+  accept `POST /` so TollGate clients can reach it. Smaller, but adds a second
+  interface to a system that already works, and the mesh semantics are still outside
+  the spec.
+
+**What the comparison must not do:** call it "not a TollGate". It is one in function.
+The gap is *which interfaces it speaks*, and a spec that cannot describe a working
+implementation is a spec with a hole in it — not an implementation with a defect.
 
 ---
 
@@ -146,6 +200,32 @@ advert must say only what they configured — nothing inferred.
 > finds it, sees the correct price and services, and connects. Turn the gate off and
 > the entry is gone within one TTL. Spoof the advert from a different key and the
 > client still refuses to treat it as that gate.
+
+## 4.2 fips-exit-pay against the TollGate spec
+
+The question raised was whether the payment service is already a TollGate
+implementation — [answered in full here](pay-vs-spec.html): yes as a product, no as a
+protocol. It is ahead of TollGate on one thing (continuous payment by Cashu channel)
+and behind on another (it cannot serve a keyless customer). The tasks that follow are
+the interoperability work, not a merge.
+
+| Item | Status | Notes |
+|---|---|---|
+| **Layer comparison, both directions** | ✅ | four layers: advert, payment, identity, enforcement. Done in [the note](pay-vs-spec.html) |
+| **Confirm the advert event shape** | 🟡 | TollGate is `kind 10021` with `metric`/`step_size`/`price_per_step`. The exit's is a parameterised replaceable event with `access`. The exit side is read from docs, **not from code or a live event** — capture a real event before relying on the mapping |
+| **Decide: translator or unified format** | ⬜ | A translator process is cheap and needs nobody's permission. A unified format needs the spec owners. Do the translator first, then argue from it |
+| **Advert translator (fips → `kind 10021`, and back)** | ⬜ | Makes the two worlds mutually discoverable without either side changing. Our repo, our merge rights |
+| **Package ↔ step conversion rules** | ⬜ | Bytes convert cleanly. "Until 18:00" does not convert to steps without a clock, and the `until` clock already trusts the device's wall clock. Write the rules down or a translator will round silently |
+| **Propose an optional `access` tag on TIP-01** | ⬜ | `paid` / `open` / `allow-list`. Additive and ignorable, so existing clients keep working. The translator is the argument for it |
+| **A tag for channel / pay-as-you-go pricing** | ⬜ | Only if channels see use. TollGate cannot express continuous payment today |
+| **Fronting integration: router buys from a fips exit** | ⬜ | The cheap path — **needs no spec change at all**, because the exit sees one customer: the router |
+| **Interop test: one wallet, two gates** | ⬜ | Buy at a fips exit and at a TollGate with the same Cashu wallet and mint. If the tokens are not interchangeable the divergence is deeper than the advert |
+
+**The finding that matters most.** The question "how does the gate learn the customer's
+identity" — §0 item 2, unanswered for months — **does not arise between fips nodes**.
+The client is admitted because its source address *is* its key. It only arises when a
+TollGate bills someone who is not a fips peer, which is exactly the client-knows-only-IP
+case. That narrows §0 item 2 from "a core unsolved problem" to "a problem in mode C".
 
 ## 5 · Cross-cutting, before any of this ships
 
