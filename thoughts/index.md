@@ -98,6 +98,17 @@ Ends with four things to do this week that need nobody's permission.
 
 *A short note, and the only one that is mostly a plan.*
 
+### [What an HTLC can and cannot buy you](htlc-what-it-buys.html)
+
+NUT-14 gives you a conditional claim on ecash, and it is a good primitive. It does not
+give you delivery, and no tag combination makes it do so — because the mint only ever
+verifies signatures over `Proof.secret`, never over a receipt you invented. Works
+through which half of "atomic payment on delivery" is a payment problem, which half is
+not, and why the two-party case cannot be fully fixed: Even–Goldreich–Lempel and
+Pagnia–Gärtner, applied to a link that might be LoRa.
+
+*One table. Read this before designing an escrow.*
+
 ## What is settled, and what is not
 
 | Question | State |
