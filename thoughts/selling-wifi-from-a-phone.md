@@ -1,9 +1,16 @@
 ---
 title: Selling Wi-Fi from a phone
-description: Two models for a phone-as-gate, what the exit daemon will actually admit, and the one platform fact that rules out the keyless variant. With seven diagrams and the questions still open.
+description: Two customer models for a phone-as-gate, what the exit daemon will actually admit, and the one platform fact that rules out the keyless variant. With eight diagrams. Written before the alphabet settled — see the note at the top.
 status: Note · 2026-11-29
 date: 2026-11-29
 ---
+
+**On the letters.** This note was written before the vocabulary settled, and it uses
+"Model A" and "Model B" for **whether the customer holds a key**. Those map onto the
+current alphabet as: Model A → **A**, Model B → **C**. The full definition is on
+[The alphabet, settled](alphabet.html), and the reason two sets of letters existed
+is on [Same letters, different questions](three-letters.html). The text below is
+left as written, because the argument does not depend on the labels.
 
 A phone can't run a captive portal. It has no nftables, no ARP table, no AP
 control. So if a phone is going to sell internet the way a TollGate router does,

@@ -1,13 +1,12 @@
 ---
 title: Interoperability: who can sell to whom, and how they find each other
-description: Five device classes, three transport models, and the asymmetry between what a router, a phone, a microcontroller and a laptop can each do. Model A and B are not two products — they are what the hardware allows in each direction.
+description: Five device classes, three transport models, and the asymmetry between what a router, a phone, a microcontroller and a laptop can each do. The letters are not two products — they are what the hardware allows in each direction.
 status: "Note · 2026-11-30"
 date: 2026-11-30
 ---
 
 A conversation went like this: routers should be able to buy from phones, sell to
-phones, and sell to each other. Both models should work on routers. Model A should
-work between phones. Then: what about an ESP32? What about an Ubuntu box?
+phones, and sell to each other. Every mode should work on routers. A should work between phones. Then: what about an ESP32? What about an Ubuntu box?
 
 Most of that is possible. Exactly one quadrant is not, and it is not the one people
 expect. But answering the follow-ups forced a correction to the framing itself:
@@ -19,13 +18,25 @@ Everything here is checked against source, not against the conversation. Three
 claims did not survive that check; they are marked.
 
 
-## The four quadrants
+## The alphabet
+
+Letters in these notes follow **André's A / B / C** — indexed on how much the
+arriving client knows, and they stack: **A** the client runs fips and finds exits
+itself, **B** a phone *is* the exit and another finds it by mDNS, **C** the client
+knows only IP and a TollGate carries it. All three can run on one router at once.
+The full definition, including what the letters do *not* distinguish, is on
+[The alphabet, settled](alphabet.html).
+
+Where an older note says "Model A" or "Model B", read **A** and **C**: those words
+were indexed on whether the customer held a key, which is a different question.
+
 
 ![The four quadrants: who sells, who buys](assets/f1-quadrants.png)
 
-Two roles, two device classes, four cells. Read the labels: **A** means the customer
-runs FIPS and is a real mesh peer; **B** means the customer is keyless and gets
-carried.
+Two roles, two device classes, four cells. Read the labels with
+[the settled alphabet](alphabet.html): **A** means the customer runs FIPS and is a
+real mesh peer; **C** means the customer is keyless and gets carried. (The older
+wording for those two was "Model A" and "Model B".)
 
 **Top-left — router sells, router buys.** The easiest cell to prove, and the
 narrowest: an operator sets both ends up, so nobody installs anything. `fips`
@@ -43,9 +54,9 @@ the middle of the requirement.
 
 **Top-right — router sells, phone buys. This is the product.** The customer side is
 done: fips2go 0.14.0 finds paid exits on Nostr, buys access, and tunnels chosen
-apps. The seller side needs `fips-exitd` on OpenWrt plus payment-to-grant wiring.
-For **B**, the router is the gate and owns the forwarding, so keyless customers work
-too.
+apps — that is **A**. The seller side needs `fips-exitd` on OpenWrt plus
+payment-to-grant wiring. For **C**, the router is the gate and owns the forwarding,
+so keyless customers work too.
 
 **Bottom-left — phone sells, router buys.** The hardest. It needs two things that
 do not exist: a phone that *is* an exit, and a router that *is* an fips client
@@ -54,8 +65,12 @@ router's traffic.
 
 **Bottom-right — phone sells, phone buys.** The cell that decides whether
 "phone as a TollGate" is a product at all. A works only if the customer installs
-fips2go *and* the seller can be an exit — which it cannot, on a phone. B is
+fips2go *and* the seller can be an exit — which it cannot, on a phone. C is
 structurally impossible.
+
+Note where André's **B** lives: it is his own row, not a customer-capability variant.
+A phone selling to another phone is the one place his B appears, and it needs exactly
+what this cell lacks.
 
 ## What each link can carry
 
@@ -64,10 +79,10 @@ structurally impossible.
 Same four pairs, read as capabilities instead of cells. Four things are worth
 pointing at.
 
-**Model B survives in exactly one place:** the router. Not because routers are
-better, but because `B` requires owning the packet path, and that is a kernel
-property. Wherever the seller owns its kernel, both A and B are reachable. Wherever
-the seller is a phone, only A is reachable — and only once a phone can be an exit.
+**C survives in exactly one place:** the router. Not because routers are better, but
+because C requires owning the packet path, and that is a kernel property. Wherever
+the seller owns its kernel, both A and C are reachable. Wherever the seller is a
+phone, only A is reachable — and only once a phone can be an exit.
 
 **The install burden inverts.** Router-to-router: nothing, because an operator
 provisioned it. Phone-to-router under A: fips2go, from an APK or Zapstore, or the
@@ -129,7 +144,7 @@ This is the figure to keep, because it explains every result above in one pictur
 
 **The overlap is identity and transport.** A fips key, an `fd…` address, Noise IK,
 the `.fips` name space, the paid-exit buying protocol, mDNS and Nostr. All portable.
-That is *why* Model A can span phone-to-router at all: the identity layer does not
+That is *why* A can span phone-to-router at all: the identity layer does not
 care what the kernel is.
 
 **The gaps are everything that needs a kernel.** The router has forwarding,
@@ -166,7 +181,7 @@ Almost every confusing result in the tables below is one of those three answerin
 
 ![Three transport models: Cashu gate, FIPS peer, FIPS exit carrying a keyless customer](assets/f5-models-devices.png)
 
-This is the correction the ESP32 forced. "Model A or B" presumes both ends are
+This is the correction the ESP32 forced. The letters presume both ends are
 FIPS-aware. Most TollGates ever shipped are not.
 
 **C · the classic Cashu gate.** The customer associates, gets a DHCP lease, sees a
@@ -239,7 +254,7 @@ on a phone's hotspot changes nothing about what the phone can forward.
 
 The compact answer to the whole question. Read it by row.
 
-**The ESP32 row is all C, and its fips-exit cell is empty.** That single empty cell
+**The ESP32 row is all classic-portal, and its fips-exit cell is empty.** That single empty cell
 is the argument: the cheapest gate cannot buy from a FIPS exit at any price.
 
 **The phone column is a seller column, and it is empty.** A phone cannot be a gate
@@ -247,7 +262,7 @@ at all, so the one cell that works — an OS hotspot, marked `~` — is not a To
 it is just tethering.
 
 **Routers and Ubuntu are interchangeable sellers.** Both own a kernel, so both
-speak A and B; neither does C out of the box, which is a packaging gap rather than a
+speak A and C; neither hosts a portal out of the box, which is a packaging gap rather than a
 platform one.
 
 **And a node that both sells and buys is refused**, which is why the diagonal cells
@@ -266,10 +281,10 @@ design. There is no OpenWrt code in the tree, and the releases are `x86_64` and
 
 That matters less than it sounds, because of the next correction.
 
-**"B on the router waits for `client.md` phase 5."** It does not. `client.md`'s
+**"C on the router waits for `client.md` phase 5."** It does not. `client.md`'s
 "network" mode is a *client* mode: a router buying from a **foreign** exit. But if
 the router is the seller — which is the product here — it already owns its
-forwarding. B needs a userspace forwarder plus a byte counter on the box that is
+forwarding. C needs a userspace forwarder plus a byte counter on the box that is
 already `192.168.1.1`. That is ours to build, and it does not wait for anyone.
 
 **"fips needs musl packaging."** It does not — v0.5.3 already ships `.ipk` and

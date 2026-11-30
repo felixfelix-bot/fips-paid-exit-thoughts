@@ -16,6 +16,18 @@ treating them as one.
 
 ## The notes
 
+### [What still needs to be built](checklist.html)
+
+A checklist in dependency order: what exists and is released, what is design-only,
+and what nobody has started. Includes **TollGate service discovery over Nostr relays
+as an opt-in feature**, with the acceptance test that proves it. Start here if you
+are wondering what to do next.
+
+### [The alphabet, settled](alphabet.html)
+
+Written down once so the notes stop re-defining it: André's **A / B / C**, indexed on
+how much the arriving client knows, and what the letters do *not* distinguish.
+
 ### [Selling Wi-Fi from a phone](selling-wifi-from-a-phone.html)
 
 Two models for a phone-as-gate. The exit daemon admits a packet only from a
