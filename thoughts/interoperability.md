@@ -55,7 +55,7 @@ the middle of the requirement.
 **Top-right — router sells, phone buys. This is the product.** The customer side is
 done: fips2go 0.14.0 finds paid exits on Nostr, buys access, and tunnels chosen
 apps — that is **A**. The seller side needs `fips-exitd` on OpenWrt plus
-payment-to-grant wiring. For **C**, the router is the gate and owns the forwarding,
+payment-to-access wiring. For **C**, the router is the gate and owns the forwarding,
 so keyless customers work too.
 
 **Bottom-left — phone sells, router buys.** The hardest. It needs two things that
@@ -299,7 +299,7 @@ Three things, in dependency order.
 1. **Who collects.** `fips-exit-pay` has a complete shop — packages, Lightning,
    on-chain, Cashu, Spilman channels. TollGate has its own Cashu rail. Running both
    on one gate means charging the customer twice. One side collects and the other
-   grants; this is a business decision that determines the architecture, and it is
+   opens access; this is a business decision that determines the architecture, and it is
    upstream of every line of integration code.
 
 2. **How the gate learns the customer's npub.** Under A the customer *is* a key, and
@@ -307,7 +307,7 @@ Three things, in dependency order.
    but itself: it asks, from its own address." So the gate listens rather than
    guesses — but something has to ask. Whether fips2go does that today is unverified.
 
-3. **`fips-exitd` on OpenWrt**, plus the payment-to-grant wiring, plus the gate
+3. **`fips-exitd` on OpenWrt**, plus the payment-to-access wiring, plus the gate
    client tested against a real daemon instead of a fake one. The client exists
    (it is what speaks the control socket); it has only ever run against a stub.
 

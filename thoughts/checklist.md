@@ -23,7 +23,7 @@ the tasks first is how you build the wrong thing twice.
 - ⬜ **Who collects the money.** `fips-exit-pay` has a complete shop (packages,
   Lightning, on-chain, Cashu, Spilman channels). TollGate has its own Cashu rail.
   Both on one gate means charging the customer twice. Pick one: the router collects
-  and the exit grants, or the exit collects and the router is a reseller.
+  and the exit opens access, or the exit collects and the router is a reseller.
 - ❓ **How the gate learns the customer's identity.** Under A the customer *is* a key
   and `selling-access.md` says a device "is put in by nobody but itself: it asks,
   from its own address" — so the gate listens rather than guesses. Whether fips2go
@@ -46,7 +46,7 @@ The mode with the most shipped parts, and the only one tested end to end on a ph
 | fips node on OpenWrt | ✅ | `fips` v0.5.3 `.ipk`/`.apk`, aarch64 + x86_64, musl |
 | `fips-exitd` on OpenWrt | 🟡 | **needs a musl build.** Deps are `libc` + its own `net` crate, so a build not a port |
 | gate client ⇄ real `fips-exitd` | 🟡 | client written; **only ever tested against a fake daemon** |
-| TollGate → payment → grant wiring | ⬜ | the rail exists on the TollGate side; the exit side is unconnected |
+| TollGate → payment → access wiring | ⬜ | the rail exists on the TollGate side; the exit side is unconnected |
 | publish TollGate's own advert | ⬜ | kind 10021 is built and signed but **never sent to a relay** |
 | end-to-end on hardware | ⬜ | router + phone + real money on testnet, never done |
 
