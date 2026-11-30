@@ -59,7 +59,7 @@ missing branch.
 |---|---|---|
 | phone refuses to be its own exit | ❌ | `shim/src/exit.rs:377`: "exit node npub: that is this phone's own npub" |
 | `fips-exitd` on Android | ⬜ | needs raw sockets on `fips0` and a TUN by name; an app has neither |
-| phone finds another phone's exit by mDNS | 🟡 | André: "should be working already when mDNS is enabled on the SSIDs" — **not verified** |
+| phone finds another phone's exit by mDNS | 🟡 | freaky: "should be working already when mDNS is enabled on the SSIDs" — **not verified** |
 | phase plan for phone-as-exit | ⬜ | ask him; there is no design doc |
 
 **Depends on §0 item 2** — even if the phone were an exit, the buyer still has to be
@@ -71,7 +71,7 @@ The most work, and the only mode that reaches a device which speaks nothing but 
 
 | Item | Status | Notes |
 |---|---|---|
-| `fips-exit-client` for OpenWrt | 🟡 | André: "hopefully available in a few days". `client.md` is phases 1–3 of 8; **no OpenWrt code in the tree today** |
+| `fips-exit-client` for OpenWrt | 🟡 | freaky: "hopefully available in a few days". `client.md` is phases 1–3 of 8; **no OpenWrt code in the tree today** |
 | `fips-gateway` (DNAT/SNAT to the mesh) | ✅ | exists in fips, needs `CAP_NET_ADMIN` + nftables — router-only by construction |
 | **client accounting** (who bought what, used how much) | ⬜ | **the real work.** No exit can see a C client, so this lands entirely in TollGate |
 | per-client sessions that survive restart | 🟡 | TollGate keeps sessions in memory; restart loses metering |
@@ -87,7 +87,7 @@ Two tiers, complementary rather than alternatives.
 | relay that exists only on the mesh | ✅ | `ws://npub1lx2m36…dpz.fips`, in the `default` list, no DNS or certificate |
 | six public relays beside it | ✅ | so one network refusing an advert cannot hide an exit |
 | advert TTL + republish | ✅ | valid 3h, republished hourly; a dead exit drops out on its own |
-| local discovery by mDNS | 🟡 | André's "later" — **not built** |
+| local discovery by mDNS | 🟡 | freaky's "later" — **not built** |
 | **TollGate service discovery via Nostr relays (opt-in)** | ⬜ | **new, see below** |
 
 ### 4.1 TollGate service discovery over Nostr relays — opt-in
@@ -155,7 +155,7 @@ advert must say only what they configured — nothing inferred.
 3. **gate client against a real daemon** — closes the biggest test gap.
 4. **§4.1 opt-in discovery** — small, useful, and it does not need any of the above.
 5. **§3 client accounting** — the largest piece, and only needed for C.
-6. **§2 phone-as-exit** — wait for André's answer; do not build toward it blind.
+6. **§2 phone-as-exit** — wait for freaky's answer; do not build toward it blind.
 
 Items 2, 3 and 4 can run in parallel. Item 5 should not start before item 1 is
 answered, or it will be built twice.

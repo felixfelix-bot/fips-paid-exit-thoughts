@@ -20,7 +20,7 @@ claims did not survive that check; they are marked.
 
 ## The alphabet
 
-Letters in these notes follow **André's A / B / C** — indexed on how much the
+Letters in these notes follow **freaky's A / B / C** — indexed on how much the
 arriving client knows, and they stack: **A** the client runs fips and finds exits
 itself, **B** a phone *is* the exit and another finds it by mDNS, **C** the client
 knows only IP and a TollGate carries it. All three can run on one router at once.
@@ -68,7 +68,7 @@ router's traffic.
 fips2go *and* the seller can be an exit — which it cannot, on a phone. C is
 structurally impossible.
 
-Note where André's **B** lives: it is his own row, not a customer-capability variant.
+Note where freaky's **B** lives: it is his own row, not a customer-capability variant.
 A phone selling to another phone is the one place his B appears, and it needs exactly
 what this cell lacks.
 
@@ -118,7 +118,7 @@ a pre-association question". FIPS uses it heavily, but for a different job: find
 So mDNS is the right channel for "two fips nodes find each other", and the wrong one
 for "look at this network before you join it".
 
-**3. Wi-Fi Aware (NAN).** André's suggestion, and it is the interesting one. Devices
+**3. Wi-Fi Aware (NAN).** freaky's suggestion, and it is the interesting one. Devices
 publish and subscribe to named services and open a direct data path — no access
 point, no association, no IP needed first. Android has it since API 26 with real
 framework and HAL support.

@@ -1,11 +1,11 @@
 ---
 title: "Same letters, different questions: A, B and C mean two different things"
-description: André's three modes are indexed on how much the client knows about FIPS; mine were indexed on whether the customer holds a key. Reading them as one alphabet is what made the conversation slide — and his framing is the better one for a build plan.
+description: freaky's three modes are indexed on how much the client knows about FIPS; mine were indexed on whether the customer holds a key. Reading them as one alphabet is what made the conversation slide — and his framing is the better one for a build plan.
 status: "Note · 2026-11-30"
 date: 2026-11-30
 ---
 
-André proposed "A, B and C" in the same conversation where I had been using "Model
+freaky proposed "A, B and C" in the same conversation where I had been using "Model
 A and Model B". Both sets are internally consistent. They are not the same
 alphabet, and until that was written down, every message read past the other.
 

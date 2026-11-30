@@ -1,6 +1,6 @@
 ---
 title: The alphabet, settled
-description: André's A / B / C, indexed on how much the arriving client knows — written down once so the notes stop re-defining it, and what the letters do not distinguish.
+description: freaky's A / B / C, indexed on how much the arriving client knows — written down once so the notes stop re-defining it, and what the letters do not distinguish.
 status: "Reference · 2026-11-30"
 date: 2026-11-30
 ---
@@ -9,7 +9,7 @@ date: 2026-11-30
 
 Written down once so the notes stop re-defining it. Every post links here.
 
-## André's A / B / C — the vocabulary we use
+## freaky's A / B / C — the vocabulary we use
 
 Indexed on **how much the arriving client knows**. These stack: each level adds a
 capability and subsumes the one below.

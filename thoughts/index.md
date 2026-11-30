@@ -25,7 +25,7 @@ are wondering what to do next.
 
 ### [The alphabet, settled](alphabet.html)
 
-Written down once so the notes stop re-defining it: André's **A / B / C**, indexed on
+Written down once so the notes stop re-defining it: freaky's **A / B / C**, indexed on
 how much the arriving client knows, and what the letters do *not* distinguish.
 
 ### [Selling Wi-Fi from a phone](selling-wifi-from-a-phone.html)
@@ -39,7 +39,7 @@ to use for security decisions.
 
 ### [Same letters, different questions](three-letters.html)
 
-André's A/B/C is indexed on how much the *client* knows about FIPS; mine was
+freaky's A/B/C is indexed on how much the *client* knows about FIPS; mine was
 indexed on whether the *customer* holds a key. Reading them as one alphabet is what
 made two consistent people keep disagreeing. His framing wins because it stacks into
 a build order — A, then B, then C — and his C is the only mode that reaches a device
