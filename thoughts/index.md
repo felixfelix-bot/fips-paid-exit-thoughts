@@ -25,6 +25,14 @@ Android then closes the alternative: an app cannot own forwarded hotspot traffic
 and the one API that names tethered clients is one the framework itself says not
 to use for security decisions.
 
+### [Same letters, different questions](three-letters.html)
+
+André's A/B/C is indexed on how much the *client* knows about FIPS; mine was
+indexed on whether the *customer* holds a key. Reading them as one alphabet is what
+made two consistent people keep disagreeing. His framing wins because it stacks into
+a build order — A, then B, then C — and his C is the only mode that reaches a device
+which knows nothing but IP. **Three figures**, including the mesh-relay change.
+
 ### [Interoperability: who can sell to whom](interoperability.html)
 
 The four quadrants — which pairs of devices can sell and buy, under which model —
