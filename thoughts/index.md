@@ -109,6 +109,17 @@ Pagnia–Gärtner, applied to a link that might be LoRa.
 
 *One table. Read this before designing an escrow.*
 
+### [Who holds the key? The three-party case](who-holds-the-key.html)
+
+The two-party version of atomic pay-on-delivery is genuinely impossible, and three
+independent reviews said so with the spec open. The three-party version is not — because
+the party who funds and the party who spends can be different people. Works the
+construction end to end, states the one hole the tags cannot close (the transporter holds
+the key before delivery), and locates the real impossibility: FIPS mesh is *"best-effort
+delivery. No acknowledgment, no retransmission"* — there is no delivery fact to bind to.
+
+*The follow-up to the HTLC note. Read with it.*
+
 ## What is settled, and what is not
 
 | Question | State |
