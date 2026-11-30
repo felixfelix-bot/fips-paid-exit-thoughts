@@ -1,21 +1,23 @@
 ---
 title: Interoperability: who can sell to whom, and how they find each other
-description: Four quadrants, two discovery problems, and the asymmetry between what a router can do and what a phone can do. Model A and B are not two products — they are what the hardware allows in each direction.
+description: Five device classes, three transport models, and the asymmetry between what a router, a phone, a microcontroller and a laptop can each do. Model A and B are not two products — they are what the hardware allows in each direction.
 status: "Note · 2026-11-30"
 date: 2026-11-30
 ---
 
 A conversation went like this: routers should be able to buy from phones, sell to
 phones, and sell to each other. Both models should work on routers. Model A should
-work between phones.
+work between phones. Then: what about an ESP32? What about an Ubuntu box?
 
 Most of that is possible. Exactly one quadrant is not, and it is not the one people
-expect. This note maps the four, then the three ways a customer can be told a gate
-exists — because "discovery" turned out to be three different problems wearing one
-word.
+expect. But answering the follow-ups forced a correction to the framing itself:
+**there are three transport models, not two.** A and B are both *FIPS-relative*, and
+the classic TollGate — captive portal, NAPT, Cashu — is neither of them. The ESP32
+only speaks that third one, and that changes every pairing it appears in.
 
-Everything here is checked against source, not against the conversation. Two claims
-from the call did not survive that check; they are marked.
+Everything here is checked against source, not against the conversation. Three
+claims did not survive that check; they are marked.
+
 
 ## The four quadrants
 
@@ -145,6 +147,115 @@ products: a phone cannot be an exit (fips2go refuses its own npub by design), an
 phone cannot beacon its own advert (Android gives no app control over its AP's
 beacon, and it cannot start an AP without a system permission anyway).
 
+## Five device classes, three models
+
+This note covers five classes — **ESP32-S3**, **phone**, **OpenWrt router**, **x86
+Ubuntu**, and **a fips exit** (a role more than a machine: any of the Linux-class ones
+can be it). Every pairing between them is decided by three questions, in this order:
+
+1. **Can this device hold a FIPS key?** If no, it is Model C only — a classic portal
+   gate, with a MAC or a lease as its entire notion of identity.
+2. **Does it own a kernel?** If no, it cannot be a seller at all, under any model.
+3. **Is it also a buyer?** If yes, and it is a FIPS exit, it is refused today: two
+   roles on one node drop each other's tunnel packets.
+
+Almost every confusing result in the tables below is one of those three answering
+"no".
+
+## Three transport models, not two
+
+![Three transport models: Cashu gate, FIPS peer, FIPS exit carrying a keyless customer](assets/f5-models-devices.png)
+
+This is the correction the ESP32 forced. "Model A or B" presumes both ends are
+FIPS-aware. Most TollGates ever shipped are not.
+
+**C · the classic Cashu gate.** The customer associates, gets a DHCP lease, sees a
+captive portal, pastes a token, and the gate opens NAPT. No mesh, no key, no FIPS.
+Identity is a MAC or a lease — which is exactly the weakness: it says who is asking
+without proving it.
+
+**A · FIPS peer.** Both ends hold a key. The customer *is* the identity, and the
+seller seats their address into an exit account.
+
+**B · FIPS exit carrying a keyless customer.** One key, at the seller. The customer
+is forwarded into the mesh under the seller's identity, so per-customer metering
+lives at the seller because the exit never sees them.
+
+The rule that follows is worth stating plainly: **wherever the seller owns a
+kernel, all three models are available. Wherever the seller is a phone, none of
+them are** — not because of FIPS, but because Android will not let an app own
+forwarding or start an AP.
+
+## The device that has no FIPS at all
+
+![ESP32 in every direction](assets/f6-esp32.png)
+
+The ESP32 is a **complete TollGate** and a **poor peer**, and the asymmetry is the
+whole story.
+
+It sells: an AP, a captive portal on port 80, Cashu via `lnurl_pay`, lwIP NAPT with
+`CONFIG_LWIP_IPV4_NAPT=y`, and — unusually — its own price advertisement in the
+beacon via `esp_wifi_set_vendor_ie`, *and* the matching scanner callback that reads
+other gates' adverts. It also has a client mode: it can join an upstream TollGate
+and pay it, then resell. Reseller mode, one chip deep.
+
+It cannot hold a key: **there is no `fips` reference anywhere in the repository** —
+no port of the mesh, and no Rust toolchain for xtensa. So every A-shaped pairing is
+dead, and the whole device lives in column C.
+
+Two consequences worth the space:
+
+**A FIPS-only TollGate silently excludes the cheapest gate you ship.** That is a
+product decision hiding inside a protocol choice.
+
+**Two OUI conventions already coexist.** The router path uses `21:21:21`; the
+ESP32's price IE carries `C0:FF:EE`, marked in its own design doc as a placeholder.
+A phone cannot read both conventions as "a TollGate" until one of them wins.
+
+## x86 Ubuntu: the device that can be everything
+
+![x86 Ubuntu: seller under all three models, buyer from all three](assets/f7-ubuntu-matrix.png)
+
+Ubuntu is the mirror image of the ESP32: no platform wall at all, and almost no
+deployment convenience.
+
+As a **seller** it can do A natively — `fips` tarball plus the `fips-exitd` release,
+both `x86_64` glibc — and B buildably, since a Linux box owns its forwarding and can
+hold `CAP_NET_ADMIN`. The classic portal is the one thing it does *not* have
+packaged: `opennds` is an OpenWrt component, so C on Ubuntu is `hostapd` plus
+nftables plus a portal, assembled by hand.
+
+As a **buyer** it has the widest reach of anything here: it can pay a fips exit
+through `fips-exit-client`, and it can pay a classic portal with a browser. Which is
+why it belongs in a bench rather than a pocket: **if Ubuntu cannot pay a gate, the
+gate is broken.**
+
+What it does *not* solve is worth saying out loud: no Wi-Fi Aware, and being Ubuntu
+on a phone's hotspot changes nothing about what the phone can forward.
+
+## Everything against everything
+
+![Every pairing and which model it can speak](assets/f8-matrix.png)
+
+The compact answer to the whole question. Read it by row.
+
+**The ESP32 row is all C, and its fips-exit cell is empty.** That single empty cell
+is the argument: the cheapest gate cannot buy from a FIPS exit at any price.
+
+**The phone column is a seller column, and it is empty.** A phone cannot be a gate
+at all, so the one cell that works — an OS hotspot, marked `~` — is not a TollGate,
+it is just tethering.
+
+**Routers and Ubuntu are interchangeable sellers.** Both own a kernel, so both
+speak A and B; neither does C out of the box, which is a packaging gap rather than a
+platform one.
+
+**And a node that both sells and buys is refused**, which is why the diagonal cells
+carry a `~`. An exit and a client on the same box see each other's tunnel packets on
+their raw sockets and drop them. Until that is resolved, "routers do both" is a
+design question, not a deployment.
+
+
 ## Two corrections to the call
 
 **"B will be available in the next days."** Checked at `fips-exit` v0.3.0, released
@@ -160,6 +271,11 @@ That matters less than it sounds, because of the next correction.
 the router is the seller — which is the product here — it already owns its
 forwarding. B needs a userspace forwarder plus a byte counter on the box that is
 already `192.168.1.1`. That is ours to build, and it does not wait for anyone.
+
+**"fips needs musl packaging."** It does not — v0.5.3 already ships `.ipk` and
+`.apk` for `aarch64_cortex-a53` and `x86_64`, musl targets, built in CI. Only
+`fips-exitd` needs one, and its dependencies are `libc` and its own `net` crate.
+
 
 ## What is left, honestly
 
