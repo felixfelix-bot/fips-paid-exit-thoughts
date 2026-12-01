@@ -231,12 +231,12 @@ So the honest ledger is:
 
 | | built | where |
 |---|---|---|
-| exit sells packages, advertises, is found | ✅ | fr34aky/fips-exit 0.7.0 |
-| a network is carried through a paid exit | ✅ | fips-exit-client, 0.5.0/0.6.0 |
-| a phone buys from such an exit | ✅ | fips2go 0.16.0 |
-| FIPS purchase handler and bench server | 🟡 | #1266; production settlement not established |
-| **TollGate orchestrates a fips exit purchase** | 🟡 | upstream buyer CLI exists; TollGate integration not established |
-| TollGate stops selling when the uplink is down | ⬜ | nothing, though `upstream-error-not-connected` exists in the protocol and is never sent |
+| exit sells packages, advertises, is found | ✅ | [fips-exit 0.7.0](https://github.com/fr34aky/fips-exit) |
+| a network is carried through a paid exit | ✅ | [fips-exit-client 0.5.0/0.6.0](https://github.com/fr34aky/fips-exit/blob/v0.7.0/docs/using-an-exit.md#on-openwrt); the shipped OpenWrt `.ipk`/`.apk` is the buyer and transport |
+| a phone buys from such an exit | ✅ | [fips2go 0.16.0](https://github.com/fr34aky/fips2go) |
+| FIPS purchase handler and bench server | 🟡 | #1266; production settlement and physical acceptance are not established |
+| **TollGate orchestrates the shipped fips exit buyer** | 🟡 | buyer already exists; planned integration is [UPLINK-01 / PR #58](https://github.com/OpenTollGate/tollgate/pull/58), independent probes and durable purchase recovery |
+| TollGate stops selling when the uplink is down | ⬜ | planned probe-and-gate integration; TIP-01 notice exists but no runtime enforcement yet |
 
 That row is the whole of Stage 1's remaining work, and it is smaller than the
 document implies — but it is not zero, and it is the row that makes the reseller

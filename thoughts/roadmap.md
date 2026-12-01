@@ -24,7 +24,7 @@ not an upstream buyer. These are approved planning items, not shipped features.
 | 1.1 | Neutral versioned local schema and native-client/Go/Rust adapters | Separate local diagnostics, authenticated entitlement, settlement and delivery evidence; reject stale/missing observations |
 | 1.2 | Independent multi-target fetch probes | Expected content, bounded timeout, delivered byte counts; force customer forwarding/FIPS exit path, with no WAN fallback in `MODE=network`; no sole external endpoint dependency |
 | 1.3 | Fail-closed sales gate with recovery hysteresis | Suspend new sales before money moves; withdraw availability adverts (remote caches can persist until TTL); retain explanatory local portal and existing credit |
-| 1.4 | Orchestrate the shipped buyer with durable intents | Preserve token identity, mint/unit/fees/package bounds; timeout means reconciliation, not blind retry |
+| 1.4 | Orchestrate the shipped [fips-exit-client OpenWrt buyer](https://github.com/fr34aky/fips-exit/blob/v0.7.0/docs/using-an-exit.md#on-openwrt) with durable intents | Preserve token identity, mint/unit/fees/package bounds; timeout means reconciliation, not blind retry |
 | 1.5 | First-token zero-float bootstrap | Forward whole/unspent, no swap/split/margin; allow unpaid bootstrap control flow while sales are closed, but admit no customer traffic until mint settlement, authenticated entitlement and fresh path proof |
 | 1.6 | Real router/exit/mint bench test | Purchase, path-bound delivery, cutoff, stale evidence, restart, duplicate submission, timeout and recovery; no result claimed yet |
 | 1.7 | Automate top-up after recovery and outage accounting are proven | Never double-credit downstream or redeem the forwarded token again |
