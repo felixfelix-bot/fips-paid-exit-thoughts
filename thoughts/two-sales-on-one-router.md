@@ -222,7 +222,7 @@ server** — its header says it exists "so the Android app can buy against it".
 So the direction is **inbound**: it lets others buy from *you*.
 
 **What it does not do:** buy from a fips exit. The bench `cmd/exitserver` imports it; that does not make it an operational
-upstream buyer. The reviewed path did not establish a fips upstream provider. That
+upstream buyer. The reviewed path did not establish a fips upstream provider.
 The upstream buyer CLI is already **shipped**. What remains is TollGate
 orchestration, independent measurement/gating, and wallet bootstrap integration;
 “buyer not built” was the wrong description.
@@ -327,6 +327,39 @@ upstream selectively favouring known probe destinations.
 ![Uplink contract options: proposed neutral schema, independent delivery probes, native diagnostics, and separate customer outputs](assets/uplink-contract-options.svg)
 
 [Full-size SVG](assets/uplink-contract-options.svg) · [PNG](assets/uplink-contract-options.png)
+
+### The recommended composition
+
+TollGate owns independent delivery measurements and the sales policy. The native
+client owns tunnel diagnostics; the accepted mint remains settlement authority
+and the authenticated exit describes package entitlement. Adapters put these
+**separate evidence records** into proposed common semantics; the schema does
+not perform or substitute for settlement. Go and Rust consume those semantics
+through their own adapters, then enforce policy and produce their own customer
+outputs. Rust is not assumed to speak TIP-01.
+
+Illustrative **PROPOSED schema — not implemented** (unknown evidence never grants):
+
+```yaml
+schema_version: 1
+observed_at: "timestamp of observation"
+freshness: {max_age_ms: "policy-defined", state: "fresh|stale|missing"}
+path_id: "selected exit + customer forwarding route"
+delivery:
+  state: "unknown|up|degraded|down"
+  measurement_source: "TollGate independent customer-path probes"
+  units: {goodput: "bytes/s", duration: "ms", delivered: "bytes"}
+diagnostic: {source: "local fips-exit-client adapter", reason: "typed reason"}
+budget_evidence:
+  package: "authenticated exit entitlement reference"
+  settlement: "separate reconciled mint settlement reference"
+```
+
+This selects a composition, not a contest between probes and formats: native-only
+status is the simpler format alternative; a neutral versioned schema is the
+recommended boundary. Our probes complement either. Freshness must be tracked
+per evidence source; stale/missing delivery closes sales, while bootstrap control
+forwarding remains available under the separate no-admission rule below.
 
 ### Option 1 — adapt the native client's status
 
