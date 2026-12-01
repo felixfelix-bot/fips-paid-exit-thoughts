@@ -322,6 +322,65 @@ claim that every maintainer has accepted it**. Local measurement reduces relianc
 on upstream statements; it cannot prove universal connectivity or prevent an
 upstream selectively favouring known probe destinations.
 
+### A minimal TollGate-compatible payment face at the exit
+
+An exit does **not** need to run `tollgated`, `mintd`, `merchantd`, or a voucher
+market in order to accept a TollGate-compatible payment. It can remain the
+existing `fips-exitd` plus its existing payment service:
+
+1. accept a compatible bearer token from a client;
+2. redeem it at the accepted mint, with durable intent/reconciliation on an
+   ambiguous result;
+3. only then add the buyer's authenticated fips address to the exit account and
+   grant the package.
+
+That is a small payment face, not a second TollGate deployment. It does not
+require the exit to issue vouchers or operate a market. It does require explicit
+agreement on the accepted mint, unit, package/price bounds, token identity and
+recovery behaviour. Ordinary access must remain **redeem then grant**. The
+recipient-locked offline-credit mode below is a separately bounded opt-in, not a
+silent substitute after a mint timeout.
+
+### An additive spec document, and an invitation
+
+The protocol repository at
+[`OpenTollGate/tollgate`](https://github.com/OpenTollGate/tollgate) is meant to
+be malleable. The proposed local uplink-status schema is a good candidate for an
+**additive** document there: it defines field meanings, units, freshness,
+generation and unknown values; it does not prescribe a client binary, a wallet,
+or a settlement rail. Implementations retain their adapters.
+
+This is a proposal, not a claim that its maintainers have accepted it. **Pull
+requests proposing improvements to the TollGate specification are explicitly
+welcome** — especially for bearer-payment acceptance, authenticated exit package
+evidence, a production-safe bootstrap, and the boundary between delivery status
+and settlement. Changes should be additive and ignorable by clients that do not
+understand them.
+
+### The production gate: PRTA before "done"
+
+No prose, bench server, or unit test establishes production settlement. Before
+this integration is called done,
+[`physical-router-test-automation`](https://github.com/OpenTollGate/physical-router-test-automation)
+must demonstrate, on a physical router and test mint/testnet only:
+
+- a compatible token, mint, unit and package reach the exit; the exit redeems it
+  at the mint **before** the router admits customer traffic;
+- a duplicate token, wrong mint/unit, too-small token, unreachable mint and
+  ambiguous timeout never create a second grant or a blind retry; recovery
+  reconciles the durable payment intent;
+- the first whole customer proof can be forwarded unspent for bootstrap without
+  being split, locally redeemed twice, or credited twice;
+- a paid customer can fetch through the *customer forwarding path*; a successful
+  router management-WAN fetch does not count as proof;
+- an exit/tunnel/DNS failure stops new sales and paid advertising before money is
+  taken, while the local portal remains available to explain recovery;
+- package exhaustion, expiry, `fw4 reload`, restart and mint/keyset changes have
+  explicit, observed outcomes.
+
+Until that matrix has real artifact and source-SHA evidence, the integration is
+planned, not production settlement.
+
 ### The one case where the mint is not needed — and why it fits a mesh
 
 A correction to the simpler rule stated above, because "always check at the mint"
