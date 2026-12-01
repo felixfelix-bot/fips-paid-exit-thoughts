@@ -80,7 +80,8 @@ That distinction matters, and it is narrow:
 - A **mesh peer** connecting to a phone-exit arrives over fips, with its own
   key-derived address. It is a real peer, it authenticates, and the phone can
   serve it. This is engineering someone would have to do, and it is not in the
-  shipped app — but nothing about it is impossible.
+  shipped app — but nothing about it is impossible. **It is on the roadmap, as
+  its own item** — see *The roadmap* below.
 - A **keyless tethering client** arrives on `ap0` with a MAC and no uid. To
   meter it, an app must see forwarded traffic. Android routes that traffic
   straight to the uplink (rule 21000 matches `iif=ap0` before any VPN rule is
@@ -242,10 +243,57 @@ a reseller.
 ## What I would build, and what I would refuse
 
 *A recommendation, with its confidence marked. Three independent adversarial
-reviews — on the seam, on the router dataplane, and on the commercial model —
-were still running when this was written, so the parts below marked
-**provisional** are my judgement and not a settled finding. If a review
-contradicts one, the post gets corrected rather than quietly updated.*
+reviews were run: one argued the case **for** absorbing the client into Go, one
+argued **for** keeping it behind a process boundary, and one checked the Cashu
+mechanics of the bearer-instrument bootstrap. The first two split — and they split
+on exactly one question, which is worth reading carefully rather than averaging.
+The third changed one of my claims, and that correction is below.*
+
+### What the two opposing reviews actually agreed on
+
+They disagreed about where the client lives, and agreed about nearly everything
+that matters:
+
+- **Both** say the dataplane must have one owner, and that two processes
+  installing nftables rules and consuming packet marks is the #782 class of bug.
+- **Both** say the captive-portal-shaped `upstream_session_manager` seam does not
+  fit and must not be bent to fit.
+- **Both** say the "stop selling when the uplink is not carrying" switch is the
+  highest-value thing to build, and that a subprocess seam gives it nothing to
+  hang an error on.
+- **Both** treat the buy path as separable from the dataplane.
+
+The one point they split on: **does buying belong in Go too, or is it fine to
+shell out to `fips-exit-pay`?**
+
+**The case for absorbing** is atomicity and error space. `buy` as a subprocess is
+a second spender against a wallet that has a single-writer lock; if the process
+dies mid-flight, TollGate sees a nonzero exit code and a possibly-burned proof
+with no compensating path. And an exit code plus stderr prose cannot distinguish
+"exit unreachable" from "terms rotated" from "package exhausted" from "token
+spent" — which is precisely why `upstream-error-not-connected` has never been
+emit-able.
+
+**The case for the boundary** is that absorbing does not merge the kernel objects,
+only the processes: the TUN, table 5171 and `inet fips_exit_client` stay separate
+and order-sensitive, while `fw4 reload` — the real arbiter — runs outside your
+binary either way. It also keeps attacker-influenced input (tunnel traffic, a
+status file, config) out of the address space that holds the wallet's flock, and
+turns "port every dataplane change from a repo that shipped six releases in a day"
+into a pinned `.ipk` version.
+
+**What I take from the split.** They are both right, because they are answering
+different questions. The **implementation** should stay with him: a native Go
+client today would be a bug-compatible fork of a moving target, and it would put
+the wallet in the same address space as parsing the exit operator's network
+input. The **interface** should be ours, and it should be shaped now, not later:
+
+> Define the Go `PurchaseClient` interface, implement it over `fips-exit-pay`
+> today, and swap the implementation to native the day a versioned wire spec
+> exists. Absorb the seam now; absorb the code when it is specified.
+
+That is the one thing both reviews point at from opposite sides, and it costs
+almost nothing to do while the protocol is still argv.
 
 ### Four decisions
 
@@ -379,14 +427,121 @@ balance it can top up at will; it is a stock of bearer instruments, and how much
 of it exists is a fact about what was handed over, not a number a server will
 tell you on demand.
 
+### The mechanics, checked against NUT-00 to NUT-07
+
+The claim above is a protocol fact, not a hope, but the split matters and I had
+it slightly wrong.
+
+**A proof is verified offline.** A Cashu proof is `(amount, id, secret, C)`, and
+validity is `k·hash_to_curve(secret) == C` against the mint's public key for that
+keyset. That check needs **cached keys, not the mint.** The payer needs no
+connectivity at all. So does a receiver who only wants to know "is this a real
+signature" — which is necessary and *not sufficient*.
+
+**Redemption needs the mint, and only the exit can do it.** A NUT-03 swap spends
+the router's proofs and returns fresh ones. That is the only operation that
+moves value. The exit has internet by definition — an exit without one is a
+relay, not an exit — so this is fine. But it means the exit must **refuse to sell
+when its own mint is unreachable**, rather than grant on an offline validity
+check. A verifier that answers "the signature is good" is not the same as one
+that answers "I was paid".
+
+**Double-spend is the receiver's race to lose, and the fix is ordering.** The
+mint marks a secret spent on first redemption; a second attempt fails. So
+*checkstate-then-grant* is a TOCTOU window in which two receivers can both see
+`UNSPENT` and only one swap wins. The rule is **redeem-then-grant**: one atomic
+swap consumes the proofs and produces the exit's own outputs, and the grant
+happens only after that returns. The loser accepts the loss — bounded per token,
+and bounded in aggregate only by the exit declining to sell to a repeat
+defaulter, which is reputation, not protocol. The exit must also persist the swap
+*intent* before submitting it, or a crash mid-swap leaves it unable to tell
+"spent and unredeemed" from "never spent" and it double-grants on retry.
+
+**Keyset rotation is milder than it looks.** NUT-02 says proofs from retired
+keysets are still accepted as *inputs*; only outputs must be active. Tokens
+survive rotation and swap forward on first use, and there is no protocol TTL. The
+real risks are a mint that *deletes* a retired keyset (retention is mint policy,
+not protocol), mint insolvency, and a unit mismatch. The honest operational rule
+is "treat ecash as expiring": swap the balance forward whenever connectivity
+exists, and do not let value sit idle for months.
+
+**Exact amounts are possible.** Any sum is representable, so the common
+assumption that you must overpay is wrong. Two frictions, both small: input fees
+(`input_fee_ppk`) mean paying 1000 sats as six small proofs costs more than as
+one large one, so hold few large proofs; and change can be returned offline by
+sending pre-computed blind outputs *with* the token — at the cost of the router
+being unable to check whether the exit double-spends that change.
+
 The failure mode to name, because it is silent: **a token spent at a mint by
-somebody else leaves no trace on the router.** Bearer instruments are only worth
-what their holder can redeem, and a router that trusts a string without
-redeeming it has no defence. That is the same rule as the advert being a hint —
-verify at the authority, or accept the risk knowingly.
+somebody else leaves no trace on the router**, and an under-funded router still
+answers on the mesh, so it looks alive and carries nothing. That is the same rule
+as the advert being a hint — verify at the authority, or accept the risk
+knowingly — and it is why the router needs an explicit "no budget" alarm over the
+mesh, and a hard lockout of *selling* below one package.
+
+And one limit that follows directly and is worth saying before anyone designs a
+chain: **a middle router with no uplink cannot redeem, so it cannot settle.** It
+can extend credit or gamble. This model composes one hop — router to an exit that
+has internet — and not further. Proxying redemption through the upstream would
+make the exit the settlement authority for someone else's sale, which is the one
+thing a bearer instrument is supposed to avoid.
 
 
 *Read the proposal itself for Part 2, which is where the file:line references
 live. This note is an attempt to make Part 1 legible, not a substitute for it.*
 
+## The roadmap
 
+Nothing below is committed to a date, and the order is by dependency rather than
+by appeal. The first four items are TollGate's and are small; the fifth is
+someone else's and we should not build it.
+
+**1 · A "stop selling" switch in Go — the highest value per line in the design.**
+Read `/run/fips-exit-client/status`; when the uplink is not carrying, refuse to
+take money, and emit the event the protocol already defines: a kind 21023 with
+`["code", "upstream-error-not-connected"]`. The Go implementation defines that
+code and has never sent it. This removes the worst failure mode in the whole
+design — charging a customer for an uplink that is not carrying — and it is
+testable against a fake status file in a plain `go test`.
+
+**2 · A `PurchaseClient` interface, implemented over `fips-exit-pay`.**
+The seam, not the code. `Find`, `Terms`, `Buy(token)`, `Package` — four methods,
+with the current implementation shelling out and parsing only documented
+machine-readable output. This is what both reviews converge on: it makes the buy
+path typed and testable now, and makes a native implementation a drop-in later if
+a versioned wire spec ever exists. It must carry a hard deadline and a
+process-group kill, because a hung CLI would otherwise block the captive portal.
+
+**3 · Buy the package with a bearer instrument from the wallet.**
+`fips-exit-pay buy <npub> <package> --token-file -` already does the work; the
+token comes from TollGate's wallet, or on a cold start from the customer's own
+first proof as [#239](https://github.com/OpenTollGate/tollgate-module-basic-go)
+already does upstream. Do not reimplement Cashu buying in Go: that would mean a
+second copy of the derivation-counter discipline, swap rules and reconciliation —
+the exact body of rules this repo spent several incidents learning.
+
+**4 · The pre-funding runbook, and the alarm that goes with it.**
+An operator installs a router at a site with no uplink. Before it goes offline, it
+must hold ecash from a mint the exit accepts, sized to several weeks of expected
+spend, in few large proofs. Then it must *say* when that stock runs low — over
+the mesh, because there is no other channel — and refuse to sell below one
+package. Under-funding is not a crash: the router keeps answering and carries
+nothing, which is the failure mode most likely to be mistaken for "working".
+
+**5 · A phone as a fips exit — real, and not ours to build.**
+A mesh peer arriving at a phone over fips has its own key-derived address; it
+authenticates as a peer, and a phone can serve it. That needs an exit role and a
+forwarding path in the app, neither of which exists today, and the platform does
+not forbid it — only the *keyless tethering* variant is closed, and that is a
+different problem. It is fr34aky's product decision and his codebase. We should
+say the path is open, and not pretend to build it.
+
+**What stays off the roadmap.** Absorbing `fips-exit-client`'s dataplane. Growing
+a provider behind `upstream_session_manager`. A TollGate money system on the
+exit. Multi-hop resale on a bearer rail — a middle router with no uplink cannot
+redeem, so it cannot settle, and making the upstream redeem for it would put
+settlement authority in the hands of the party that also confirms the claim.
+
+**The measurement that would change all of it** is still undone: one router, one
+exit on its LAN, one paid package, one customer whose traffic actually goes
+through. Two hours of work. Every paragraph above is reading until that runs.
