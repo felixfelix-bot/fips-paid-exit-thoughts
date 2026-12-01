@@ -1,29 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="790" viewBox="0 0 1240 790" role="img" aria-labelledby="t d">
-<title id="t">Uplink contract: options and recommendation</title>
-<desc id="d">Proposed neutral local schema plus our own path-bound probes and native diagnostics. Customer notices and discovery remain separate outputs. No shared implementation is claimed.</desc>
-<rect width="1240" height="790" fill="#fdfcf9"/>
-<g font-family="DejaVu Sans, sans-serif" fill="#14181f">
-<text x="36" y="46" font-size="26" font-weight="bold">An uplink contract is not a customer notice</text>
-<text x="36" y="78" font-size="18">Recommendation: neutral schema + our own delivery probes + native diagnostics</text>
-<rect x="30" y="104" width="1180" height="112" rx="8" fill="#ffffff" stroke="#64748b"/>
-<text x="48" y="133" font-size="21" font-weight="bold">1 · Native status adapter — integration option</text>
-<text x="48" y="163" font-size="18">Read router-local client status through a version-pinned adapter.</text>
-<text x="48" y="191" font-size="18">Useful diagnostics; not remote self-report and not proof of delivery.</text>
-<rect x="30" y="230" width="1180" height="112" rx="8" fill="#eff8fb" stroke="#64748b"/>
-<text x="48" y="259" font-size="21" font-weight="bold">2 · Neutral versioned local schema — proposed recommendation</text>
-<text x="48" y="289" font-size="18">Define identity, units, freshness, unknown states and failure semantics.</text>
-<text x="48" y="317" font-size="18">Go, Rust and native-client adapters need their own conformance tests.</text>
-<rect x="30" y="356" width="1180" height="112" rx="8" fill="#ecfdf3" stroke="#64748b"/>
-<text x="48" y="385" font-size="21" font-weight="bold">3 · Our path-bound probes — complement, not a competing schema</text>
-<text x="48" y="415" font-size="18">Measure DNS, connections and bounded transfers through the customer exit path.</text>
-<text x="48" y="443" font-size="18">Exclude alternate-WAN fallback. Samples are evidence, not a capacity guarantee.</text>
-<rect x="30" y="482" width="1180" height="112" rx="8" fill="#ffffff" stroke="#64748b"/>
-<text x="48" y="511" font-size="21" font-weight="bold">Separate facts — do not collapse into one green light</text>
-<text x="48" y="541" font-size="18">Local diagnostics explain setup; authenticated package state describes entitlement.</text>
-<text x="48" y="569" font-size="18">Mint settlement proves receipt; our path-bound measurements test delivery.</text>
-<rect x="30" y="608" width="1180" height="112" rx="8" fill="#ffffff" stroke="#64748b"/>
-<text x="48" y="637" font-size="21" font-weight="bold">Separate outputs — customer notices and discovery</text>
-<text x="48" y="667" font-size="18">TIP-01 kind 21023: Go customer error vocabulary, not a shared health contract.</text>
-<text x="48" y="695" font-size="18">Rust needs its own adapter. Discovery finds candidates; it proves no delivery.</text>
-<text x="36" y="764" font-size="18">Proposed contract, not shipped consensus. Periodic status needs explicit cadence and stale-state rules.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860" role="img" aria-labelledby="t d">
+<title id="t">Proposed uplink evidence, schema and policy</title>
+<desc id="d">Three separate inputs: independent customer-path probes, local native-client diagnostics, and authenticated package and mint settlement evidence. Adapters feed a proposed neutral schema, then Go and Rust policy adapters gate sales and customer outputs. Settlement is not replaced by the schema.</desc>
+<rect width="1240" height="860" fill="#fdfcf9"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<g font-family="DejaVu Sans,sans-serif" fill="#14181f">
+<text x="34" y="42" font-size="25" font-weight="bold">Recommended composition — PROPOSED, not implemented</text>
+<rect x="30" y="75" width="375" height="180" rx="9" fill="#ecfdf3" stroke="#64748b"/>
+<text x="46" y="105" font-size="20" font-weight="bold">1 · Measured delivery</text>
+<text x="46" y="135" font-size="17">TollGate independent probes</text>
+<text x="46" y="161" font-size="17">CUSTOMER forwarding / FIPS path</text>
+<text x="46" y="187" font-size="17">Expected content, timeout, bytes</text>
+<text x="46" y="213" font-size="17">Never management-WAN fallback</text>
+<rect x="432" y="75" width="375" height="180" rx="9" fill="#ffffff" stroke="#64748b"/>
+<text x="448" y="105" font-size="20" font-weight="bold">2 · Local diagnostics</text>
+<text x="448" y="135" font-size="17">fips-exit-client status adapter</text>
+<text x="448" y="161" font-size="17">Tunnel / exit selection / reasons</text>
+<text x="448" y="187" font-size="17">Local daemon, not remote authority</text>
+<text x="448" y="213" font-size="17">Does not prove delivery</text>
+<rect x="834" y="75" width="376" height="180" rx="9" fill="#ffffff" stroke="#64748b"/>
+<text x="850" y="105" font-size="20" font-weight="bold">3 · Budget / payment</text>
+<text x="850" y="135" font-size="17">Authenticated package entitlement</text>
+<text x="850" y="161" font-size="17">PLUS separate mint settlement</text>
+<text x="850" y="187" font-size="17">Keep both evidence records</text>
+<text x="850" y="213" font-size="17">Settlement before customer access</text>
+<path d="M218 255 V285 H620 V310" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M620 255 V285 H620 V310" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1022 255 V285 H620 V310" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="180" y="320" width="880" height="145" rx="9" fill="#eff8fb" stroke="#64748b"/>
+<text x="196" y="350" font-size="20" font-weight="bold">Versioned neutral local UplinkStatus — through adapters</text>
+<text x="196" y="380" font-size="17">schema_version • observed_at / freshness • path_id</text>
+<text x="196" y="406" font-size="17">delivery: unknown / up / degraded / down; source and units</text>
+<text x="196" y="432" font-size="17">diagnostic reason; budget evidence separately — schema is NOT settlement</text>
+<path d="M620 465 V500" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="180" y="510" width="880" height="145" rx="9" fill="#ecfdf3" stroke="#64748b"/>
+<text x="196" y="540" font-size="20" font-weight="bold">TollGate policy gate — Go and Rust implementation adapters</text>
+<text x="196" y="570" font-size="17">Same proposed semantics; each implementation enforces its own controls.</text>
+<text x="196" y="596" font-size="17">Stale / missing delivery: close new sales before money moves; use hysteresis.</text>
+<text x="196" y="622" font-size="17">Bootstrap control forwarding allowed; no admission until settlement + path proof.</text>
+<path d="M620 655 V690" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="180" y="700" width="880" height="112" rx="9" fill="#ffffff" stroke="#64748b"/>
+<text x="196" y="730" font-size="20" font-weight="bold">Outputs: sales • availability advertisements • customer notices</text>
+<text x="196" y="760" font-size="17">Withdraw availability; cached adverts may persist until TTL. Keep local portal.</text>
+<text x="196" y="786" font-size="17">Go may map to TIP-01; Rust needs its own mapping. Discovery is not evidence.</text>
+<text x="34" y="844" font-size="16">Format alternative: native-only status adapter. Chosen composition: neutral schema + own probes + native diagnostics.</text>
 </g></svg>
