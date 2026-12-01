@@ -242,6 +242,7 @@ That row is the whole of Stage 1's remaining work, and it is smaller than the
 document implies — but it is not zero, and it is the row that makes the reseller
 a reseller.
 
+
 ## Four operator positions, and what remains proposed
 
 **Correction · 2026-12-02.** The previous review summary confused local
@@ -470,6 +471,78 @@ can reach the mint. The mint remains settlement authority. Each hop still needs
 explicit entitlement, accounting and recovery rules; forwarding the same bearer
 instrument cannot settle multiple independent sales. Multi-hop behavior remains
 an unverified design problem, not a protocol impossibility or a tested feature.
+
+## Reviewed implementation recommendation
+
+### Updated recommendation after the reviews
+
+**Correction:** the buyer already exists in the shipped OpenWrt package. The
+missing integration is TollGate orchestrating that buyer, measuring service and
+protecting customer value. My earlier “nobody built the buyer” wording confused
+upstream capability with integration into TollGate.
+
+1. **Keep the packaged transport.** fips-exit-client owns tunnel I/O. Assign one
+   writer per firewall and routing resource; compose persistent OpenWrt policy
+   rather than racing repair loops. Ordinary fw4 reload and firewall stop/flush
+   are different operations and need separate tests.
+2. **Add a neutral uplink adapter, not invented MAC identities.** The current
+   portal-oriented upstream manager is not the fips protocol. Share a versioned
+   vocabulary for service evidence, entitlement and purchase state without
+   copying the transport into Go.
+3. **TollGate probes; measurement governs sales.** Fetch bounded payloads from
+   several independent HTTPS endpoints through the actual customer forwarding
+   path, check expected content and DNS, and record latency, bytes and freshness.
+   Never let management-WAN success certify a broken customer tunnel. Apply
+   hysteresis and deadlines: failed, stale or unknown evidence stops new sales.
+4. **Stop paid advertising as well as sales.** Stop renewal/publication of paid
+   offers and expose unavailability where supported. The payment endpoint must
+   refuse independently because cached adverts survive. Keep local portal,
+   diagnostics and controlled bootstrap available.
+5. **Protect existing purchases.** Persist unused entitlements, pause service-time
+   debits during confirmed outages, and resume without another payment. Journal
+   payment-success/service-failure races and compensate unprovided service under
+   explicit terms. Periodic tests bound detection delay; they cannot eliminate it.
+6. **Expose comparable counters, not a magical honesty ratio.** A discrepancy
+   ratio needs matched accounting layer, direction, time window and boot epoch.
+   A small probe cannot be divided by total tunnel usage. Surface mismatches as
+   diagnostics; calibrated thresholds may suspend sales, but do not prove fraud.
+7. **Provider status explains; it does not certify.** Read fips client status and
+   package information as optional context. They cannot overrule failed local
+   probes, and their absence alone must not disable a healthy non-FIPS uplink.
+
+Buying remains behind a recoverable interface. The CLI is useful for the bench;
+a production adapter must preserve pending outcomes and order identity across
+crashes. A subprocess timeout is not permission to issue another token. The
+reviews disagree on CLI versus native purchase adapters; neither choice makes
+wallet and network operations atomic.
+
+The bearer bootstrap is required, with a compatibility gate: at the inspected
+0.7.0 revision the exit accepts net token value from the package price through
+price plus 10%, after mint fees. Forward a compatible whole first token or use
+pre-stocked suitable proofs; do not assume any customer payment fits any package.
+The exit redeems at the mint before crediting access. The router must not also
+redeem the same forwarded proof.
+
+**Review caveats:** one reviewer’s claim that network mode was absent was stale;
+0.7.0 implements it. We also reject the suggestion that a preliminary NUT-07
+check replaces redemption. The optional TollGate payment face at the exit remains
+an option, not a requirement for this integration.
+
+### Implementation and evidence order
+
+1. Implement customer-path probes and freshness/state transitions with failure tests.
+2. Wire payment refusal and paid-advert suppression; preserve paid customer value.
+3. Add normalized counter diagnostics and optional provider-status explanations.
+4. Exercise existing buyer + locally held proofs, then automate recoverable top-ups.
+5. Prove boot, restart, WAN-up/tunnel-down, DNS, IPv6, exhaustion, fw4 reload/flush,
+   endpoint failure, cached offers and recovery on the router bench.
+
+These are **planned changes**, not a claim that the Go probe-and-gate runtime is
+implemented. The [roadmap](roadmap.html) carries the acceptance criteria. Probes
+reduce trust in upstream statements but cannot rule out selective treatment of
+known probe destinations.
+
+
 
 ## The roadmap
 

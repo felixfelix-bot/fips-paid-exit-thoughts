@@ -14,6 +14,7 @@ dependencies. None of the planned integration below is claimed shipped.
 
 ## Track 1 — the reseller (ours, and the shortest path to a working product)
 
+
 The upstream `fips-exit-pay` buyer is **shipped**. Missing work is TollGate
 orchestration, independent measurement/gating and wallet bootstrap integration,
 not an upstream buyer. These are approved planning items, not shipped features.
@@ -28,6 +29,7 @@ not an upstream buyer. These are approved planning items, not shipped features.
 | 1.6 | Real router/exit/mint bench test | Purchase, path-bound delivery, cutoff, stale evidence, restart, duplicate submission, timeout and recovery; no result claimed yet |
 | 1.7 | Automate top-up after recovery and outage accounting are proven | Never double-credit downstream or redeem the forwarded token again |
 
+
 **Measurement design:** compare measured goodput to offered capacity only with
 matching units and windows, recording sampling and load limits. Reconcile byte
 accounting separately with matching scope/window, direction, overhead and probe
@@ -37,6 +39,35 @@ capacity. Native client status is local diagnostic evidence, not remote authorit
 
 The full [probe-and-gate planning note](two-sales-on-one-router.html#probe-and-gate-design-approved-planning-not-implementation)
 explains the sales/bootstrap state distinction and the proposed contract.
+
+### Probe-and-gate acceptance plan
+
+- Probe the actual guest forwarding path, with no silent fallback to management
+  WAN. Check several independent HTTPS endpoints, expected response content, DNS,
+  useful payload sizes and separately supported IPv4/IPv6 paths. Bound traffic,
+  timeouts and concurrency; validate TLS and reject unexpected redirects.
+- Record freshness, configuration/boot generation and the tested path. Use
+  hysteresis for outages and recovery; stale or unknown means no new sale.
+- Stop paid-offer publication/renewal, but keep the local portal and recovery
+  information reachable. Cached adverts cannot bypass payment-time refusal.
+- Journal customer liabilities: preserve unused credit, pause service-time
+  charging during confirmed outages and reconcile payment-success/service-failure
+  races. Measurement latency remains; define conservative compensation.
+- Show a diagnostic ratio only when counters share layer, direction, time window
+  and restart epoch. Report unavailable otherwise. Thresholds require calibrated
+  tolerances; never compare a small probe download with all upstream traffic.
+- Read fips client status last, as optional diagnostic context. An absent status
+  file alone must not disable a healthy non-FIPS uplink. Provider claims cannot
+  override failed local probes.
+- Test tunnel-down/WAN-up, stale measurements, spoofed responses, endpoint outage,
+  reboot, package exhaustion, firewall reload and stop/start, and recovery without
+  another charge. A passing probe is evidence, not proof against an upstream
+  that selectively prioritises test traffic.
+
+**Review outcome:** retain the packaged transport; assign one writer per
+firewall/routing resource rather than one process for everything. The versioned
+uplink adapter coordinates service evidence, purchase recovery and customer
+protection. This is planned integration, not implemented probe-and-gate code.
 
 ## Track 2 — the phone as an exit (ours to start, not ours to finish)
 
