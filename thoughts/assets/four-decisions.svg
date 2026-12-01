@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="Four decisions: who prices what, the uplink contract, default mint overlap, and bootstrap verified at the mint">
+  <style>
+    .bg{fill:#3b0764}
+    .d{fill:#4c1d95;stroke:#fbbf24;stroke-width:1.7}
+    .t{fill:#f7931a;font:600 13.5px system-ui,sans-serif}
+    .s{fill:#fbbf24;font:400 11.5px/1.5 system-ui,sans-serif}
+    .m{fill:#fbbf24;font:600 10.5px system-ui,sans-serif;letter-spacing:.07em}
+    .num{fill:#f7931a;font:700 22px system-ui,sans-serif;opacity:.55}
+  </style>
+  <rect class="bg" width="960" height="400" rx="14"/>
+  <text class="m" x="30" y="30">FOUR DECISIONS, AND WHAT EACH ONE SETTLES</text>
+
+  <rect class="d" x="30" y="44" width="440" height="96" rx="9"/>
+  <text class="num" x="46" y="80">1</text>
+  <text class="t" x="86" y="70">TollGate prices the link; fips-exit prices the exit</text>
+  <text class="s" x="86" y="94">Proposal + operator agreement; not a ratified standard.</text>
+  <text class="s" x="86" y="112">Consequence: no second money system on either side.</text>
+
+  <rect class="d" x="490" y="44" width="440" height="96" rx="9"/>
+  <text class="num" x="506" y="80">2</text>
+  <text class="t" x="546" y="70">The uplink contract needs common ground</text>
+  <text class="s" x="546" y="94">Not one project's output. Three options,</text>
+  <text class="s" x="546" y="112">recommended: probe decides, status explains.</text>
+
+  <rect class="d" x="30" y="158" width="440" height="110" rx="9"/>
+  <text class="num" x="46" y="194">3</text>
+  <text class="t" x="86" y="184">Default mints must overlap</text>
+  <text class="s" x="86" y="208">TollGate ships coinos + minibits. An exit picks</text>
+  <text class="s" x="86" y="226">its own and a client never adopts a mint from an</text>
+  <text class="s" x="86" y="244">advert. Shared defaults are the desired baseline.</text>
+  <text class="s" x="86" y="262">It is a contract between implementations.</text>
+
+  <rect class="d" x="490" y="158" width="440" height="110" rx="9"/>
+  <text class="num" x="506" y="194">4</text>
+  <text class="t" x="546" y="184">Bootstrap with the first proof, verified</text>
+  <text class="s" x="546" y="208">The customer's first proof goes upstream whole,</text>
+  <text class="s" x="546" y="226">unspent, no margin — the #239 pattern.</text>
+  <text class="s" x="546" y="244">Always verified at the mint, never on a promise.</text>
+
+  <text class="m" x="30" y="302">WHAT FOLLOWS FROM ALL FOUR</text>
+  <text class="s" x="30" y="326">The router does not trust the exit's counter. The exit does not trust the router's downstream ledger.</text>
+  <text class="s" x="30" y="348">The receiver redeems at the mint. The router independently measures service.</text>
+  <text class="s" x="30" y="374">That symmetry is what makes two independent businesses able to trade without a referee.</text>
+</svg>
