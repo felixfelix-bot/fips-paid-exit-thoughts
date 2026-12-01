@@ -233,6 +233,83 @@ That row is the whole of Stage 1's remaining work, and it is smaller than the
 document implies — but it is not zero, and it is the row that makes the reseller
 a reseller.
 
+## What I would build, and what I would refuse
+
+*A recommendation, with its confidence marked. Three independent adversarial
+reviews — on the seam, on the router dataplane, and on the commercial model —
+were still running when this was written, so the parts below marked
+**provisional** are my judgement and not a settled finding. If a review
+contradicts one, the post gets corrected rather than quietly updated.*
+
+### Four decisions
+
+**1 · `fips-exit-client` keeps the dataplane. Do not absorb it into Go.**
+It owns the TUN, the fw4 tables, the policy routing and the kill switch, and it
+does so as a package that ships for exactly the routers in question and is being
+revised daily. A Go reimplementation would be a fork of moving code, on a
+firmware that already has one ruleset too many.
+
+*High confidence.* The strongest argument is not preference — it is that two
+processes installing nftables rules and consuming packet marks is precisely the
+class of bug this repo's own history is made of (an `accept` in an earlier base
+chain cannot shield a flow from a later `reject`; a `fw4 reload` silently wipes
+whatever was not in a file).
+
+**2 · Do not grow a provider behind `upstream_session_manager`.** *(provisional)*
+That seam is captive-portal-shaped: `HandleGatewayConnected(interfaceName,
+macAddress, gatewayIP)`, and `UpstreamTollgate` carries `InterfaceName`,
+`MacAddress`, `GatewayIP`, `Advertisement`. A fips exit has none of the four —
+no BSSID, no portal page, no MAC, and an identity that is a hash of a key. This
+is the same mismatch that disqualified `ResellerMode` as the seam, and bending
+it would put a socket-shaped thing behind a portal-shaped interface.
+
+**3 · The one thing worth putting in Go is the "stop selling" switch.**
+*(provisional)* Read `/run/fips-exit-client/status`, and when the uplink is not
+carrying, refuse to take money. TIP-01 already defines the notice for it — a
+kind 21023 with `["code", "upstream-error-not-connected"]` — and the Go code
+emits no such event today. That is a small, testable addition that removes the
+worst failure mode in the whole design: charging a customer for an uplink that
+is not carrying.
+
+**4 · Buying stays with `fips-exit-pay`, fed by TollGate's bearer instruments.**
+`fips-exit-pay buy <npub> <package> --token-file -` already does the work, and
+the token comes from the wallet — or, on a cold start, from the customer's own
+first proof, as [#239](https://github.com/OpenTollGate/tollgate-module-basic-go)
+already does upstream. Reimplementing Cashu buying in Go would mean a second
+copy of counter discipline, swap rules and reconciliation — the exact body of
+rules this repo has spent incidents learning.
+
+### What I would refuse to build
+
+- **A fips provider that speaks the portal protocol.** It would have to invent
+  a MAC and a gateway IP that do not exist.
+- **A second money system at the exit** — the document's own "later" option.
+  It argues itself down well: a mint, a market and an adapter on every exit, for
+  little that the tunnel does not already give.
+- **Any "resell" that is really "relay with a margin"** — terminating customer
+  traffic under the router's own mesh identity. It makes the router the trusted
+  party and the exit blind, and it breaks the one property worth keeping: the
+  exit meters one address, the router meters its own customers, and neither
+  pretends to see into the other.
+
+### The order I would do it in
+
+1. Read the status file, send the 21023 notice, and **stop selling** when the
+   uplink is down. It is the safety property, and it needs nothing from anyone
+   else.
+2. Buy a package by hand with `fips-exit-pay` and a token from the wallet — proof
+   that the bearer instrument path works end to end on a router.
+3. On the bench, put a real exit on the LAN and run a real router against it:
+   mDNS discovery, purchase, carrying, cutoff. This is the measurement nobody
+   else can make.
+4. Only then automate the top-up, and only after deciding what happens to an
+   already-paid customer when the uplink dies mid-session.
+
+*The one thing I am confident about without any review: nothing in steps 1–3
+requires changing the exit, and that is the sign the boundary is in the right
+place.*
+
+
 
 ## The open questions worth answering
 
