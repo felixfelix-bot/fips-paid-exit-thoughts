@@ -333,18 +333,19 @@ the proofs are unspent. DLEQ proofs do not help either — they show a signature
 corresponds to a proof the sender blinded, which is a claim about *issuance*, not
 *spending*. And a NUT-07 `UNSPENT` answer is a snapshot a second spender can race.
 
-**Proofs locked to your key: you can answer it yourself.** Under NUT-11 P2PK (or
-an HTLC), spending requires satisfying a condition on a key. If the receiver holds
-only proofs locked to itself — or to the party it issued them to — and durably
-records every proof it has spent, then a proof absent from that record cannot have
-been spent by anyone else. The check is answered from a local spent-stack, with no
-mint contact.
+**Proofs locked to the receiver's own key: you can answer it yourself.** Under
+NUT-11 P2PK, the mint requires a signature from the private key named in the
+proof's `Secret.data`. If the receiver is the sole holder of that key and keeps
+a durable spent-stack, then a proof absent from it cannot have been spent by
+anyone else. A proof merely locked to the *payer* does not give the receiver this
+property: the receiver cannot redeem it or use it for this optimisation.
 
-That is worth having on a mesh precisely because mesh access to a mint is
-intermittent. A customer prepares proofs while the mint *was* reachable, locked to
-the party it intends to pay, and arrives on a network where the mint is not. The
-lock plus the receiver's own record substitutes for the check that cannot be made.
-That is the practical shape of paying before you have connectivity.
+That is worth having on a mesh when the **receiver** has prepared proofs locked
+to itself while the mint was reachable, then needs to make a local admission
+choice while it is not. It is not a generic payer-to-receiver offline-payment
+shortcut: a payer cannot simply lock an ordinary proof to the receiver after it
+was issued. Suitable recipient-locked proofs must be created or received in that
+form beforehand.
 
 ![Two ways to know a proof is unspent](assets/spent-stack.svg)
 

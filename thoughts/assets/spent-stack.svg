@@ -32,7 +32,7 @@
 <text x="50" y="480" class="s">claim, not money.</text>
 <rect x="520" y="378" width="450" height="112" rx="12" class="card"/>
 <text x="540" y="408" class="h">Why it fits a mesh</text>
-<text x="540" y="436">Proofs are prepared where the mint was</text>
-<text x="540" y="456" class="s">reachable, then carried to a network where</text>
-<text x="540" y="476" class="s">it is not. Lock + record replace the check.</text>
+<text x="540" y="436">Receiver prepares or receives proofs</text>
+<text x="540" y="456" class="s">locked to its own key while the mint is</text>
+<text x="540" y="476" class="s">reachable; stack supports local admission.</text>
 </svg>
