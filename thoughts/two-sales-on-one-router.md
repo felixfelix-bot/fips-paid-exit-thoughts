@@ -322,6 +322,50 @@ claim that every maintainer has accepted it**. Local measurement reduces relianc
 on upstream statements; it cannot prove universal connectivity or prevent an
 upstream selectively favouring known probe destinations.
 
+### The one case where the mint is not needed — and why it fits a mesh
+
+A correction to the simpler rule stated above, because "always check at the mint"
+is right for ordinary proofs and wrong for one narrower case.
+
+**Ordinary proofs: the mint is the only authority.** Offline verification says the
+token decodes, the keyset is known, the amounts are well formed. It does not say
+the proofs are unspent. DLEQ proofs do not help either — they show a signature
+corresponds to a proof the sender blinded, which is a claim about *issuance*, not
+*spending*. And a NUT-07 `UNSPENT` answer is a snapshot a second spender can race.
+
+**Proofs locked to your key: you can answer it yourself.** Under NUT-11 P2PK (or
+an HTLC), spending requires satisfying a condition on a key. If the receiver holds
+only proofs locked to itself — or to the party it issued them to — and durably
+records every proof it has spent, then a proof absent from that record cannot have
+been spent by anyone else. The check is answered from a local spent-stack, with no
+mint contact.
+
+That is worth having on a mesh precisely because mesh access to a mint is
+intermittent. A customer prepares proofs while the mint *was* reachable, locked to
+the party it intends to pay, and arrives on a network where the mint is not. The
+lock plus the receiver's own record substitutes for the check that cannot be made.
+That is the practical shape of paying before you have connectivity.
+
+![Two ways to know a proof is unspent](assets/spent-stack.svg)
+
+It is a **reduced-interaction** mode, not a zero-trust one, and it depends on four
+things being true. An implementation should say which it can actually assert:
+
+1. the mint enforces the lock — a lock the mint ignores is decoration;
+2. the spent record is durable and written **before** service is granted, because
+   a crash that loses it turns a paid proof into a free one;
+3. no copy was ever released — a released copy can be spent elsewhere and the
+   receiver would never learn of it;
+4. redemption still happens when the mint is reachable.
+
+Point 4 is the one easy to lose, so it is stated plainly: **a local record proves
+not-spent-here, never redeemed.** A receiver that never reaches the mint is holding
+an unredeemed claim, not money. The lock removes the *check*; it does not perform
+the *settlement*.
+
+This is now written into [FIPS-01](https://github.com/OpenTollGate/tollgate/pull/58)
+rather than only into this note.
+
 ## Which uplink contract?
 
 ![Uplink contract options: proposed neutral schema, independent delivery probes, native diagnostics, and separate customer outputs](assets/uplink-contract-options.svg)
