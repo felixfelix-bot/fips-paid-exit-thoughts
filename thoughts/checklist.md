@@ -112,10 +112,28 @@ missing branch.
 
 | Item | Status | Notes |
 |---|---|---|
-| fips2go has no exit role | ⬜ | not a refusal. `shim/src/exit.rs:329` only stops a client selecting **its own** npub as its exit (loop prevention). No exit implementation and no forwarding path exist in the app |
-| `fips-exitd` on Android | ⬜ | needs raw sockets on `fips0` and a TUN by name; an app has neither |
-| phone finds another phone's exit by mDNS | 🟡 | freaky: "should be working already when mDNS is enabled on the SSIDs" — **not verified** |
+| fips2go has no exit role | ⬜ | not a refusal. `shim/src/exit.rs` only stops a client selecting **its own** npub as its exit (loop prevention). No exit implementation and no forwarding path exist in the app — **but an exit does exist and works: as a Docker container beside the phone** (`exit-node/`), which the phone selects as its route |
+| `fips-exitd` on Android | ⬜ | see "what a phone exit actually needs" below — the blocker is not Android, it is that the design assumes a Linux netns |
+| phone finds another phone's exit by mDNS | ✅ | shipped: the phone finds exits announced on the network it is on (fips2go 0.16.0, fips-exit 0.7.0). Verified in the release notes; **not tested on our bench** |
 | phase plan for phone-as-exit | ⬜ | ask him; there is no design doc |
+
+### What a phone exit actually needs (from `exit-node/README.md`)
+
+Worth writing down, because "the phone can serve mesh peers" is true but the
+shape of the work is not obvious. The shipped exit is a Docker container that
+needs, per its own locks: a `network_namespace` of its own (explicitly *not*
+`network_mode: host`), **one `ip6tnl` tunnel per admitted client**, the
+`ip6_tunnel` kernel module, a forward firewall that admits only each tunnel's
+own client's inner address, a mesh-side default-deny on `fips0`, five
+capabilities and `no-new-privileges`.
+
+Ported to an app, that becomes: N tunnels for N clients, `TUN`/`ip6tnl` control
+inside a `VpnService` (which is allowed to *serve local traffic* but is not a
+routing table), and a per-client firewall that Android does not offer to
+unprivileged apps. None of it is impossible. All of it is a different program
+from fips2go today, which is why "the phone cannot sell" was the wrong summary
+and "the phone cannot be a transparent gateway for tethering clients" was the
+right one.
 
 **Depends on §0 item 2** — even if the phone were an exit, the buyer still has to be
 seated, and that path is unverified.

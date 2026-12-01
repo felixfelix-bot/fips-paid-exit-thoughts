@@ -93,6 +93,12 @@ So the honest sentence is: **the phone can sell to mesh peers; the phone cannot
 be a free-of-charge transparent gateway for keyless devices.** Those were
 collapsed into one claim before, and they should not have been.
 
+What shipping it would actually cost is on the [roadmap](roadmap.html#track-2-the-phone-as-an-exit-ours-to-start-not-ours-to-finish):
+the exit that exists needs a network namespace of its own, one `ip6tnl` tunnel
+per admitted client, the `ip6_tunnel` module, a per-client forward firewall, five
+capabilities and `no-new-privileges`. An unprivileged app has none of that, which
+is why the tractable form is probably *one* peer rather than N.
+
 ## Nothing here needs the internet
 
 A claim of mine that the shipped 0.7.0 has since overtaken. I had argued that

@@ -17,6 +17,17 @@ treating them as one.
 
 ## The notes
 
+### [Roadmap](roadmap.html)
+
+Everything live, in the order it can actually be done, split into three tracks:
+the reseller (ours to ship), the phone as an exit (ours to start, not ours to
+finish), and the protocol questions that need both projects. Each row names what
+it depends on and what would falsify it — including the four forms a phone exit
+could take and why three of them are not shippable.
+
+*One figure. The shortest entry; read it when you want the plan rather than the
+argument.*
+
 ### [Two sales on one router](two-sales-on-one-router.html)
 
 fr34aky's proposal, read carefully and separated into what shipped and what is
