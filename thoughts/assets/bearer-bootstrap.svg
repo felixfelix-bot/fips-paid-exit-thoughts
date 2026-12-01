@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="A router with no internet cannot reach a mint, but a Cashu token is a bearer instrument that can cross the gap and be redeemed by whoever does have internet">
+  <style>
+    .bg{fill:#3b0764}
+    .box{fill:#4c1d95;stroke:rgba(247,147,26,0.4);stroke-width:1.5}
+    .good{fill:#4c1d95;stroke:#fbbf24;stroke-width:1.8}
+    .dead{fill:#4c1d95;stroke:#f7931a;stroke-width:1.4;stroke-dasharray:6 5;opacity:.85}
+    .t{fill:#f7931a;font:600 14.5px system-ui,sans-serif}
+    .s{fill:#fbbf24;font:400 12px/1.45 system-ui,sans-serif}
+    .m{fill:#fbbf24;font:600 11.5px system-ui,sans-serif;letter-spacing:.07em}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .cut{stroke:#f7931a;stroke-width:2;fill:none;stroke-dasharray:7 6;opacity:.5}
+    .x{stroke:#fbbf24;stroke-width:2.6;fill:none}
+  </style>
+  <rect class="bg" width="960" height="400" rx="14"/>
+
+  <text class="m" x="30" y="34">THE OBVIOUS OBJECTION</text>
+  <rect class="dead" x="30" y="48" width="180" height="76" rx="9"/>
+  <text class="t" x="48" y="76">Router</text>
+  <text class="s" x="48" y="98">no uplink yet</text>
+  <text class="s" x="48" y="114">no mint reachable</text>
+
+  <path class="cut" d="M214 86 H420"/>
+  <path class="x" d="M300 76 L316 96 M316 76 L300 96"/>
+  <text class="s" x="238" y="72">cannot ask a mint</text>
+
+  <rect class="dead" x="424" y="48" width="180" height="76" rx="9"/>
+  <text class="t" x="442" y="76">Mint</text>
+  <text class="s" x="442" y="98">on the internet</text>
+  <text class="s" x="442" y="114">unreachable</text>
+
+  <text class="s" x="640" y="72">So the router cannot buy</text>
+  <text class="s" x="640" y="90">the uplink that would</text>
+  <text class="s" x="640" y="108">let it reach the mint.</text>
+
+  <text class="m" x="30" y="172">WHAT ACTUALLY BRIDGES IT</text>
+
+  <rect class="box" x="30" y="188" width="180" height="96" rx="9"/>
+  <text class="t" x="48" y="216">Customer</text>
+  <text class="s" x="48" y="238">pays a Cashu token</text>
+  <text class="s" x="48" y="256">a string of bytes,</text>
+  <text class="s" x="48" y="274">not an account credit</text>
+
+  <path class="line" d="M214 236 H296"/>
+  <text class="s" x="216" y="226">whole, unspent</text>
+
+  <rect class="good" x="300" y="188" width="200" height="96" rx="9"/>
+  <text class="t" x="318" y="216">Router</text>
+  <text class="s" x="318" y="238">forwards the bearer</text>
+  <text class="s" x="318" y="256">instrument upstream</text>
+  <text class="s" x="318" y="274">no swap, no margin</text>
+
+  <path class="line" d="M504 236 H586"/>
+  <text class="s" x="506" y="226">#239 bootstrap</text>
+
+  <rect class="good" x="590" y="188" width="170" height="96" rx="9"/>
+  <text class="t" x="608" y="216">Upstream / exit</text>
+  <text class="s" x="608" y="238">CAN reach the mint,</text>
+  <text class="s" x="608" y="256">redeems it, and</text>
+  <text class="s" x="608" y="274">opens the session</text>
+
+  <text class="m" x="30" y="322">THE RULE THAT MAKES IT WORK</text>
+  <text class="s" x="30" y="346">A token is worth what its holder can redeem. Hold it offline; redeem it at the mint, or accept the risk knowingly.</text>
+  <text class="s" x="30" y="368">A token spent by somebody else leaves no trace on the router — so never trust a string as if it were a balance.</text>
+</svg>

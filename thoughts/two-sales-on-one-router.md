@@ -186,6 +186,54 @@ proposal does not need either, because it puts the exit on the far side of the
 mesh and lets the router be the thing that is local to the customer. That is a
 simpler shape than the one I was circling.
 
+## What PR #1266 already does, and what it does not
+
+Because "nothing is built" is true of his document and *not* of our repo, and the
+difference decides how much work this actually is.
+
+`tollgate-module-basic-go#1266` adds `src/fips_exit/`. Its own README is careful
+about what that is:
+
+> pure address derivation, configuration validation and an argv operation
+> planner, fw4 guard renderer and read-only link/route collector, **not an
+> operational exit consumer**.
+
+In plain terms, that package can:
+
+- derive a node's outer `fd…` address and inner `100.64.x.y` from a public key,
+  against fips2go's own vectors;
+- validate a static config for a FIPS exit selection, refusing defaults and
+  reserved routing tables;
+- plan the argv it *would* run, and render an fw4 guard, without running
+  anything;
+- serve a purchase: `POST /` verifies a signed claim bound to the sender's
+  address, takes payment, and grants an allotment.
+
+That last one is the one people misread. `cmd/exitserver` is a **purchase
+server** — its header says it exists "so the Android app can buy against it".
+So the direction is **inbound**: it lets others buy from *you*.
+
+**What it does not do:** buy from a fips exit. Nothing in `src/` outside
+`fips_exit` imports the package, and no upstream provider exists for it. That
+half — the router as a *buyer* — is exactly the half nobody has written, which
+is why the proposal is a proposal.
+
+So the honest ledger is:
+
+| | built | where |
+|---|---|---|
+| exit sells packages, advertises, is found | ✅ | fr34aky/fips-exit 0.7.0 |
+| a network is carried through a paid exit | ✅ | fips-exit-client, 0.5.0/0.6.0 |
+| a phone buys from such an exit | ✅ | fips2go 0.16.0 |
+| TollGate *sells* access, and can serve a fips exit's buyer | ✅ | #1266 |
+| **TollGate buys from a fips exit** | ⬜ | **nothing** |
+| TollGate stops selling when the uplink is down | ⬜ | nothing, though `upstream-error-not-connected` exists in the protocol and is never sent |
+
+That row is the whole of Stage 1's remaining work, and it is smaller than the
+document implies — but it is not zero, and it is the row that makes the reseller
+a reseller.
+
+
 ## The open questions worth answering
 
 The document ends with ten. These are the three that decide whether it ships:
@@ -200,6 +248,60 @@ The document ends with ten. These are the three that decide whether it ships:
 
 That third one is sharper than it looks. It is the same problem as finding an
 exit without internet, one layer up, and it has the same shape of answer.
+
+## The chicken-and-egg, and why it is already solved
+
+That last question has an answer, and it was solved before this proposal existed.
+
+A router with no internet of its own cannot reach a mint. Its uplink *is* the
+exit. So the obvious objection writes itself: how does it pay for the thing that
+would let it pay?
+
+**Bearer instruments carry the value across the gap.** Cashu tokens are bearer
+proofs, not account credits. A token is a string of bytes: it can be written on a
+piece of paper, sent over a link that has no route to any mint, and handed
+straight to somebody who *does* have internet. No account, no session, no
+reachable server is needed to *hold* or *transfer* one — only to redeem it.
+
+TollGate already does this deliberately. `src/upstream_session_manager/bootstrap.go`
+implements issue **#239, "Reseller Bootstrap: Zero-Float Mesh Formation"**, and
+its own comment states the problem exactly:
+
+> A freshly configured reseller has no internet, no upstream session and no
+> ecash balance. When its first customer pays, the reseller cannot swap the proof
+> at the mint (that needs the internet it does not have yet), so the wallet-funded
+> payment in `HandleRenewal` can never succeed.
+
+The answer there is not a cleverer wallet. It is to **forward the customer's whole
+first proof upstream, unspent** — no swap, no split, no margin on the first
+transaction. The upstream redeems it at the mint, because the upstream *can*
+reach the mint. The reseller's STA is then authorised, and the remainder of that
+session becomes prepaid float for later customers.
+
+![The chicken and egg, and the bearer instrument that cuts it](assets/bearer-bootstrap.svg)
+
+Two consequences for the fips case, and they are the useful part:
+
+- **A router can pay a fips exit with a token it already holds.** It does not
+  need a mint reachable from its own uplink. `fips-exit-pay buy … --token-file -`
+  takes a token on stdin, which is precisely the shape of "here is a bearer
+  instrument I was carrying".
+- **The token has to come from somewhere reachable.** Either an operator loads
+  it by hand, or a customer's payment supplies it — which is the #239 pattern.
+  What must not happen is pretending the router can mint credit it cannot
+  redeem.
+
+This also settles what "the router's wallet" means in Stage 2. It is not a
+balance it can top up at will; it is a stock of bearer instruments, and how much
+of it exists is a fact about what was handed over, not a number a server will
+tell you on demand.
+
+The failure mode to name, because it is silent: **a token spent at a mint by
+somebody else leaves no trace on the router.** Bearer instruments are only worth
+what their holder can redeem, and a router that trusts a string without
+redeeming it has no defence. That is the same rule as the advert being a hint —
+verify at the authority, or accept the risk knowingly.
+
 
 *Read the proposal itself for Part 2, which is where the file:line references
 live. This note is an attempt to make Part 1 legible, not a substitute for it.*
