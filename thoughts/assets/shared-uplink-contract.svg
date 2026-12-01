@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="title desc">
+<title id="title">Shared vocabulary, independent measurement</title><desc id="desc">Native adapters and customer-path probes produce distinct evidence in a proposed versioned local snapshot. TollGate decides sales eligibility. Customer notices report the decision but do not implement it.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#fbbf24;font-size:17px}.title{font-size:23px;font-weight:700;fill:#f7931a}.small{font-size:15px}.box{fill:#4c1d95;stroke:#f7931a;stroke-width:2}.line{fill:none;stroke:#fbbf24;stroke-width:2;marker-end:url(#arrow)}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="#fbbf24"/></marker></defs>
+<rect width="1000" height="680" rx="16" fill="#3b0764"/>
+<text x="30" y="38" class="title">One local contract — not one implementation</text>
+<text x="30" y="64" class="small">PROPOSED interface · not shipped or agreed by all maintainers</text>
+<rect x="30" y="90" width="440" height="120" rx="12" class="box"/>
+<text x="50" y="120" class="title">Native adapters</text><text x="50" y="148">fips client / Go uplink / Rust uplink</text><text x="50" y="174">Identity, configuration, local diagnostics</text><text x="50" y="195" class="small">Optional allowance, labelled as reported</text>
+<rect x="530" y="90" width="440" height="120" rx="12" class="box"/>
+<text x="550" y="120" class="title">TollGate-owned delivery probes</text><text x="550" y="148">Actual customer path, not management WAN</text><text x="550" y="174">HTTPS payload + DNS + IPv4 / IPv6</text><text x="550" y="195" class="small">Bounded, timestamped — not a guarantee</text>
+<path d="M250 210V245H420V270" class="line"/><path d="M750 210V245H580V270" class="line"/>
+<rect x="180" y="275" width="640" height="130" rx="12" class="box"/>
+<text x="205" y="307" class="title">Versioned local evidence snapshot</text>
+<text x="205" y="337">schema version · path ID · boot / config generation</text>
+<text x="205" y="363">measured results + expiry | native diagnostics | reports</text>
+<text x="205" y="389" class="small">Keep provenance separate. Unknown is not unlimited or healthy.</text>
+<path d="M500 405V445" class="line"/>
+<rect x="180" y="450" width="640" height="95" rx="12" class="box"/>
+<text x="205" y="480" class="title">TollGate policy: may we sell this service?</text>
+<text x="205" y="507">Local evidence governs; diagnostics cannot overrule failure.</text>
+<text x="205" y="532" class="small">Stale / failed / unknown → no ordinary new sale; protect paid credit.</text>
+<path d="M350 545V580H230V595" class="line"/><path d="M650 545V580H770V595" class="line"/>
+<rect x="30" y="600" width="420" height="55" rx="10" class="box"/><text x="48" y="633">Enforce: payment refusal + offer suppression</text>
+<rect x="550" y="600" width="420" height="55" rx="10" class="box"/><text x="570" y="633">Explain: portal status + TIP-01 notices</text>
+</svg>

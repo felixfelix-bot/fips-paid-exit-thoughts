@@ -266,6 +266,62 @@ Consultant recommendations are not implementation evidence or project consensus.
    retained margin at bootstrap. Always verify at the mint authority before
    access. This integration is planned, not tested or shipped.
 
+## The recommendation, drawn end to end
+
+![Proposed shared uplink contract: adapters and independent customer-path probes feed separate evidence into TollGate policy; enforcement and customer notices are distinct outputs](assets/shared-uplink-contract.svg)
+
+[Full-size diagram](assets/shared-uplink-contract.svg) · [PNG](assets/shared-uplink-contract.png)
+
+**A common vocabulary, not a common executable.** Go, Rust and fips-exit retain
+ their own implementations. Small adapters translate native facts into one
+versioned **local** description. This does not replace the FIPS tunnel protocol,
+Cashu payment protocol or TIP-01. It does not require another network service.
+
+### Follow one decision through the diagram
+
+1. The fips adapter reports which exit and tunnel are configured. Go/Rust uplink
+   adapters can report equivalent facts for their implementations. Native client
+   status is local diagnostic evidence; remote package allowance is separately
+   labelled provider-reported information.
+2. TollGate measures delivery through the path used by its customers. A healthy
+   management WAN cannot compensate for a broken customer tunnel. Probes check
+   DNS and bounded HTTPS payloads using independent destinations, with freshness
+   limits and separately identified address families.
+3. The common snapshot preserves both sources without conflating them. Suggested
+   fields are `schema_version`, `path_id`, `boot_id`, `config_generation`,
+   `observed_at`, `valid_for`, `measurements`, `diagnostics` and
+   `reported_entitlement`. These are **proposed field names**, not an existing API.
+4. TollGate's policy decides whether the particular service is sellable. Fresh
+   successful measurements are necessary, not sufficient: paid-path configuration,
+   budget and other local safety checks still apply. Failed or stale probes cannot
+   be overridden by a provider saying everything is fine.
+5. The payment endpoint refuses ordinary new sales and paid offers stop being
+   published while service is unavailable. Existing credit is preserved. The
+   portal and TIP-01 notice explain the decision; **sending a notice alone does
+   not stop a sale**. Controlled first-token bootstrap is a separate transaction,
+   not a claim that internet already works before the upstream purchase.
+
+### What happens if a component is missing?
+
+A missing optional provider-status adapter does not by itself make a measured,
+healthy non-FIPS uplink fail. Missing required customer-path evidence does: it
+means **unknown**, not healthy. A newer unsupported schema version is also
+unknown until its adapter is understood. Versioning and golden fixtures should
+make those cases explicit across implementations.
+
+### The small shared document to agree on
+
+Agree on field meanings, units, freshness and generation rules; distinguish
+measured facts from reported claims; define unsupported/unknown values and
+atomic local updates. Keep purchase commands and wallet recovery outside this
+read-only status schema. Each implementation then owns its adapter, while
+TollGate owns its probe policy and customer protection.
+
+This is the recommended design after review, **not a shipped interface or a
+claim that every maintainer has accepted it**. Local measurement reduces reliance
+on upstream statements; it cannot prove universal connectivity or prevent an
+upstream selectively favouring known probe destinations.
+
 ## Which uplink contract?
 
 ![Uplink contract options: proposed neutral schema, independent delivery probes, native diagnostics, and separate customer outputs](assets/uplink-contract-options.svg)
