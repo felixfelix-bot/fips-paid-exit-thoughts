@@ -212,15 +212,15 @@ In plain terms, that package can:
   reserved routing tables;
 - plan the argv it *would* run, and render an fw4 guard, without running
   anything;
-- serve a purchase: `POST /` verifies a signed claim bound to the sender's
-  address, takes payment, and grants an allotment.
+- expose a purchase handler and bench server with claim verification and a
+  payment-verifier seam. This is not evidence of production Cashu settlement.
 
 That last one is the one people misread. `cmd/exitserver` is a **purchase
 server** — its header says it exists "so the Android app can buy against it".
 So the direction is **inbound**: it lets others buy from *you*.
 
-**What it does not do:** buy from a fips exit. Nothing in `src/` outside
-`fips_exit` imports the package, and no upstream provider exists for it. That
+**What it does not do:** buy from a fips exit. The bench `cmd/exitserver` imports it; that does not make it an operational
+upstream buyer. The reviewed path did not establish a fips upstream provider. That
 half — the router as a *buyer* — is exactly the half nobody has written, which
 is why the proposal is a proposal.
 
@@ -231,8 +231,8 @@ So the honest ledger is:
 | exit sells packages, advertises, is found | ✅ | fr34aky/fips-exit 0.7.0 |
 | a network is carried through a paid exit | ✅ | fips-exit-client, 0.5.0/0.6.0 |
 | a phone buys from such an exit | ✅ | fips2go 0.16.0 |
-| TollGate *sells* access, and can serve a fips exit's buyer | ✅ | #1266 |
-| **TollGate buys from a fips exit** | ⬜ | **nothing** |
+| FIPS purchase handler and bench server | 🟡 | #1266; production settlement not established |
+| **TollGate orchestrates a fips exit purchase** | 🟡 | upstream buyer CLI exists; TollGate integration not established |
 | TollGate stops selling when the uplink is down | ⬜ | nothing, though `upstream-error-not-connected` exists in the protocol and is never sent |
 
 That row is the whole of Stage 1's remaining work, and it is smaller than the
@@ -292,11 +292,9 @@ rules this repo has spent incidents learning.
 - **A second money system at the exit** — the document's own "later" option.
   It argues itself down well: a mint, a market and an adapter on every exit, for
   little that the tunnel does not already give.
-- **Any "resell" that is really "relay with a margin"** — terminating customer
-  traffic under the router's own mesh identity. It makes the router the trusted
-  party and the exit blind, and it breaks the one property worth keeping: the
-  exit meters one address, the router meters its own customers, and neither
-  pretends to see into the other.
+- **Pretending the exit meters individual downstream customers.** The agreed
+  reseller model deliberately carries them under the router’s identity; the
+  router must keep downstream accounting separate from its upstream allowance.
 
 ### The order I would do it in
 
@@ -334,7 +332,9 @@ exit without internet, one layer up, and it has the same shape of answer.
 
 ## The chicken-and-egg, and why it is already solved
 
-That last question has an answer, and it was solved before this proposal existed.
+Bearer transfer solves the router-side mint-connectivity problem. The existing
+TollGate-to-TollGate bootstrap is a precedent, not evidence that the fips adapter
+has already been implemented or tested.
 
 A router with no internet of its own cannot reach a mint. Its uplink *is* the
 exit. So the obvious objection writes itself: how does it pay for the thing that
@@ -383,8 +383,118 @@ The failure mode to name, because it is silent: **a token spent at a mint by
 somebody else leaves no trace on the router.** Bearer instruments are only worth
 what their holder can redeem, and a router that trusts a string without
 redeeming it has no defence. That is the same rule as the advert being a hint —
-verify at the authority, or accept the risk knowingly.
+require redemption at the issuing mint before the receiving exit credits service.
 
+
+## The four decisions, now that they are decided
+
+These were open questions. Four are answered, and the answers change what to
+build — so they are recorded here rather than left in a mailbox.
+
+![Four decisions and what each one settles](assets/four-decisions.svg)
+
+**1 · Working agreement: TollGate prices the link, fips-exit prices the exit.**
+This matches fr34aky’s proposal and the operator’s stated understanding; it is
+not a claim of a separately ratified cross-project standard. That is the sentence Stage 1 rests on, and it is now a decision rather
+than a hope. It also means neither side should grow a second money system "just
+in case" — the boundary is the agreement.
+
+**2 · The uplink contract needs common ground, not one project's output.** The
+question was whose format wins. The answer is neither: a format that only one
+implementation emits is a dependency, and the router is supposed to be
+self-contained. Three options exist, and they are on their own figure below
+because the trade-offs are the interesting part.
+
+**3 · The default mints must overlap, and that is a shipping constraint.**
+Today: TollGate's factory set is `mint.coinos.io` and `mint.minibits.cash/Bitcoin`
+(`config_manager/config_manager_config.go`). A fips exit picks its mints by
+operator choice and *advertises* them — but its own documentation says a client
+**never adopts a mint from an advert**. An operator can configure an accepted intersection at runtime; adverts alone
+must not silently expand trust. Shared defaults are the desired interoperability
+baseline, not a prerequisite for every possible trade.
+
+Two consequences worth stating plainly:
+
+- The default sets are a **contract between implementations**, not a local
+  preference. Changing one silently breaks interop with everyone who did not
+  change — the same failure mode as a pin declared in two places.
+- An offline router needs locally held, unspent proofs from a mint the exit
+  accepts. It does **not** need mint connectivity before buying. The receiving
+  exit must reach the mint to redeem them. Pre-stock suitable denominations: an
+  offline wallet cannot assume it can swap or obtain change.
+
+**4 · Bootstrap with the first proof, the way #239 already does it — verified at
+the mint, always.** Confirmed as the way the fips interaction should work too:
+the customer's first proof goes upstream whole and unspent, no swap, no split, no
+margin, and the upstream redeems it because the upstream can reach the mint.
+
+With one rule attached, and it is not negotiable: **verify at the authority.**
+The receiving exit redeems the proofs at their mint before crediting access.
+Merely checking that a proof is currently unspent is not atomic redemption. The
+offline router must not also redeem the proofs it forwards: that would spend them
+before the exit can receive them. It journals the handoff, reconciles ambiguous
+responses rather than paying twice, and independently tests delivered service.
+The mint is authoritative for token spending, not for whether packets reached
+the internet.
+
+## Contract proposals versus health-policy options
+
+The supplied draft proposes two format-ownership choices: extend fips-exit’s own
+status output, or write a short shared contract for both TollGate implementations.
+Its external-enforcer socket is a separate, optional exit-side integration—not an
+already agreed uplink-status standard. The existing tunnel wire contract is also
+not an uplink-health contract.
+
+**Our proposed common ground:** a versioned local adapter contract with exit
+identity, observed timestamp, freshness limit, measurement path, capabilities,
+local probe results, and separately labelled provider-reported allowance and
+expiry. Keep payment commands separate from status, with durable request IDs and
+explicit ambiguous-outcome recovery. A fips CLI adapter and other uplink adapters
+can implement it without inventing MAC identities. This is a proposal for
+discussion, not an accepted specification or completed implementation.
+
+The A/B/C diagram below compares **health evidence policies**, not three existing
+protocol proposals. Consultant review is still pending.
+
+## Health evidence options
+
+![Three options for the uplink contract, and where each one puts the dependency](assets/uplink-contract.svg)
+
+**Option A — read `fips-exit-client`'s status.** The client already writes
+`/run/fips-exit-client/status` every few seconds: which exit, bytes each way,
+names asked, what was dropped and why. Zero new code on their side, and it
+answers "why" better than any probe can.
+
+*Cost:* the router depends on another program's file format, and on that program
+being installed and running. A router with no exit configured gets nothing.
+
+**Option B — probe our own reachability.** The router fetches a known URL with a
+short timeout, expects specific content, and counts the bytes that actually
+moved. No dependency on anyone's report, and it works with no fips client at all.
+
+*Cost:* it measures *whether*, not *how much is left* — and it costs traffic on
+the very uplink it is testing.
+
+**Option C — local probes plus optional provider diagnostics.** Let local
+measurements govern sales eligibility. Provider status adds context but cannot
+overrule failed or stale customer-path tests. This reduces reliance on upstream
+claims; it does not make selective interference impossible.
+
+The recommendation is **C**, and the ordering matters: the probe decides, the
+status file explains. If the status file is the decision, then an upstream that
+misreports keeps the gate selling — which is precisely the thing we said we
+would not do. If the probe is the decision, a lying upstream gets caught by
+measurement, and the status file is a convenience that can be missing.
+
+Compare local and exit byte counters as a diagnostic, not proof of honesty.
+Headers, direction, retransmissions, sampling windows and restart epochs must
+match before a discrepancy means anything. Probe success is also bounded evidence:
+a selective upstream could favour probe destinations. Use several independent
+HTTPS endpoints through the **customer forwarding path**, not the router’s
+management WAN; validate responses, test DNS and useful payloads, and expire stale
+results. Use hysteresis, bounded probe traffic and outage accounting. Stop new
+sales and paid-service advertising on failure, while retaining local status and
+bootstrap access. Existing customer credit must not disappear during an outage.
 
 *Read the proposal itself for Part 2, which is where the file:line references
 live. This note is an attempt to make Part 1 legible, not a substitute for it.*

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="Three options for the uplink contract: reading the client status file, probing our own reachability, or both with the probe deciding">
+  <style>
+    .bg{fill:#3b0764}
+    .opt{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .pick{fill:#4c1d95;stroke:#fbbf24;stroke-width:2.2}
+    .t{fill:#f7931a;font:600 14px system-ui,sans-serif}
+    .s{fill:#fbbf24;font:400 11.5px/1.5 system-ui,sans-serif}
+    .m{fill:#fbbf24;font:600 10.5px system-ui,sans-serif;letter-spacing:.07em}
+    .bad{fill:#f7931a;font:600 11px system-ui,sans-serif}
+    .ok{fill:#fbbf24;font:600 11px system-ui,sans-serif}
+  </style>
+  <rect class="bg" width="960" height="400" rx="14"/>
+  <text class="m" x="30" y="30">THREE WAYS TO KNOW WHETHER THE UPLINK CARRIES</text>
+
+  <rect class="opt" x="30" y="44" width="286" height="200" rx="9"/>
+  <text class="t" x="46" y="70">A · read their status</text>
+  <text class="m" x="46" y="92">DEPENDS ON THE OTHER PROGRAM</text>
+  <text class="s" x="46" y="114">/run/fips-exit-client/status</text>
+  <text class="s" x="46" y="132">written every few seconds</text>
+  <text class="s" x="46" y="156">+ answers "why" best</text>
+  <text class="s" x="46" y="174">+ zero new code upstream</text>
+  <text class="bad" x="46" y="200">− their format, their changes</text>
+  <text class="bad" x="46" y="218">− nothing if not installed</text>
+  <text class="bad" x="46" y="236">− a misreport keeps us selling</text>
+
+  <rect class="opt" x="337" y="44" width="286" height="200" rx="9"/>
+  <text class="t" x="353" y="70">B · probe ourselves</text>
+  <text class="m" x="353" y="92">INDEPENDENT ENDPOINTS</text>
+  <text class="s" x="353" y="114">fetch a known URL, short</text>
+  <text class="s" x="353" y="132">timeout, count real bytes</text>
+  <text class="s" x="353" y="156">+ self-contained</text>
+  <text class="s" x="353" y="174">+ works with no fips client</text>
+  <text class="bad" x="353" y="200">− measures whether, not how much</text>
+  <text class="bad" x="353" y="218">− costs traffic to test traffic</text>
+
+  <rect class="pick" x="644" y="44" width="286" height="200" rx="9"/>
+  <text class="t" x="660" y="70">C · probe decides, status explains</text>
+  <text class="m" x="660" y="92">RECOMMENDED</text>
+  <text class="s" x="660" y="114">measure delivery, then ask the</text>
+  <text class="s" x="660" y="132">status file why it failed</text>
+  <text class="ok" x="660" y="158">+ honest when the uplink lies</text>
+  <text class="ok" x="660" y="176">+ degrades without the client</text>
+  <text class="ok" x="660" y="194">+ explains a failure in words</text>
+  <text class="bad" x="660" y="220">− two sources to keep in step</text>
+  <text class="bad" x="660" y="238">− more to test</text>
+
+  <text class="m" x="30" y="276">COUNTERS ARE DIAGNOSTICS, NOT PROOF OF HONESTY</text>
+  <text class="s" x="30" y="300">Compare only matching directions, accounting layers, time windows and restart epochs.</text>
+  <text class="s" x="30" y="322">Probe the customer path; management-WAN success is not customer service.</text>
+
+  <text class="s" x="30" y="358">Local probes decide sales eligibility; provider reports add context. Selective probe treatment remains possible.</text>
+  <text class="s" x="30" y="380">That ordering — probe decides, status explains — is the whole point of C.</text>
+</svg>
