@@ -28,6 +28,7 @@ not an upstream buyer. These are approved planning items, not shipped features.
 | 1.5 | First-token zero-float bootstrap | Forward whole/unspent, no swap/split/margin; allow unpaid bootstrap control flow while sales are closed, but admit no customer traffic until mint settlement, authenticated entitlement and fresh path proof |
 | 1.6 | Real router/exit/mint bench test | Purchase, path-bound delivery, cutoff, stale evidence, restart, duplicate submission, timeout and recovery; no result claimed yet |
 | 1.7 | Automate top-up after recovery and outage accounting are proven | Never double-credit downstream or redeem the forwarded token again |
+| 1.8 | Optional: offline acceptance of recipient-locked (NUT-11) proofs with verified NUT-12 DLEQ | Only sole-recipient-key locks; atomic shared spent ledger and reserve-before-grant; bounded credit; reconcile at mint; otherwise default redeem-before-grant |
 
 
 **Measurement design:** compare measured goodput to offered capacity only with
@@ -38,7 +39,9 @@ proof of fraud. Bounded samples do not guarantee all Internet or sustainable
 capacity. Native client status is local diagnostic evidence, not remote authority.
 
 The full [probe-and-gate planning note](two-sales-on-one-router.html#probe-and-gate-design-approved-planning-not-implementation)
-explains the sales/bootstrap state distinction and the proposed contract.
+explains the sales/bootstrap state distinction, the proposed contract, and the
+[optional recipient-locked offline mode](two-sales-on-one-router.html#optional-future-mode-recipient-locked-proofs-intermittent-mint),
+which is a qualified exception — not a timeout fallback — to redeem-before-grant.
 
 ### Probe-and-gate acceptance plan
 

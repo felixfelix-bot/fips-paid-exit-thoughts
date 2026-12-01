@@ -415,8 +415,9 @@ forwarding. Persist the transition to pending and the eventual authenticated
 purchase result. Keep the receiver's mint settlement record distinct from the
 router's exit package acknowledgement; the latter is not direct mint evidence.
 
-**The authority rule is unconditional: settle at the mint before granting
-access.** The receiving exit must reach the accepted mint and successfully
+**The default rule is settle at the mint before granting access.** One optional,
+qualified future mode is described below; it is an explicit acceptance decision,
+never a timeout fallback. The receiving exit must reach the accepted mint and successfully
 redeem the proofs. A failed redemption grants nothing. A timeout is ambiguous,
 not permission to grant and not a reason to blindly retry: reconcile durably
 against the original intent and recoverable transaction outputs. A spent-state
@@ -543,6 +544,61 @@ reduce trust in upstream statements but cannot rule out selective treatment of
 known probe destinations.
 
 
+
+### Optional future mode — recipient-locked proofs, intermittent mint
+
+A receiver that must accept during a mesh mint outage can use
+[NUT-11](https://github.com/cashubtc/nuts/blob/main/11.md) P2PK proofs locked to
+its own public key, plus its **own durable spent ledger**. This is a designed
+extension, **not built**, and it weakens the default evidence position rather
+than replacing it with certainty.
+
+The conditions have to be checked, not assumed:
+
+- **The lock must admit only the recipient key.** Inspect `Secret.data` and
+  every `tags` entry. Reject any `pubkeys` (alternate signers), `refund` keys,
+  an expired `locktime` (unlocked, spendable by anyone), or `n_sigs`/`sigflag`
+  values that widen the signing set. A malformed secret is unspendable anyway;
+  the point is that only `SIG_INPUTS`/`SIG_ALL` with the recipient as the sole
+  signer supports the dedupe argument below.
+- **[NUT-12](https://github.com/cashubtc/nuts/blob/main/12.md) DLEQ must verify,
+  and the mint must support NUT-11 and NUT-12** (check its NUT-06 info). DLEQ
+  establishes offline authenticity of the mint's signature; it says nothing
+  about whether the secret was already spent. Without DLEQ, or against a mint
+  that silently treats P2PK as anyone-can-spend, there is no offline evidence
+  at all.
+- **The recipient key must be uncompromised**, and the ledger must be complete.
+  Dedupe is by the key's own record of `Y = hash_to_curve(secret)`; value spent
+  elsewhere, by a stolen key, or before the ledger existed is invisible.
+- **One atomic ledger across every device and process holding that key** — swap
+  the proof into the ledger as spent *before* granting, survive crashes, and
+  replay recovery. Concurrent processes, a restored backup, a reflashed router
+  or a second phone with the same key can each re-grant a proof the other already
+  consumed. A lost ledger loses the history that made the proof single-use.
+- **Credit must be bounded per proof and per period**, because deferred
+  redemption concentrates risk: the mint may be insolvent, may reject the later
+  swap (keyset final expiry, policy, fee changes), or may never be reached.
+  Offline acceptance is therefore a credit decision under stated assumptions,
+  not settlement. The mint remains the authority; reconciliation after
+  connectivity returns is mandatory, and unresolved proofs must not silently
+  become spendable budget for a further hop.
+
+The useful scenario is a mesh whose exits can reach the mint only intermittently
+— a censored or flaky WAN — while customers need service now. A customer can buy
+proofs pre-locked to the router's key while online, then pay offline; the router
+dedupes and grants bounded service, and redeems in batch when the path returns.
+That is materially better than refusing all sales, but it is not the same claim
+as mint settlement and must be labelled as such in any status or accounting.
+
+**A recipient-locked proof is not portable upstream payment.** The same proof,
+already locked to the router's key, cannot simply be forwarded to an exit
+locked to a *different* key: the exit cannot sign the witness, and the router's
+signature would prove the router's authority rather than the exit's. Cold-start
+upstream payment needs proofs pre-locked to the exit's key, or an online swap
+into a token the exit can spend, or an explicit protocol for that transfer.
+"Only the recipient can spend it, therefore it is certainly unspent" is not a
+guarantee under NUT-11 alone; the guarantee exists only inside the assumptions
+above, and never at the mint's expense.
 
 ## The roadmap
 
