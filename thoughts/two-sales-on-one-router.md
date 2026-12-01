@@ -295,73 +295,73 @@ input. The **interface** should be ours, and it should be shaped now, not later:
 That is the one thing both reviews point at from opposite sides, and it costs
 almost nothing to do while the protocol is still argv.
 
-### Four decisions
+### Updated recommendation after the reviews
 
-**1 · `fips-exit-client` keeps the dataplane. Do not absorb it into Go.**
-It owns the TUN, the fw4 tables, the policy routing and the kill switch, and it
-does so as a package that ships for exactly the routers in question and is being
-revised daily. A Go reimplementation would be a fork of moving code, on a
-firmware that already has one ruleset too many.
+**Correction:** the buyer already exists in the shipped OpenWrt package. The
+missing integration is TollGate orchestrating that buyer, measuring service and
+protecting customer value. My earlier “nobody built the buyer” wording confused
+upstream capability with integration into TollGate.
 
-*High confidence.* The strongest argument is not preference — it is that two
-processes installing nftables rules and consuming packet marks is precisely the
-class of bug this repo's own history is made of (an `accept` in an earlier base
-chain cannot shield a flow from a later `reject`; a `fw4 reload` silently wipes
-whatever was not in a file).
+1. **Keep the packaged transport.** fips-exit-client owns tunnel I/O. Assign one
+   writer per firewall and routing resource; compose persistent OpenWrt policy
+   rather than racing repair loops. Ordinary fw4 reload and firewall stop/flush
+   are different operations and need separate tests.
+2. **Add a neutral uplink adapter, not invented MAC identities.** The current
+   portal-oriented upstream manager is not the fips protocol. Share a versioned
+   vocabulary for service evidence, entitlement and purchase state without
+   copying the transport into Go.
+3. **TollGate probes; measurement governs sales.** Fetch bounded payloads from
+   several independent HTTPS endpoints through the actual customer forwarding
+   path, check expected content and DNS, and record latency, bytes and freshness.
+   Never let management-WAN success certify a broken customer tunnel. Apply
+   hysteresis and deadlines: failed, stale or unknown evidence stops new sales.
+4. **Stop paid advertising as well as sales.** Stop renewal/publication of paid
+   offers and expose unavailability where supported. The payment endpoint must
+   refuse independently because cached adverts survive. Keep local portal,
+   diagnostics and controlled bootstrap available.
+5. **Protect existing purchases.** Persist unused entitlements, pause service-time
+   debits during confirmed outages, and resume without another payment. Journal
+   payment-success/service-failure races and compensate unprovided service under
+   explicit terms. Periodic tests bound detection delay; they cannot eliminate it.
+6. **Expose comparable counters, not a magical honesty ratio.** A discrepancy
+   ratio needs matched accounting layer, direction, time window and boot epoch.
+   A small probe cannot be divided by total tunnel usage. Surface mismatches as
+   diagnostics; calibrated thresholds may suspend sales, but do not prove fraud.
+7. **Provider status explains; it does not certify.** Read fips client status and
+   package information as optional context. They cannot overrule failed local
+   probes, and their absence alone must not disable a healthy non-FIPS uplink.
 
-**2 · Do not grow a provider behind `upstream_session_manager`.** *(provisional)*
-That seam is captive-portal-shaped: `HandleGatewayConnected(interfaceName,
-macAddress, gatewayIP)`, and `UpstreamTollgate` carries `InterfaceName`,
-`MacAddress`, `GatewayIP`, `Advertisement`. A fips exit has none of the four —
-no BSSID, no portal page, no MAC, and an identity that is a hash of a key. This
-is the same mismatch that disqualified `ResellerMode` as the seam, and bending
-it would put a socket-shaped thing behind a portal-shaped interface.
+Buying remains behind a recoverable interface. The CLI is useful for the bench;
+a production adapter must preserve pending outcomes and order identity across
+crashes. A subprocess timeout is not permission to issue another token. The
+reviews disagree on CLI versus native purchase adapters; neither choice makes
+wallet and network operations atomic.
 
-**3 · The one thing worth putting in Go is the "stop selling" switch.**
-*(provisional)* Read `/run/fips-exit-client/status`, and when the uplink is not
-carrying, refuse to take money. TIP-01 already defines the notice for it — a
-kind 21023 with `["code", "upstream-error-not-connected"]` — and the Go code
-emits no such event today. That is a small, testable addition that removes the
-worst failure mode in the whole design: charging a customer for an uplink that
-is not carrying.
+The bearer bootstrap is required, with a compatibility gate: at the inspected
+0.7.0 revision the exit accepts net token value from the package price through
+price plus 10%, after mint fees. Forward a compatible whole first token or use
+pre-stocked suitable proofs; do not assume any customer payment fits any package.
+The exit redeems at the mint before crediting access. The router must not also
+redeem the same forwarded proof.
 
-**4 · Buying stays with `fips-exit-pay`, fed by TollGate's bearer instruments.**
-`fips-exit-pay buy <npub> <package> --token-file -` already does the work, and
-the token comes from the wallet — or, on a cold start, from the customer's own
-first proof, as [#239](https://github.com/OpenTollGate/tollgate-module-basic-go)
-already does upstream. Reimplementing Cashu buying in Go would mean a second
-copy of counter discipline, swap rules and reconciliation — the exact body of
-rules this repo has spent incidents learning.
+**Review caveats:** one reviewer’s claim that network mode was absent was stale;
+0.7.0 implements it. We also reject the suggestion that a preliminary NUT-07
+check replaces redemption. The optional TollGate payment face at the exit remains
+an option, not a requirement for this integration.
 
-### What I would refuse to build
+### Implementation and evidence order
 
-- **A fips provider that speaks the portal protocol.** It would have to invent
-  a MAC and a gateway IP that do not exist.
-- **A second money system at the exit** — the document's own "later" option.
-  It argues itself down well: a mint, a market and an adapter on every exit, for
-  little that the tunnel does not already give.
-- **Pretending the exit meters individual downstream customers.** The agreed
-  reseller model deliberately carries them under the router’s identity; the
-  router must keep downstream accounting separate from its upstream allowance.
+1. Implement customer-path probes and freshness/state transitions with failure tests.
+2. Wire payment refusal and paid-advert suppression; preserve paid customer value.
+3. Add normalized counter diagnostics and optional provider-status explanations.
+4. Exercise existing buyer + locally held proofs, then automate recoverable top-ups.
+5. Prove boot, restart, WAN-up/tunnel-down, DNS, IPv6, exhaustion, fw4 reload/flush,
+   endpoint failure, cached offers and recovery on the router bench.
 
-### The order I would do it in
-
-1. Read the status file, send the 21023 notice, and **stop selling** when the
-   uplink is down. It is the safety property, and it needs nothing from anyone
-   else.
-2. Buy a package by hand with `fips-exit-pay` and a token from the wallet — proof
-   that the bearer instrument path works end to end on a router.
-3. On the bench, put a real exit on the LAN and run a real router against it:
-   mDNS discovery, purchase, carrying, cutoff. This is the measurement nobody
-   else can make.
-4. Only then automate the top-up, and only after deciding what happens to an
-   already-paid customer when the uplink dies mid-session.
-
-*The one thing I am confident about without any review: nothing in steps 1–3
-requires changing the exit, and that is the sign the boundary is in the right
-place.*
-
-
+These are **planned changes**, not a claim that the Go probe-and-gate runtime is
+implemented. The [roadmap](roadmap.html) carries the acceptance criteria. Probes
+reduce trust in upstream statements but cannot rule out selective treatment of
+known probe destinations.
 
 ## The open questions worth answering
 
