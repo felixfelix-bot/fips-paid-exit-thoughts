@@ -7,31 +7,42 @@ date: 2026-12-01
 
 # Roadmap
 
-Three tracks, and they are deliberately not ordered into one list: two of them
-are ours to ship, and the third is ours to *start* and somebody else's to
-finish. Mixing them produces a plan that looks parallel and is not.
+Three tracks, and they are deliberately not ordered into one list: our integration work and collaborative feasibility work have different
+dependencies. None of the planned integration below is claimed shipped.
 
 ![Three tracks, and where each one is blocked](assets/roadmap.svg)
 
 ## Track 1 — the reseller (ours, and the shortest path to a working product)
 
-The router buys a fips exit's access and sells it to its own customers. This is
-the track with a shipped uplink underneath it and nothing on top.
+The upstream `fips-exit-pay` buyer is **shipped**. Missing work is TollGate
+orchestration, independent measurement/gating and wallet bootstrap integration,
+not an upstream buyer. These are approved planning items, not shipped features.
 
-| # | Item | Depends on | Falsified by |
-|---|---|---|---|
-| 1.1 | Read `/run/fips-exit-client/status` as an uplink-health input | nothing — the file exists and is written every few seconds | the file's format is not stable across releases; check at 0.8 |
-| 1.2 | Emit the TIP-01 kind-21023 notice with `code: upstream-error-not-connected` | 1.1 | the notice is not what clients actually read (`merchant.go` builds the advertisement; check what a client subscribes to) |
-| 1.3 | **Stop selling while the uplink is not carrying** | 1.1, 1.2 | a paying customer is left holding time they cannot use — this is the row that must not fail |
-| 1.4 | Buy a package by hand: `fips-exit-pay buy … --token-file -` with a token from the wallet | a bearer instrument to spend | the token path needs a mint the router can reach |
-| 1.5 | Cold start: forward a customer's first proof upstream, `#239`-style | 1.4 | the exit does not accept a proof it did not issue |
-| 1.6 | Bench: real exit on the LAN, real router, mDNS → purchase → carrying → cutoff | 1.4 | anything in 1.1–1.4 turns out to be wrong on hardware, which is the usual outcome |
-| 1.7 | Automate the top-up | 1.3, 1.6, and a decision about mid-session uplink death | — |
+| # | Planned item | Acceptance / failure boundary |
+|---|---|---|
+| 1.1 | Neutral versioned local schema and native-client/Go/Rust adapters | Separate local diagnostics, authenticated entitlement, settlement and delivery evidence; reject stale/missing observations |
+| 1.2 | Independent multi-target fetch probes | Expected content, bounded timeout, delivered byte counts; force customer forwarding/FIPS exit path, with no WAN fallback in `MODE=network`; no sole external endpoint dependency |
+| 1.3 | Fail-closed sales gate with recovery hysteresis | Suspend new sales before money moves; withdraw availability adverts (remote caches can persist until TTL); retain explanatory local portal and existing credit |
+| 1.4 | Orchestrate the shipped buyer with durable intents | Preserve token identity, mint/unit/fees/package bounds; timeout means reconciliation, not blind retry |
+| 1.5 | First-token zero-float bootstrap | Forward whole/unspent, no swap/split/margin; allow unpaid bootstrap control flow while sales are closed, but admit no customer traffic until mint settlement, authenticated entitlement and fresh path proof |
+| 1.6 | Real router/exit/mint bench test | Purchase, path-bound delivery, cutoff, stale evidence, restart, duplicate submission, timeout and recovery; no result claimed yet |
+| 1.7 | Automate top-up after recovery and outage accounting are proven | Never double-credit downstream or redeem the forwarded token again |
 
-**The one rule that governs this track:** no customer is ever charged for an
-uplink that is not carrying. Everything above is in service of that sentence.
+**Measurement design:** compare measured goodput to offered capacity only with
+matching units and windows, recording sampling and load limits. Reconcile byte
+accounting separately with matching scope/window, direction, overhead and probe
+bytes. Fetch bytes divided by an exit package counter is not a health ratio or
+proof of fraud. Bounded samples do not guarantee all Internet or sustainable
+capacity. Native client status is local diagnostic evidence, not remote authority.
+
+The full [probe-and-gate planning note](two-sales-on-one-router.html#probe-and-gate-design-approved-planning-not-implementation)
+explains the sales/bootstrap state distinction and the proposed contract.
 
 ## Track 2 — the phone as an exit (ours to start, not ours to finish)
+
+**Ownership clarification:** this is our feasibility/prototype roadmap in
+collaboration with fr34aky, not a reason to decline building it. The historical
+heading is retained for incoming links. Agree scope before upstream changes.
 
 This is the item worth being precise about, because "a phone can sell" and "a
 phone cannot sell" have both been said and only one of them is true.
@@ -75,9 +86,9 @@ shipped is the most expensive kind of progress, because it looks like a product.
 
 | # | Question | Who answers |
 |---|---|---|
-| 3.1 | Does TollGate price the link and fips-exit the exit? | both projects |
+| 3.1 | Operator agrees: TollGate prices the link, fips-exit the exit | record our position; broader project agreement not independently verified |
 | 3.2 | Who owns the uplink-contract format — his status output, or a shared note? | both |
-| 3.3 | Mints: the exit's and the router's must overlap. What is the common set? | both |
+| 3.3 | Seek substantial default mint overlap across stakeholders | coordinated goal, not an audited/accomplished inventory |
 | 3.4 | Does an exit permit resale, and who answers for the customer's traffic? | his call |
 | 3.5 | Two revisions of the Cashu Spilman channel draft — converge? | both |
 | 3.6 | IPv6 end to end through the exit | measurement |

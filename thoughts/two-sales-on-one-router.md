@@ -223,8 +223,9 @@ So the direction is **inbound**: it lets others buy from *you*.
 
 **What it does not do:** buy from a fips exit. The bench `cmd/exitserver` imports it; that does not make it an operational
 upstream buyer. The reviewed path did not establish a fips upstream provider. That
-half — the router as a *buyer* — is exactly the half nobody has written, which
-is why the proposal is a proposal.
+The upstream buyer CLI is already **shipped**. What remains is TollGate
+orchestration, independent measurement/gating, and wallet bootstrap integration;
+“buyer not built” was the wrong description.
 
 So the honest ledger is:
 
@@ -311,6 +312,36 @@ credit must not disappear during an outage. Authenticated exit
 package state establishes the exit's entitlement claim, not delivered bytes;
 mint settlement evidence establishes payment, not a working tunnel. Preserve
 all three as separate facts.
+
+### Probe-and-gate design — approved planning, not implementation
+
+Fetch real content from multiple independent targets, validate expected content,
+apply a bounded timeout, and count successfully delivered bytes. Avoid making
+one external endpoint the sole dependency. **Force the probes through the
+customer forwarding/FIPS exit path:** in `MODE=network`, router-originated
+traffic can bypass the tunnel through WAN. A router-local fetch without that
+binding is not evidence about customer delivery.
+
+Fail closed on stale or missing evidence. Define failure/recovery hysteresis
+and freshness limits so flapping does not reopen sales on one lucky response.
+Suspend new sales **before money moves**, stop or withdraw availability
+advertising, and account for remote cached adverts surviving until their TTL.
+Keep the local portal available to explain the outage and support recovery.
+
+Keep readiness and bootstrap separate: allow the unpaid control-plane forwarding
+of the whole first token needed to acquire upstream service. That exception is
+not customer data admission. Admit customer traffic only after mint settlement,
+authenticated entitlement and fresh path proof. Reconcile ambiguous purchases
+rather than creating a second charge. Outages must preserve existing credit.
+
+**Measured versus claimed health has two different comparisons.** A throughput
+ratio compares measured goodput with offered capacity in the same units and
+measurement window, recording load and sampling limits. Byte-accounting
+reconciliation compares counters with matched scope/window, direction, overhead
+and probe-byte treatment. Raw fetch bytes divided by the exit package counter
+is neither an honest health ratio nor evidence of fraud. A bounded sample cannot
+guarantee all Internet destinations or sustainable capacity. Local daemon status
+remains a diagnostic, not remote authority and not a substitute for these tests.
 
 ### Customer notices and discovery are separate outputs
 
