@@ -21,8 +21,6 @@
   --accent-2-text: #6d28d9;
 }
 
-}
-
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -242,7 +240,10 @@ main > p > em:only-child {
   margin-top: -8px;
 }
 
-/* figures */
+/* figures: reset browser margins and constrain intrinsic SVG widths. */
+figure { margin: 28px 0; min-width: 0; }
+figure img { max-width: 100%; }
+figcaption { overflow-wrap: anywhere; }
 img {
   display: block;
   width: 100%;

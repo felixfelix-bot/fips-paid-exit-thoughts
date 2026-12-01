@@ -59,6 +59,6 @@
   <text class="s" x="608" y="274">opens the session</text>
 
   <text class="m" x="30" y="322">THE RULE THAT MAKES IT WORK</text>
-  <text class="s" x="30" y="346">A token is worth what its holder can redeem. Hold it offline; redeem it at the mint, or accept the risk knowingly.</text>
+  <text class="s" x="30" y="346">Planned for fips: hold and forward offline; always settle at the mint before access. No settlement, no grant.</text>
   <text class="s" x="30" y="368">A token spent by somebody else leaves no trace on the router — so never trust a string as if it were a balance.</text>
 </svg>

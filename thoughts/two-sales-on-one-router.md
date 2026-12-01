@@ -1,7 +1,7 @@
 ---
 title: "Two sales on one router: reading the fips-exit proposal"
 description: "What fr34aky built, what he is proposing, and where the two are different. With the three questions that keep coming up: selling an exit or selling Wi-Fi, why a phone can buy but not sell, and whether any of this needs the internet."
-status: "Note · 2026-12-01"
+status: "Note · updated 2026-12-02"
 date: 2026-12-01
 ---
 
@@ -100,7 +100,7 @@ per admitted client, the `ip6_tunnel` module, a per-client forward firewall, fiv
 capabilities and `no-new-privileges`. An unprivileged app has none of that, which
 is why the tractable form is probably *one* peer rather than N.
 
-## Nothing here needs the internet
+## Local discovery needs no internet
 
 A claim of mine that the shipped 0.7.0 has since overtaken. I had argued that
 two fips nodes could not find each other, and that the blocker was topology —
@@ -159,8 +159,9 @@ The fourth is the one that matters, and Stage 2 exists because of it.
 
 One narrow interface, called the uplink contract: `fips-exit-client` reports
 whether the uplink carries, why not, and what is left, and takes a token to buy
-with. TollGate stops selling while the uplink is not carrying, caps its speeds
-to what the path carries, and pays from its own wallet.
+with. TollGate would stop selling while the uplink is not carrying, cap its speeds
+to measured capacity, and pay from its wallet or a whole first-customer token.
+These are proposed integration behaviors, not an already implemented contract.
 
 The reason this is not optional is TollGate's own rule: **never charge for
 something you cannot deliver.** A Rust TollGate customer who bought a speed pays
@@ -213,15 +214,15 @@ In plain terms, that package can:
   reserved routing tables;
 - plan the argv it *would* run, and render an fw4 guard, without running
   anything;
-- serve a purchase: `POST /` verifies a signed claim bound to the sender's
-  address, takes payment, and grants an allotment.
+- expose a purchase handler and bench server with claim verification and a
+  payment-verifier seam. This is not evidence of production Cashu settlement.
 
 That last one is the one people misread. `cmd/exitserver` is a **purchase
 server** — its header says it exists "so the Android app can buy against it".
 So the direction is **inbound**: it lets others buy from *you*.
 
-**What it does not do:** buy from a fips exit. Nothing in `src/` outside
-`fips_exit` imports the package, and no upstream provider exists for it. That
+**What it does not do:** buy from a fips exit. The bench `cmd/exitserver` imports it; that does not make it an operational
+upstream buyer. The reviewed path did not establish a fips upstream provider. That
 half — the router as a *buyer* — is exactly the half nobody has written, which
 is why the proposal is a proposal.
 
@@ -232,316 +233,209 @@ So the honest ledger is:
 | exit sells packages, advertises, is found | ✅ | fr34aky/fips-exit 0.7.0 |
 | a network is carried through a paid exit | ✅ | fips-exit-client, 0.5.0/0.6.0 |
 | a phone buys from such an exit | ✅ | fips2go 0.16.0 |
-| TollGate *sells* access, and can serve a fips exit's buyer | ✅ | #1266 |
-| **TollGate buys from a fips exit** | ⬜ | **nothing** |
+| FIPS purchase handler and bench server | 🟡 | #1266; production settlement not established |
+| **TollGate orchestrates a fips exit purchase** | 🟡 | upstream buyer CLI exists; TollGate integration not established |
 | TollGate stops selling when the uplink is down | ⬜ | nothing, though `upstream-error-not-connected` exists in the protocol and is never sent |
 
 That row is the whole of Stage 1's remaining work, and it is smaller than the
 document implies — but it is not zero, and it is the row that makes the reseller
 a reseller.
 
-## What I would build, and what I would refuse
+## Four operator positions, and what remains proposed
 
-*A recommendation, with its confidence marked. Three independent adversarial
-reviews were run: one argued the case **for** absorbing the client into Go, one
-argued **for** keeping it behind a process boundary, and one checked the Cashu
-mechanics of the bearer-instrument bootstrap. The first two split — and they split
-on exactly one question, which is worth reading carefully rather than averaging.
-The third changed one of my claims, and that correction is below.*
+**Correction · 2026-12-02.** The previous review summary confused local
+client diagnostics with a remote upstream's self-report, and overstated Cashu
+verification and bootstrap guarantees. This section replaces those claims.
+Consultant recommendations are not implementation evidence or project consensus.
 
-### What the two opposing reviews actually agreed on
+1. **TollGate prices the link; fips-exit prices the exit.** The operator agrees
+   with this division. That records our position, not independently verified
+   agreement by every project or stakeholder.
+2. **Make the uplink contract explicit.** Compare native status adapters with a
+   neutral, versioned local schema. Our recommendation is the neutral schema,
+   implementation-specific adapters, our own path-bound delivery probes, and
+   native diagnostics alongside them. This is a proposal, not a shipped contract.
+3. **Seek substantial default mint overlap across stakeholders.** This is a
+   coordination goal, not an accomplished or audited inventory. Compare the
+   customer's tokens, router acceptance and exit acceptance, including units,
+   keysets, fees and package bounds; a matching mint URL alone is insufficient.
+4. **Support a zero-float first purchase in the fips integration.** Forward the
+   first customer's token whole and unspent: no router-side swap, split or
+   retained margin at bootstrap. Always verify at the mint authority before
+   access. This integration is planned, not tested or shipped.
 
-They disagreed about where the client lives, and agreed about nearly everything
-that matters:
+## Which uplink contract?
 
-- **Both** say the dataplane must have one owner, and that two processes
-  installing nftables rules and consuming packet marks is the #782 class of bug.
-- **Both** say the captive-portal-shaped `upstream_session_manager` seam does not
-  fit and must not be bent to fit.
-- **Both** say the "stop selling when the uplink is not carrying" switch is the
-  highest-value thing to build, and that a subprocess seam gives it nothing to
-  hang an error on.
-- **Both** treat the buy path as separable from the dataplane.
+![Uplink contract options: proposed neutral schema, independent delivery probes, native diagnostics, and separate customer outputs](assets/uplink-contract-options.svg)
 
-The one point they split on: **does buying belong in Go too, or is it fine to
-shell out to `fips-exit-pay`?**
+[Full-size SVG](assets/uplink-contract-options.svg) · [PNG](assets/uplink-contract-options.png)
 
-**The case for absorbing** is atomicity and error space. `buy` as a subprocess is
-a second spender against a wallet that has a single-writer lock; if the process
-dies mid-flight, TollGate sees a nonzero exit code and a possibly-burned proof
-with no compensating path. And an exit code plus stderr prose cannot distinguish
-"exit unreachable" from "terms rotated" from "package exhausted" from "token
-spent" — which is precisely why `upstream-error-not-connected` has never been
-emit-able.
+### Option 1 — adapt the native client's status
 
-**The case for the boundary** is that absorbing does not merge the kernel objects,
-only the processes: the TUN, table 5171 and `inet fips_exit_client` stay separate
-and order-sensitive, while `fw4 reload` — the real arbiter — runs outside your
-binary either way. It also keeps attacker-influenced input (tunnel traffic, a
-status file, config) out of the address space that holds the wallet's flock, and
-turns "port every dataplane change from a repo that shipped six releases in a day"
-into a pinned `.ipk` version.
+A router-local adapter can consume the native client's status and diagnostics.
+That is **local daemon status**, not a remote upstream reporting on itself. It
+can explain tunnel setup, selected exit and local failures, but cannot alone
+prove customer delivery. Pin the supported client version and test its actual
+output; the source proposal describes new machine-readable status output, not
+an already agreed cross-project schema.
 
-**What I take from the split.** They are both right, because they are answering
-different questions. The **implementation** should stay with him: a native Go
-client today would be a bug-compatible fork of a moving target, and it would put
-the wallet in the same address space as parsing the exit operator's network
-input. The **interface** should be ours, and it should be shaped now, not later:
+### Option 2 — a neutral versioned local schema, with adapters
 
-> Define the Go `PurchaseClient` interface, implement it over `fips-exit-pay`
-> today, and swap the implementation to native the day a versioned wire spec
-> exists. Absorb the seam now; absorb the code when it is specified.
+This is the recommended common contract. Define a small local representation
+with explicit version, exit/path identity, observation time, freshness deadline,
+units, reason codes and unknown/stale states. Separate diagnostic observations,
+authenticated exit package state and locally measured delivery instead of
+flattening them into one optimistic `carrying` boolean. Go, Rust and the native
+client need their own adapters and conformance fixtures; none follows merely
+from writing the schema. Purchase intents and results need their own typed,
+durable state, not just an exit code and stderr.
 
-That is the one thing both reviews point at from opposite sides, and it costs
-almost nothing to do while the protocol is still argv.
+### Independent probes complement either schema
 
-### Four decisions
+Use **our own path-bound egress measurements**: DNS, a connection and a bounded
+byte transfer through the selected exit and the route customers actually use.
+Bind probes to that path and reject fallback through another WAN; otherwise a
+healthy router management uplink can conceal a broken customer tunnel. Compare
+local counters and observed delivery, with explicit freshness and failure
+thresholds. A successful sample is evidence for that path at that time, not a
+guarantee of sustained capacity. An unknown or stale result must not silently
+become permission to sell.
 
-**1 · `fips-exit-client` keeps the dataplane. Do not absorb it into Go.**
-It owns the TUN, the fw4 tables, the policy routing and the kill switch, and it
-does so as a package that ships for exactly the routers in question and is being
-revised daily. A Go reimplementation would be a fork of moving code, on a
-firmware that already has one ruleset too many.
+Probes are not an alternative to the schema: they supply evidence it transports.
+Native diagnostics remain useful for explaining failure. Use several independent
+probe destinations and bounded traffic; a selective upstream could favor probes.
+Match counter direction, overhead, sampling windows and restart epochs before
+interpreting local/exit discrepancies. Stop new sales and paid-service advertising
+on failure, but retain local status and bootstrap access. Existing customer
+credit must not disappear during an outage. Authenticated exit
+package state establishes the exit's entitlement claim, not delivered bytes;
+mint settlement evidence establishes payment, not a working tunnel. Preserve
+all three as separate facts.
 
-*High confidence.* The strongest argument is not preference — it is that two
-processes installing nftables rules and consuming packet marks is precisely the
-class of bug this repo's own history is made of (an `accept` in an earlier base
-chain cannot shield a flow from a later `reject`; a `fw4 reload` silently wipes
-whatever was not in a file).
+### Customer notices and discovery are separate outputs
 
-**2 · Do not grow a provider behind `upstream_session_manager`.** *(provisional)*
-That seam is captive-portal-shaped: `HandleGatewayConnected(interfaceName,
-macAddress, gatewayIP)`, and `UpstreamTollgate` carries `InterfaceName`,
-`MacAddress`, `GatewayIP`, `Advertisement`. A fips exit has none of the four —
-no BSSID, no portal page, no MAC, and an identity that is a hash of a key. This
-is the same mismatch that disqualified `ResellerMode` as the seam, and bending
-it would put a socket-shaped thing behind a portal-shaped interface.
+TIP-01's Go-facing kind 21023 notice and `upstream-error-not-connected` code are
+customer-facing error vocabulary, **not an agreed shared health contract**.
+Rust does not automatically implement it. A Go adapter may map a local failure
+to that notice; a Rust adapter must use its own supported controls. Neither
+notification is itself the stop-selling enforcement action.
 
-**3 · The one thing worth putting in Go is the "stop selling" switch.**
-*(provisional)* Read `/run/fips-exit-client/status`, and when the uplink is not
-carrying, refuse to take money. TIP-01 already defines the notice for it — a
-kind 21023 with `["code", "upstream-error-not-connected"]` — and the Go code
-emits no such event today. That is a small, testable addition that removes the
-worst failure mode in the whole design: charging a customer for an uplink that
-is not carrying.
+Periodic state notices would require a defined heartbeat/cadence, freshness and
+subscription or delivery semantics. Silence without those is not a health
+protocol. Discovery adverts and mDNS locate candidates and advertise terms;
+they do not prove delivery or settlement. The proposal's kind 10021 is a
+**possible later Go TollGate face**, not the existing fips mDNS advert.
 
-**4 · Buying stays with `fips-exit-pay`, fed by TollGate's bearer instruments.**
-`fips-exit-pay buy <npub> <package> --token-file -` already does the work, and
-the token comes from the wallet — or, on a cold start, from the customer's own
-first proof, as [#239](https://github.com/OpenTollGate/tollgate-module-basic-go)
-already does upstream. Reimplementing Cashu buying in Go would mean a second
-copy of counter discipline, swap rules and reconciliation — the exact body of
-rules this repo has spent incidents learning.
+## Bearer instruments bridge connectivity, not verification
 
-### What I would refuse to build
+A router without an uplink may be unable to contact an internet-hosted mint.
+It can still hold and transfer token bytes to a receiver that can reach that
+mint. The existing Go bootstrap pattern described in
+`src/upstream_session_manager/bootstrap.go` (#239) is the precedent, not proof
+that the fips integration already works.
 
-- **A fips provider that speaks the portal protocol.** It would have to invent
-  a MAC and a gateway IP that do not exist.
-- **A second money system at the exit** — the document's own "later" option.
-  It argues itself down well: a mint, a market and an adapter on every exit, for
-  little that the tunnel does not already give.
-- **Any "resell" that is really "relay with a margin"** — terminating customer
-  traffic under the router's own mesh identity. It makes the router the trusted
-  party and the exit blind, and it breaks the one property worth keeping: the
-  exit meters one address, the router meters its own customers, and neither
-  pretends to see into the other.
+![Forward a whole unspent token; the receiver settles at the mint before access](assets/bearer-bootstrap.svg)
 
-### The order I would do it in
+For fips, the requirement is to forward the customer's **whole first token,
+unspent**, without a swap, split or retained margin. Do not book the same token
+as both spendable router revenue and upstream payment. The downstream grant
+must be tied to the resulting purchase exactly once, not credited again on a
+retry; the router must never redeem the forwarded token a second time.
 
-1. Read the status file, send the 21023 notice, and **stop selling** when the
-   uplink is down. It is the safety property, and it needs nothing from anyone
-   else.
-2. Buy a package by hand with `fips-exit-pay` and a token from the wallet — proof
-   that the bearer instrument path works end to end on a router.
-3. On the bench, put a real exit on the LAN and run a real router against it:
-   mDNS discovery, purchase, carrying, cutoff. This is the measurement nobody
-   else can make.
-4. Only then automate the top-up, and only after deciding what happens to an
-   already-paid customer when the uplink dies mid-session.
+Before submission, durably preserve the token identity (a stable reference to
+the exact proof set), customer intent, selected exit and package, accepted mint
+and unit, fees, price bounds and expected entitlement. Protect token secrets;
+do not put bearer tokens in logs. Reject an incompatible token/package before
+forwarding. Persist the transition to pending and the eventual authenticated
+purchase result. Keep the receiver's mint settlement record distinct from the
+router's exit package acknowledgement; the latter is not direct mint evidence.
 
-*The one thing I am confident about without any review: nothing in steps 1–3
-requires changing the exit, and that is the sign the boundary is in the right
-place.*
+**The authority rule is unconditional: settle at the mint before granting
+access.** The receiving exit must reach the accepted mint and successfully
+redeem the proofs. A failed redemption grants nothing. A timeout is ambiguous,
+not permission to grant and not a reason to blindly retry: reconcile durably
+against the original intent and recoverable transaction outputs. A spent-state
+response alone does not establish who received value or whether this purchase
+was fulfilled. This is a required recovery design, not a claim that today's CLI
+already supplies every needed facility.
 
+### Cashu mechanics, checked against the specifications
 
+- **Basic proofs are not publicly verifiable from cached mint keys alone.**
+  In [NUT-00](https://github.com/cashubtc/nuts/blob/main/00.md), checking
+  `C = k · hash_to_curve(secret)` uses the mint's **private** key `k`, not
+  its public key. The earlier article's offline verification claim was wrong.
+- **Optional DLEQ is different.**
+  [NUT-12](https://github.com/cashubtc/nuts/blob/main/12.md) permits offline
+  cryptographic signature validation with the required DLEQ data and public
+  keys. It does **not** prove a token is unspent and never substitutes for
+  mint-authoritative settlement before access.
+- **Successful swap settles receipt.**
+  [NUT-03](https://github.com/cashubtc/nuts/blob/main/03.md) invalidates inputs
+  and returns new signatures to the receiver. Only after successful settlement
+  should the corresponding grant be committed. A losing double-spend attempt
+  is refused; it is not an accepted loss of delivered service.
+- **A state check is not a reservation.**
+  [NUT-07](https://github.com/cashubtc/nuts/blob/main/07.md) reports pending,
+  spent or unspent state. Check-then-grant leaves a TOCTOU race; it does not
+  consume the token or prove payment to this receiver.
+- **Denominations and fees constrain offline purchases.**
+  [NUT-02](https://github.com/cashubtc/nuts/blob/main/02.md) defines keysets,
+  units and input fees. NUT-03 explicitly gives an example where holdings
+  cannot compose the target amount without a mint swap. Arbitrary offline
+  holdings therefore do not guarantee an exact package price. Validate the
+  actual package's under/overpayment bounds and fees; do not assume support
+  for blind-change outputs in the exit purchase interface.
+- **Rotation is not the whole lifetime policy.** NUT-02 accepts inactive
+  keysets as inputs and requires active output keysets, but also defines an
+  optional final expiry. Check supported keysets and expiry, mint availability
+  and solvency rather than promising tokens last indefinitely. Size any
+  pre-funded reserve from measured demand and risk policy, not an invented
+  number of weeks or a universal preference for large proofs.
 
-## The open questions worth answering
+These authoritative NUT documents were checked on 2026-12-02. They specify
+Cashu mechanics; they do not prove that a particular exit release implements
+our full recovery and access policy.
 
-The document ends with ten. These are the three that decide whether it ships:
+### More than one hop is not ruled out
 
-1. **Do both projects agree that TollGate prices the link and fips-exit prices
-   the exit?** Everything in Stage 1 rests on that one sentence.
-2. **Who owns the uplink contract's format?** fips-exit's status output, or a
-   short shared note both TollGate implementations follow.
-3. **Do the mints overlap?** The exit's mints and the router's accepted mints
-   must share at least one, or nothing can be paid upstream — and a router with
-   no internet of its own cannot reach a mint on the internet at all.
-
-That third one is sharper than it looks. It is the same problem as finding an
-exit without internet, one layer up, and it has the same shape of answer.
-
-## The chicken-and-egg, and why it is already solved
-
-That last question has an answer, and it was solved before this proposal existed.
-
-A router with no internet of its own cannot reach a mint. Its uplink *is* the
-exit. So the obvious objection writes itself: how does it pay for the thing that
-would let it pay?
-
-**Bearer instruments carry the value across the gap.** Cashu tokens are bearer
-proofs, not account credits. A token is a string of bytes: it can be written on a
-piece of paper, sent over a link that has no route to any mint, and handed
-straight to somebody who *does* have internet. No account, no session, no
-reachable server is needed to *hold* or *transfer* one — only to redeem it.
-
-TollGate already does this deliberately. `src/upstream_session_manager/bootstrap.go`
-implements issue **#239, "Reseller Bootstrap: Zero-Float Mesh Formation"**, and
-its own comment states the problem exactly:
-
-> A freshly configured reseller has no internet, no upstream session and no
-> ecash balance. When its first customer pays, the reseller cannot swap the proof
-> at the mint (that needs the internet it does not have yet), so the wallet-funded
-> payment in `HandleRenewal` can never succeed.
-
-The answer there is not a cleverer wallet. It is to **forward the customer's whole
-first proof upstream, unspent** — no swap, no split, no margin on the first
-transaction. The upstream redeems it at the mint, because the upstream *can*
-reach the mint. The reseller's STA is then authorised, and the remainder of that
-session becomes prepaid float for later customers.
-
-![The chicken and egg, and the bearer instrument that cuts it](assets/bearer-bootstrap.svg)
-
-Two consequences for the fips case, and they are the useful part:
-
-- **A router can pay a fips exit with a token it already holds.** It does not
-  need a mint reachable from its own uplink. `fips-exit-pay buy … --token-file -`
-  takes a token on stdin, which is precisely the shape of "here is a bearer
-  instrument I was carrying".
-- **The token has to come from somewhere reachable.** Either an operator loads
-  it by hand, or a customer's payment supplies it — which is the #239 pattern.
-  What must not happen is pretending the router can mint credit it cannot
-  redeem.
-
-This also settles what "the router's wallet" means in Stage 2. It is not a
-balance it can top up at will; it is a stock of bearer instruments, and how much
-of it exists is a fact about what was handed over, not a number a server will
-tell you on demand.
-
-### The mechanics, checked against NUT-00 to NUT-07
-
-The claim above is a protocol fact, not a hope, but the split matters and I had
-it slightly wrong.
-
-**A proof is verified offline.** A Cashu proof is `(amount, id, secret, C)`, and
-validity is `k·hash_to_curve(secret) == C` against the mint's public key for that
-keyset. That check needs **cached keys, not the mint.** The payer needs no
-connectivity at all. So does a receiver who only wants to know "is this a real
-signature" — which is necessary and *not sufficient*.
-
-**Redemption needs the mint, and only the exit can do it.** A NUT-03 swap spends
-the router's proofs and returns fresh ones. That is the only operation that
-moves value. The exit has internet by definition — an exit without one is a
-relay, not an exit — so this is fine. But it means the exit must **refuse to sell
-when its own mint is unreachable**, rather than grant on an offline validity
-check. A verifier that answers "the signature is good" is not the same as one
-that answers "I was paid".
-
-**Double-spend is the receiver's race to lose, and the fix is ordering.** The
-mint marks a secret spent on first redemption; a second attempt fails. So
-*checkstate-then-grant* is a TOCTOU window in which two receivers can both see
-`UNSPENT` and only one swap wins. The rule is **redeem-then-grant**: one atomic
-swap consumes the proofs and produces the exit's own outputs, and the grant
-happens only after that returns. The loser accepts the loss — bounded per token,
-and bounded in aggregate only by the exit declining to sell to a repeat
-defaulter, which is reputation, not protocol. The exit must also persist the swap
-*intent* before submitting it, or a crash mid-swap leaves it unable to tell
-"spent and unredeemed" from "never spent" and it double-grants on retry.
-
-**Keyset rotation is milder than it looks.** NUT-02 says proofs from retired
-keysets are still accepted as *inputs*; only outputs must be active. Tokens
-survive rotation and swap forward on first use, and there is no protocol TTL. The
-real risks are a mint that *deletes* a retired keyset (retention is mint policy,
-not protocol), mint insolvency, and a unit mismatch. The honest operational rule
-is "treat ecash as expiring": swap the balance forward whenever connectivity
-exists, and do not let value sit idle for months.
-
-**Exact amounts are possible.** Any sum is representable, so the common
-assumption that you must overpay is wrong. Two frictions, both small: input fees
-(`input_fee_ppk`) mean paying 1000 sats as six small proofs costs more than as
-one large one, so hold few large proofs; and change can be returned offline by
-sending pre-computed blind outputs *with* the token — at the cost of the router
-being unable to check whether the exit double-spends that change.
-
-The failure mode to name, because it is silent: **a token spent at a mint by
-somebody else leaves no trace on the router**, and an under-funded router still
-answers on the mesh, so it looks alive and carries nothing. That is the same rule
-as the advert being a hint — verify at the authority, or accept the risk
-knowingly — and it is why the router needs an explicit "no budget" alarm over the
-mesh, and a hard lockout of *selling* below one package.
-
-And one limit that follows directly and is worth saying before anyone designs a
-chain: **a middle router with no uplink cannot redeem, so it cannot settle.** It
-can extend credit or gamble. This model composes one hop — router to an exit that
-has internet — and not further. Proxying redemption through the upstream would
-make the exit the settlement authority for someone else's sale, which is the one
-thing a bearer instrument is supposed to avoid.
-
-
-*Read the proposal itself for Part 2, which is where the file:line references
-live. This note is an attempt to make Part 1 legible, not a substitute for it.*
+A middle router without mint connectivity cannot independently settle at that
+moment. That does not make multi-hop bootstrap impossible: forwarding can
+continue to a mint-connected receiver, or a separately designed control path
+can reach the mint. The mint remains settlement authority. Each hop still needs
+explicit entitlement, accounting and recovery rules; forwarding the same bearer
+instrument cannot settle multiple independent sales. Multi-hop behavior remains
+an unverified design problem, not a protocol impossibility or a tested feature.
 
 ## The roadmap
 
-Nothing below is committed to a date, and the order is by dependency rather than
-by appeal. The first four items are TollGate's and are small; the fifth is
-someone else's and we should not build it.
+This is **our roadmap**, with collaboration where another project is involved.
+No feature implementation or upstream changes are part of this article update.
 
-**1 · A "stop selling" switch in Go — the highest value per line in the design.**
-Read `/run/fips-exit-client/status`; when the uplink is not carrying, refuse to
-take money, and emit the event the protocol already defines: a kind 21023 with
-`["code", "upstream-error-not-connected"]`. The Go implementation defines that
-code and has never sent it. This removes the worst failure mode in the whole
-design — charging a customer for an uplink that is not carrying — and it is
-testable against a fake status file in a plain `go test`.
+1. **Specify and test the uplink contract.** Keep the native client as dataplane
+   owner; define the neutral local schema and Go/Rust adapters with freshness,
+   failure and restart semantics. Add our own path-bound probes and retain
+   native diagnostics. Stop-selling enforcement must fail closed on unknown
+   delivery; customer notices are an output, not the enforcement mechanism.
+2. **Define the purchase seam and recovery.** Wrap the existing buy tool only
+   after checking its machine-readable responses and reconciliation support.
+   Persist token identity and intent before invoking it. A hard timeout must
+   lead to reconciliation, never an assumed failure followed by another spend.
+3. **Prototype first-token bootstrap on fips.** Whole/unspent forwarding, no
+   swap, split or margin; accepted mint/unit/fees/package bounds; successful
+   mint settlement before access; one downstream credit. Test failure,
+   double-spend, timeout, crash and replay cases. This is not yet a tested path.
+4. **Coordinate default mint overlap and reserve policy.** Inventory the actual
+   stakeholders' defaults and acceptance rules, then agree substantial overlap.
+   Support optional pre-funding and low-budget alarms without making a funded
+   wallet a prerequisite for the intended zero-float bootstrap.
+5. **Phone-as-exit feasibility and prototype, with fr34aky.** Investigate serving
+   authenticated mesh peers from a phone, including the forwarding model,
+   Android privileges, battery and lifecycle limits. Scope a minimal prototype
+   collaboratively before promising delivery. This is ours to initiate, not
+   something dismissed as “not ours to build”; upstream changes require their
+   own agreement. It is separate from transparent keyless hotspot tethering.
 
-**2 · A `PurchaseClient` interface, implemented over `fips-exit-pay`.**
-The seam, not the code. `Find`, `Terms`, `Buy(token)`, `Package` — four methods,
-with the current implementation shelling out and parsing only documented
-machine-readable output. This is what both reviews converge on: it makes the buy
-path typed and testable now, and makes a native implementation a drop-in later if
-a versioned wire spec ever exists. It must carry a hard deadline and a
-process-group kill, because a hung CLI would otherwise block the captive portal.
-
-**3 · Buy the package with a bearer instrument from the wallet.**
-`fips-exit-pay buy <npub> <package> --token-file -` already does the work; the
-token comes from TollGate's wallet, or on a cold start from the customer's own
-first proof as [#239](https://github.com/OpenTollGate/tollgate-module-basic-go)
-already does upstream. Do not reimplement Cashu buying in Go: that would mean a
-second copy of the derivation-counter discipline, swap rules and reconciliation —
-the exact body of rules this repo spent several incidents learning.
-
-**4 · The pre-funding runbook, and the alarm that goes with it.**
-An operator installs a router at a site with no uplink. Before it goes offline, it
-must hold ecash from a mint the exit accepts, sized to several weeks of expected
-spend, in few large proofs. Then it must *say* when that stock runs low — over
-the mesh, because there is no other channel — and refuse to sell below one
-package. Under-funding is not a crash: the router keeps answering and carries
-nothing, which is the failure mode most likely to be mistaken for "working".
-
-**5 · A phone as a fips exit — real, and not ours to build.**
-A mesh peer arriving at a phone over fips has its own key-derived address; it
-authenticates as a peer, and a phone can serve it. That needs an exit role and a
-forwarding path in the app, neither of which exists today, and the platform does
-not forbid it — only the *keyless tethering* variant is closed, and that is a
-different problem. It is fr34aky's product decision and his codebase. We should
-say the path is open, and not pretend to build it.
-
-**What stays off the roadmap.** Absorbing `fips-exit-client`'s dataplane. Growing
-a provider behind `upstream_session_manager`. A TollGate money system on the
-exit. Multi-hop resale on a bearer rail — a middle router with no uplink cannot
-redeem, so it cannot settle, and making the upstream redeem for it would put
-settlement authority in the hands of the party that also confirms the claim.
-
-**The measurement that would change all of it** is still undone: one router, one
-exit on its LAN, one paid package, one customer whose traffic actually goes
-through. Two hours of work. Every paragraph above is reading until that runs.
+The integration gate remains a bench test: router, exit, compatible mint,
+first-token purchase, customer traffic through the selected path, and cutoff
+when delivery or entitlement fails. No end-to-end result is claimed here.

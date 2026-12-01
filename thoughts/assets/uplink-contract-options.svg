@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="790" viewBox="0 0 1240 790" role="img" aria-labelledby="t d">
+<title id="t">Uplink contract: options and recommendation</title>
+<desc id="d">Proposed neutral local schema plus our own path-bound probes and native diagnostics. Customer notices and discovery remain separate outputs. No shared implementation is claimed.</desc>
+<rect width="1240" height="790" fill="#fdfcf9"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#14181f">
+<text x="36" y="46" font-size="26" font-weight="bold">An uplink contract is not a customer notice</text>
+<text x="36" y="78" font-size="18">Recommendation: neutral schema + our own delivery probes + native diagnostics</text>
+<rect x="30" y="104" width="1180" height="112" rx="8" fill="#ffffff" stroke="#64748b"/>
+<text x="48" y="133" font-size="21" font-weight="bold">1 · Native status adapter — integration option</text>
+<text x="48" y="163" font-size="18">Read router-local client status through a version-pinned adapter.</text>
+<text x="48" y="191" font-size="18">Useful diagnostics; not remote self-report and not proof of delivery.</text>
+<rect x="30" y="230" width="1180" height="112" rx="8" fill="#eff8fb" stroke="#64748b"/>
+<text x="48" y="259" font-size="21" font-weight="bold">2 · Neutral versioned local schema — proposed recommendation</text>
+<text x="48" y="289" font-size="18">Define identity, units, freshness, unknown states and failure semantics.</text>
+<text x="48" y="317" font-size="18">Go, Rust and native-client adapters need their own conformance tests.</text>
+<rect x="30" y="356" width="1180" height="112" rx="8" fill="#ecfdf3" stroke="#64748b"/>
+<text x="48" y="385" font-size="21" font-weight="bold">3 · Our path-bound probes — complement, not a competing schema</text>
+<text x="48" y="415" font-size="18">Measure DNS, connections and bounded transfers through the customer exit path.</text>
+<text x="48" y="443" font-size="18">Exclude alternate-WAN fallback. Samples are evidence, not a capacity guarantee.</text>
+<rect x="30" y="482" width="1180" height="112" rx="8" fill="#ffffff" stroke="#64748b"/>
+<text x="48" y="511" font-size="21" font-weight="bold">Separate facts — do not collapse into one green light</text>
+<text x="48" y="541" font-size="18">Local diagnostics explain setup; authenticated package state describes entitlement.</text>
+<text x="48" y="569" font-size="18">Mint settlement proves receipt; our path-bound measurements test delivery.</text>
+<rect x="30" y="608" width="1180" height="112" rx="8" fill="#ffffff" stroke="#64748b"/>
+<text x="48" y="637" font-size="21" font-weight="bold">Separate outputs — customer notices and discovery</text>
+<text x="48" y="667" font-size="18">TIP-01 kind 21023: Go customer error vocabulary, not a shared health contract.</text>
+<text x="48" y="695" font-size="18">Rust needs its own adapter. Discovery finds candidates; it proves no delivery.</text>
+<text x="36" y="764" font-size="18">Proposed contract, not shipped consensus. Periodic status needs explicit cadence and stale-state rules.</text>
+</g></svg>
