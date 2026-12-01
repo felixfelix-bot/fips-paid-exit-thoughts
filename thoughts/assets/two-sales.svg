@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="Two sales on one router: the router sells the link to customers and buys the exit from the mesh">
+  <style>
+    .bg{fill:#3b0764}.panel{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .t{fill:#f7931a;font:600 15px/1.35 system-ui,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px/1.4 system-ui,sans-serif}
+    .m{fill:#fbbf24;font:600 12px system-ui,sans-serif;letter-spacing:.06em}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .dash{stroke:#fbbf24;stroke-width:1.6;fill:none;stroke-dasharray:6 5;opacity:.7}
+  </style>
+  <rect class="bg" width="960" height="330" rx="14"/>
+  <text class="m" x="30" y="36">CUSTOMER SIDE</text>
+  <text class="m" x="700" y="36">MESH SIDE</text>
+
+  <rect class="panel" x="30" y="96" width="150" height="86" rx="10"/>
+  <text class="t" x="48" y="128">Customers</text>
+  <text class="s" x="48" y="150">no fips needed</text>
+  <text class="s" x="48" y="168">portal + Cashu</text>
+
+  <rect class="panel" x="300" y="72" width="250" height="134" rx="10"/>
+  <text class="t" x="322" y="104">TollGate router</text>
+  <text class="s" x="322" y="128">sells the link:</text>
+  <text class="s" x="322" y="146">price, meter, cut off</text>
+  <text class="s" x="322" y="172">buys the exit:</text>
+  <text class="s" x="322" y="190">pays the mesh node</text>
+
+  <rect class="panel" x="668" y="96" width="150" height="86" rx="10"/>
+  <text class="t" x="686" y="128">fips exit</text>
+  <text class="s" x="686" y="150">priced per GB</text>
+  <text class="s" x="686" y="168">carries all IP</text>
+
+  <rect class="panel" x="858" y="96" width="72" height="86" rx="10"/>
+  <text class="t" x="866" y="132">inter-</text>
+  <text class="t" x="866" y="150">net</text>
+
+  <path class="line" d="M180 139 H296" />
+  <path class="line" d="M550 139 H664" />
+  <path class="line" d="M818 139 H854" />
+
+  <text class="s" x="186" y="128">pays the router</text>
+  <text class="s" x="560" y="128">pays the exit</text>
+
+  <path class="dash" d="M300 232 H550" />
+  <text class="s" x="318" y="256">one uplink, shared by every customer</text>
+
+  <text class="s" x="30" y="300">Two sales, two prices, two metres. The exit never sees the customers — to it they are all the router.</text>
+</svg>

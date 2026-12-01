@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="Two layers: TollGate prices the link locally, fips-exit prices the exit service at the far end">
+  <style>
+    .bg{fill:#3b0764}
+    .card{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .good{fill:#4c1d95;stroke:#fbbf24;stroke-width:1.5}
+    .t{fill:#f7931a;font:600 15px system-ui,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px/1.5 system-ui,sans-serif}
+    .m{fill:#fbbf24;font:600 11.5px system-ui,sans-serif;letter-spacing:.07em}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.7}
+  </style>
+  <rect class="bg" width="960" height="400" rx="14"/>
+
+  <text class="m" x="30" y="38">THE LINK — priced by TollGate</text>
+  <rect class="card" x="30" y="52" width="400" height="118" rx="10"/>
+  <text class="s" x="52" y="82">A device joins the Wi-Fi and pays the router.</text>
+  <text class="s" x="52" y="104">Known by IP or MAC. Needs nothing installed.</text>
+  <text class="s" x="52" y="126">Stopped at the router, which is why a keyless</text>
+  <text class="s" x="52" y="148">customer can be served at all.</text>
+
+  <text class="m" x="530" y="38">THE EXIT — priced by fips-exit</text>
+  <rect class="good" x="530" y="52" width="400" height="118" rx="10"/>
+  <text class="s" x="552" y="82">A node pays an exit to carry its packets out.</text>
+  <text class="s" x="552" y="104">Known by its key-derived fd address.</text>
+  <text class="s" x="552" y="126">Stopped at the exit, which is why it cannot</text>
+  <text class="s" x="552" y="148">bill a customer it does not have a key for.</text>
+
+  <path class="line" d="M120 300 H840"/>
+  <circle cx="120" cy="300" r="6" fill="#f7931a"/>
+  <circle cx="840" cy="300" r="6" fill="#f7931a"/>
+  <text class="s" x="120" y="326">customer</text>
+  <text class="s" x="792" y="326">internet</text>
+
+  <path class="line" d="M330 300 V186" stroke-dasharray="5 4"/>
+  <path class="line" d="M700 300 V186" stroke-dasharray="5 4"/>
+  <text class="s" x="336" y="206">router gates here</text>
+  <text class="s" x="706" y="206">exit gates here</text>
+
+  <text class="s" x="30" y="376">They are not competing designs. One prices access to the next hop; the other prices carriage to the internet.</text>
+</svg>

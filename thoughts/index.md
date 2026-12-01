@@ -17,6 +17,17 @@ treating them as one.
 
 ## The notes
 
+### [Two sales on one router](two-sales-on-one-router.html)
+
+fr34aky's proposal, read carefully and separated into what shipped and what is
+still a design. The router sells the link to its customers and buys the exit over
+the mesh; the exit never learns who the customers are. Covers the three
+questions that keep coming up — selling an exit versus selling Wi-Fi, why a
+phone can buy but not sell, and whether any of it needs the internet — including
+where my own earlier notes got those wrong and how 0.7.0 and 0.16.0 overtook them.
+
+*Three figures. Start here for the proposal.*
+
 ### [Selling Wi-Fi from a phone](selling-wifi-from-a-phone.html)
 
 A phone can't run a captive portal — no nftables, no ARP table, no control over its

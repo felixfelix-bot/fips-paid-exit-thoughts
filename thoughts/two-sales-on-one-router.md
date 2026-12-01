@@ -1,0 +1,207 @@
+---
+title: "Two sales on one router: reading the fips-exit proposal"
+description: "What fr34aky built, what he is proposing, and where the two are different. With the three questions that keep coming up: selling an exit or selling Wi-Fi, why a phone can buy but not sell, and whether any of this needs the internet."
+status: "Note · 2026-12-01"
+date: 2026-12-01
+---
+
+# Two sales on one router
+
+The proposal arrived as a document, not as a release. That distinction is the
+first thing to hold on to, because *"he built it"* and *"he proposes it"* are
+both true here about different parts.
+
+**Built, shipped, today:** the exits found themselves on a local network
+(fips-exit 0.7.0), the client became an OpenWrt package (0.6.0), a router can
+carry a whole network behind it (0.5.0), and the phone app finds and buys from
+those exits (fips2go 0.16.0).
+
+**Proposed, not built:** the part where a TollGate router resells a fips exit's
+access to its own customers. The document says so in its second paragraph —
+*"Nothing here is built yet"* — and that sentence deserves to be quoted rather
+than paraphrased, because the rest of the document is detailed enough to read
+like a shipping plan.
+
+![Two sales on one router](assets/two-sales.svg)
+
+## The idea in one paragraph
+
+A TollGate router sells internet to the devices around it. A fips exit sells
+internet to nodes on the mesh. Put them together and the router buys its own
+internet *from the exit*, over the mesh, and resells it to its customers by
+TollGate's existing rules. The exit never learns who the customers are: to the
+exit, all of them are the router.
+
+That is the whole concept. Everything else in the document is what it costs to
+make it true.
+
+## Selling an exit, or selling Wi-Fi?
+
+Both, and they are two different sales at two different layers. This is the
+question worth getting exactly right, because the two are easy to swap.
+
+**TollGate sells the link.** Access to the next node: the Wi-Fi in front of a
+customer. It prices, meters and cuts off a device near the router. That is what
+a captive portal is for, and it is why a customer with nothing installed can
+still be served.
+
+**fips-exit sells the exit.** A service at the far end of the mesh path: carry
+my packets to the internet. It prices in bytes per GB, it is paid in Cashu, and
+the node that uses it pays the exit.
+
+The proposal's own framing is that **each project prices what it is good at**,
+and the two meet on one router that does both. That is a clean division and it
+is the reason no new protocol is needed for the first stage.
+
+![Each layer prices what it is good at](assets/two-layers.svg)
+
+Where the document is careful, and worth copying: it does not claim the customer
+gains anything from the fips part. From the customer's seat nothing changed. They
+joined a Wi-Fi, saw a portal, paid, and got internet. What changed is *where the
+router's own internet comes from* — and that is an operator-side fact.
+
+## Why a phone can buy but not sell
+
+This one I got wrong in an earlier note, so both the wrong version and the
+correction belong here.
+
+**The wrong version.** I read `shim/src/exit.rs` in fips2go, found a refusal —
+*"exit node npub: that is this phone's own npub"* — and concluded a phone cannot
+be an exit. That is a misreading. The refusal is a guard against **selecting
+yourself as your own upstream**, which would be a routing loop. It says nothing
+about whether a phone could sell to somebody else.
+
+**The correction.** A phone *can* be an exit for other mesh nodes. What it
+cannot do — on a stock, unrooted Android — is the specific thing I was actually
+testing: be a **transparent gateway for a keyless device on its hotspot**.
+
+That distinction matters, and it is narrow:
+
+- A **mesh peer** connecting to a phone-exit arrives over fips, with its own
+  key-derived address. It is a real peer, it authenticates, and the phone can
+  serve it. This is engineering someone would have to do, and it is not in the
+  shipped app — but nothing about it is impossible.
+- A **keyless tethering client** arrives on `ap0` with a MAC and no uid. To
+  meter it, an app must see forwarded traffic. Android routes that traffic
+  straight to the uplink (rule 21000 matches `iif=ap0` before any VPN rule is
+  reached), tells apps `upstream` only for networks with
+  `NET_CAPABILITY_NOT_VPN`, and exposes the client list as a `@SystemApi` whose
+  own javadoc says it is unfit for security decisions. Google closed that
+  request as **Infeasible**.
+
+So the honest sentence is: **the phone can sell to mesh peers; the phone cannot
+be a free-of-charge transparent gateway for keyless devices.** Those were
+collapsed into one claim before, and they should not have been.
+
+## Nothing here needs the internet
+
+A claim of mine that the shipped 0.7.0 has since overtaken. I had argued that
+two fips nodes could not find each other, and that the blocker was topology —
+no public endpoint, and public relay rendezvous deliberately disabled on this
+fleet.
+
+Both of those observations were true and neither was the whole story, because
+**they only apply to nodes on different networks**. On one network, mDNS finds
+an exit with no relay and no internet at all. The release notes for 0.7.0 say
+it plainly, and `find` listens for three seconds to the network it is already
+on.
+
+That reframes the deployment story rather than patching it: a router with a
+hotel Wi-Fi, or a mobile link behind carrier NAT, or no uplink of its own at
+all, can still reach an exit — if the exit is beside it.
+
+## What is built, and what is proposed
+
+Four releases shipped between 12:09 and 21:45 UTC on one day. The temptation is
+to read the proposal as the completion of those releases. It is not: the
+releases are the exit side getting *findable and installable*, and the proposal
+is about the router side, which has not been written.
+
+![Built and proposed, side by side](assets/built-vs-proposed.svg)
+
+The document splits the router side into two stages, and the split is the useful
+part.
+
+### Stage 1 — the two protocols meet on the router
+
+The router runs `fips-exit-client` in network mode for the customer network. It
+finds an exit, buys a package with a Cashu token, and sends what its customers
+send into the tunnel. TollGate does what it already does: portal, price, meter,
+cut off.
+
+The proposal is specific about what already works here, and the specificity is
+what makes it credible — unpaid customers stay blocked because `proxyd` rejects
+anything forwarded from `br-lan` not in `@allowed`; metering covers the tunnel
+because `tollgated`'s chain names no interface; the two do not collide because
+firewall tables, marks and routing tables are all distinct.
+
+And it names four things that do **not** work:
+
+1. Paid customers cannot resolve `tollgate.lan`, because the exit's DNS relay
+   answers every name and the portal answers its own name only to devices it
+   redirects.
+2. Unpaid customers' DNS goes out the router's own uplink — which a router with
+   no uplink does not have.
+3. TollGate can offer speeds the mesh path cannot carry.
+4. **The package is topped up by hand, and TollGate keeps selling when the exit
+   does not carry.**
+
+The fourth is the one that matters, and Stage 2 exists because of it.
+
+### Stage 2 — the router runs its uplink by itself
+
+One narrow interface, called the uplink contract: `fips-exit-client` reports
+whether the uplink carries, why not, and what is left, and takes a token to buy
+with. TollGate stops selling while the uplink is not carrying, caps its speeds
+to what the path carries, and pays from its own wallet.
+
+The reason this is not optional is TollGate's own rule: **never charge for
+something you cannot deliver.** A Rust TollGate customer who bought a speed pays
+every second, even when nothing moves. A Go TollGate customer pays and gets
+nothing. Stage 1 leaves both of those live.
+
+### Later, and explicitly not the proposal
+
+The exit could speak TollGate as well, becoming one more way to pay it. The
+document argues against its own idea persuasively: a second money system on
+every exit — a mint, a market, `tollgated` and an adapter — for a benefit that
+is mostly already covered, since anyone buying from a fips exit needs the
+tunnel on their side anyway, and that already includes a buyer.
+
+## What this means for the plan I had
+
+Three corrections to my own earlier writing, all of which the document or the
+releases forced:
+
+- **"fips-exit-client for OpenWrt, hopefully in a few days"** — shipped, 0.6.0,
+  `.ipk` for 24.10 and `.apk` for 25.12 on two architectures.
+- **"mDNS, not built"** — built, 0.7.0, and `find` uses it.
+- **"fips-exitd on OpenWrt needs a musl build"** — still true and now done, and
+  I have run one on a router.
+
+And one correction in the other direction, which is the more useful kind: I had
+written that a phone selling would need a *phone exit*, and that a Docker
+container on a machine beside it was the answer for a phone *buying*. The
+proposal does not need either, because it puts the exit on the far side of the
+mesh and lets the router be the thing that is local to the customer. That is a
+simpler shape than the one I was circling.
+
+## The open questions worth answering
+
+The document ends with ten. These are the three that decide whether it ships:
+
+1. **Do both projects agree that TollGate prices the link and fips-exit prices
+   the exit?** Everything in Stage 1 rests on that one sentence.
+2. **Who owns the uplink contract's format?** fips-exit's status output, or a
+   short shared note both TollGate implementations follow.
+3. **Do the mints overlap?** The exit's mints and the router's accepted mints
+   must share at least one, or nothing can be paid upstream — and a router with
+   no internet of its own cannot reach a mint on the internet at all.
+
+That third one is sharper than it looks. It is the same problem as finding an
+exit without internet, one layer up, and it has the same shape of answer.
+
+*Read the proposal itself for Part 2, which is where the file:line references
+live. This note is an attempt to make Part 1 legible, not a substitute for it.*
+
+

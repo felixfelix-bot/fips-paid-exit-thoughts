@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="What shipped on 2026-11-30 versus what the document proposes for the router">
+  <style>
+    .bg{fill:#3b0764}
+    .ship{fill:#4c1d95;stroke:#fbbf24;stroke-width:1.6}
+    .prop{fill:#4c1d95;stroke:rgba(247,147,26,0.45);stroke-width:1.6;stroke-dasharray:7 5}
+    .t{fill:#f7931a;font:600 15px system-ui,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px/1.45 system-ui,sans-serif}
+    .m{fill:#fbbf24;font:600 11.5px system-ui,sans-serif;letter-spacing:.07em}
+    .tag{fill:#f7931a;font:600 11px system-ui,sans-serif;letter-spacing:.08em}
+  </style>
+  <rect class="bg" width="960" height="430" rx="14"/>
+
+  <text class="m" x="30" y="36">SHIPPED — 2026-11-30</text>
+  <rect class="ship" x="30" y="50" width="430" height="44" rx="9"/>
+  <text class="tag" x="46" y="70">0.5.0</text>
+  <text class="s" x="46" y="87">a network behind a router (MODE=network)</text>
+
+  <rect class="ship" x="30" y="104" width="430" height="44" rx="9"/>
+  <text class="tag" x="46" y="124">0.6.0</text>
+  <text class="s" x="46" y="141">the client as an OpenWrt package (.ipk / .apk)</text>
+
+  <rect class="ship" x="30" y="158" width="430" height="44" rx="9"/>
+  <text class="tag" x="46" y="178">0.7.0</text>
+  <text class="s" x="46" y="195">exits announced by mDNS; find uses it</text>
+
+  <rect class="ship" x="30" y="212" width="430" height="44" rx="9"/>
+  <text class="tag" x="46" y="232">0.16.0</text>
+  <text class="s" x="46" y="249">the phone finds and buys from such exits</text>
+
+  <text class="m" x="520" y="36">PROPOSED — not built</text>
+  <rect class="prop" x="520" y="50" width="410" height="96" rx="9"/>
+  <text class="t" x="538" y="76">Stage 1 — meet on the router</text>
+  <text class="s" x="538" y="98">Router buys a package, sends its customers</text>
+  <text class="s" x="538" y="116">into the tunnel. Top-ups by hand. Two DNS</text>
+  <text class="s" x="538" y="134">fixes needed on the TollGate side.</text>
+
+  <rect class="prop" x="520" y="158" width="410" height="96" rx="9"/>
+  <text class="t" x="538" y="184">Stage 2 — the uplink contract</text>
+  <text class="s" x="538" y="206">Client reports carrying / why not / what is</text>
+  <text class="s" x="538" y="224">left. TollGate stops selling and pays from</text>
+  <text class="s" x="538" y="242">its wallet. The exit does not change.</text>
+
+  <rect class="prop" x="520" y="266" width="410" height="62" rx="9"/>
+  <text class="t" x="538" y="292">Later — the exit speaks TollGate</text>
+  <text class="s" x="538" y="314">Argued against in the document itself.</text>
+
+  <text class="s" x="30" y="300">The releases make the exit findable and</text>
+  <text class="s" x="30" y="320">installable. They do not write the router</text>
+  <text class="s" x="30" y="340">side, which is what the document is about.</text>
+
+  <text class="s" x="30" y="404">Read the dashed boxes as a design, not a changelog: the document says so in its second paragraph.</text>
+</svg>

@@ -1,13 +1,18 @@
 ---
 title: What still needs to be built
 description: Every component in dependency order, then who owns it and why — with what exists today, what is design-only, what nobody has started, and which items are ours to claim because we have merge rights and a hardware bench.
-status: "Checklist · 2026-11-30"
-date: 2026-11-30
+status: "Checklist · 2026-12-01"
+date: 2026-12-01
 ---
 
 Everything the notes have argued for, reduced to things that either exist, are
 design-only, or do not exist at all. Letters follow
 [the settled alphabet](alphabet.html).
+
+**Reflects fips-exit 0.7.0 and fips2go 0.16.0** (2026-11-30). Three rows moved
+from 🟡 to ✅ since the first version, and the notes beside them now say when and
+why — see [Two sales on one router](two-sales-on-one-router.html) for the
+proposal these releases sit beside, and for which parts are still a design.
 
 **Status key:** ✅ exists and is released · 🟡 design or partial, not released ·
 ⬜ nobody has started · ❌ refused by design · ❓ an open question that blocks the
@@ -93,7 +98,7 @@ The mode with the most shipped parts, and the only one tested end to end on a ph
 | find paid exits on Nostr | ✅ | kind 30078, `d=fips-exit`, `access=paid` with price/packages/mints/port |
 | buy access + tunnel chosen apps | ✅ | in-app wallet, per-app split tunnel |
 | fips node on OpenWrt | ✅ | `fips` v0.5.3 `.ipk`/`.apk`, aarch64 + x86_64, musl |
-| `fips-exitd` on OpenWrt | 🟡 | **needs a musl build.** Deps are `libc` + its own `net` crate, so a build not a port |
+| `fips-exitd` on OpenWrt | ✅ | **built and run.** A static aarch64 musl build, 544 KB, no `INTERP`; started on a GL-MT3000 and its control socket answered (`stat` → `ok epoch=… accounts=0 resolver=0 counts=0`) |
 | gate client ⇄ real `fips-exitd` | 🟡 | client written; **only ever tested against a fake daemon** |
 | TollGate → payment → access wiring | ⬜ | the rail exists on the TollGate side; the exit side is unconnected |
 | publish TollGate's own advert | ⬜ | kind 10021 is built and signed but **never sent to a relay** |
@@ -125,7 +130,7 @@ The most work, and the only mode that reaches a device which speaks nothing but 
 
 | Item | Status | Notes |
 |---|---|---|
-| `fips-exit-client` for OpenWrt | 🟡 | freaky: "hopefully available in a few days". `client.md` is phases 1–3 of 8; **no OpenWrt code in the tree today** |
+| `fips-exit-client` for OpenWrt | ✅ | **shipped in 0.6.0.** `.ipk` (24.10) and `.apk` (25.12) for `x86_64` and `aarch64_cortex-a53`, a procd service, and `daemon --up` for a service manager without `ExecStartPost=` |
 | `fips-gateway` (DNAT/SNAT to the mesh) | ✅ | exists in fips, needs `CAP_NET_ADMIN` + nftables — router-only by construction |
 | **downstream accounting** (who bought what, used how much) | ⬜ | **the real work.** The exit collects upstream, but it cannot see a C client, so the router's own ledger lands entirely in TollGate |
 | upstream supply: router buys a package at the exit | ⬜ | no new accounting — the ordinary fips-exit-pay client path. Proves the reseller model |
@@ -145,7 +150,7 @@ Two tiers, complementary rather than alternatives.
 | relay that exists only on the mesh | ✅ | `ws://npub1lx2m36…dpz.fips`, in the `default` list, no DNS or certificate |
 | six public relays beside it | ✅ | so one network refusing an advert cannot hide an exit |
 | advert TTL + republish | ✅ | valid 3h, republished hourly; a dead exit drops out on its own |
-| local discovery by mDNS | 🟡 | freaky's "later" — **not built** |
+| local discovery by mDNS | ✅ | **built in 0.7.0.** An exit with `ADVERT_MDNS=on` announces its signed advert via Avahi (`_fips-exit._udp`); `fips-exit-pay find` listens three seconds on the network it is on, and marks those exits *announced on this network*. No relay, no internet. An hourly timer keeps the advert fresh |
 | **TollGate service discovery via Nostr relays (opt-in)** | ⬜ | **new, see below** |
 
 ### 4.1 TollGate service discovery over Nostr relays — opt-in
@@ -252,8 +257,10 @@ The useful question is not "what is left" but "what is ours". Three things decid
   down, not speed him up. We are a consumer here.
 - **The Android exit (§2).** A deliberate product decision on his side. Worth asking
   about; not worth building toward blind.
-- **`fips-exit-client` for OpenWrt.** "Hopefully available in a few days." Building it
-  ourselves now means building it twice.
+- **`fips-exit-client` for OpenWrt.** *Shipped 2026-11-30 in 0.6.0*, one day after
+  this was written — which is the point rather than an embarrassment. Doing it
+  ourselves would have meant building it twice, and not doing it meant waiting a
+  day.
 - **Packaging `fips`.** He already ships `.ipk` and `.apk`. Zero work for us.
 
 ### What we should claim, in value order
