@@ -99,8 +99,8 @@ The mode with the most shipped parts, and the only one tested end to end on a ph
 | buy access + tunnel chosen apps | ✅ | in-app wallet, per-app split tunnel |
 | fips node on OpenWrt | ✅ | `fips` v0.5.3 `.ipk`/`.apk`, aarch64 + x86_64, musl |
 | `fips-exitd` on OpenWrt | ✅ | **built and run.** A static aarch64 musl build, 544 KB, no `INTERP`; started on a GL-MT3000 and its control socket answered (`stat` → `ok epoch=… accounts=0 resolver=0 counts=0`) |
-| gate client ⇄ real `fips-exitd` | 🟡 | client written; **only ever tested against a fake daemon** |
-| TollGate → payment → access wiring | ⬜ | the rail exists on the TollGate side; the exit side is unconnected |
+| gate client ⇄ real `fips-exitd` | ✅ | Six tests drive the real binary (serial `-p 1`, root socket via `sudo`), asserting every reply in the protocol table. Two host limits found by running it: one daemon per host, and a root-owned socket |
+| TollGate → payment → access wiring | 🟡 | **Exit-side half only.** `77339d5c` makes the purchase listener require a token and refuse an unverified one with `402`; measured: the request that returned `200` with a 1 MiB allotment before now returns `402` and writes no clients file. The *outbound* half — a Go client that buys — does not exist: `origin/main` has zero files mentioning fips, and all four fips branches have zero fips files under `upstream_session_manager` |
 | publish TollGate's own advert | ⬜ | kind 10021 is built and signed but **never sent to a relay** |
 | end-to-end on hardware | ⬜ | router + phone + real money on testnet, never done |
 | **reseller path: router buys, customers pay the router** | ⬜ | the model just chosen (§0.1). Upstream half needs no new billing code |
@@ -278,9 +278,10 @@ fire-and-forget runs. All three support a **fakewallet mint**, so the payment pa
 be proven with free tokens and the real money swapped in afterwards — the difference
 between a test that runs nightly and one that runs when someone has coins.
 
-- **gate client ⇄ a real `fips-exitd`** (🟡→): the client exists but has **only ever
-  run against a fake daemon**. That is the largest untested seam in the whole design,
-  and we own the router needed to close it.
+- **gate client ⇄ a real `fips-exitd`** (✅ done): six tests drive the real binary,
+  serial because one daemon owns the host's DNS port and TUN, reading the root-owned
+  socket through `sudo`. What remains untested is the *other* direction — a Go client
+  that buys from an exit, which does not exist yet.
 - **end-to-end on hardware** (⬜): router sells, phone buys, real money on testnet,
   access opens, expires, stops.
 - **a measured four-device matrix**: ESP32 (we have one), router, phone, x86 — the
