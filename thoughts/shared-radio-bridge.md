@@ -1,6 +1,6 @@
 ---
 title: One radio bridge, two stacks
-description: "Reticulum-rs already contains the shared modem crate I was going to propose. Here is what it is, the one field that makes FLRC unrepresentable on it, and a checklist for making it ours."
+description: "Reticulum-rs already contains the shared modem crate I was going to propose. What it is, the one field that makes FLRC unrepresentable, why a raw packet pipe cannot be a relay, what a fips-exit on a base station actually needs, and the roadmap for both."
 status: "Analysis + plan · 2026-12-03"
 date: 2026-12-03
 ---
@@ -159,71 +159,166 @@ executor never wakes tasks on this board, the interrupt executor does.
   MIT. That is a blocker for accepting outside contributions into anything shared
   from our side, and it is a ten-minute fix that has to happen first.
 
-## The checklist
+## Getting `fips-exit` onto a base station
 
-Ordered so that each step is independently useful and nothing depends on an upstream
-decision that may not come.
+The question that follows from [Reticulum is not an exit](reticulum-is-not-an-exit.html):
+what would it actually take to put fr34aky's exit on a balloon base station, so the
+balloon mesh is a path to the public internet.
 
-### 0. Unblock (before any code)
+The answer splits cleanly in two, and only one of them is about the exit at all.
 
-- [ ] Add a root `LICENSE` to `balloon-fresh` matching what GitHub already claims, and
-      a per-directory note where third-party code lives.
-- [ ] Confirm `rnode-modem-core`'s licence boundary with Aljaz in one message: MIT
-      crate, are we welcome to depend on it and send patches, and would he publish it
-      as a standalone crate so it has a version and an issue tracker.
-- [ ] Ask him the scoping question directly: host-agnostic from day one, or
-      Reticulum-shaped? His `modem.feed()` is already agnostic; the answer decides
-      whether the crate gets a `no_std` feature split or stays as it is.
+### What the exit needs — it is all ordinary
 
-### 1. `lora-bridge-core` in `balloon-fresh` (the prototype Felix approved)
+From `fips-exit/docs/how-it-works.md`, an exit is a Linux host with:
 
-- [ ] Add `reference/fips-lr2021/lora-bridge-core/` as a library crate, modelled on
-      `rnode-modem-core`: `frame` (our `A5 5A | type | len | payload | CRC16-CCITT`),
-      `modem` (multi-session, same `Fed` shape), `profiles` (the band table),
-      `stats`.
-- [ ] Keep the existing wire protocol byte-identical. The current `esp32-bridge` and
-      `rp2040-bridge` firmware must keep working against the current host; the crate
-      is a refactor of the codec and routing, not a protocol change.
-- [ ] Port `esp32-bridge/main/main.cpp` (473 lines) and `rp2040-bridge/src/main.cpp`
-      (535 lines) onto the crate, one board at a time, with the hardware acceptance
-      scripts as the gate.
-- [ ] Host tests: the mock end-to-end (`tests/host/run_mock_e2e.sh`, 20/20) and the
-      frame codec's loss/reorder/duplicate/timeout cases must pass before and after.
+- **a fips node with its TUN**, and **an uplink to the internet**;
+- **`fips-exitd`** — raw sockets for next-header 4 and 41 on the mesh side, one TUN
+  (`fipsexit0`) on the other. It admits a packet only from a listed client **and**
+  only when the inner source is that client's own address, then routes the reply back
+  to whoever the destination belongs to. No entry in the list, no traffic.
+- **`fips-exit`** — the script: client list, routes to the TUN, NAT masquerade for
+  both families, and an nftables table that lets clients reach the internet only —
+  not the host, not its other networks, not each other — plus a TCP MSS clamp;
+- Python 3, iproute2, nftables.
 
-### 2. The FLRC opcode (the actual interop piece)
+None of that cares what the mesh is made of. FIPS has a transport abstraction; whether
+the far side arrives over UDP, Tor, or an LR2021 bridge is invisible to the daemon.
+**So putting an exit on a base station is not an exit problem.**
 
-- [ ] Write `docs/BRIDGE-OPCODES.md`: vendor range `0x70+` inside RNode KISS framing,
-      carrying `{modulation, bitrate_kbps, radio_payload_len, band}`. Keep every
-      existing command ID untouched so `rnsd` and sideband do not notice.
-- [ ] Implement it on both sides behind a capability bit in the existing
-      `HELLO_ACK` — 16 bits are already there, bit 3 is `variable packet length`, so
-      FLRC wants bit 4.
-- [ ] Prove it end-to-end: his C6L (SX1262, LoRa only) still works unchanged; the
-      LR2021 runs FLRC on the same firmware generation. If the C6L path breaks,
-      the opcode design is wrong.
-- [ ] Only then propose it upstream to RNode / `rns` as an optional extension, with
-      the two-hardware evidence attached.
+Two constraints from the exit's own documentation that do bite:
 
-### 3. Fix the airtime maths (do this early, it is a bug)
+- **The base station's uplink must not be behind carrier-grade NAT.** A client's inner
+  IPv4 comes from `100.64.0.0/10` — carrier-grade NAT space, chosen so a client
+  address cannot land inside a LAN. An exit whose own uplink *is* CGNAT can collide
+  with its own clients, and the docs say plainly it should not be used as an exit.
+  A 4G/5G base station uplink usually is CGNAT. That is a deployment constraint, not
+  a code change, and it will surprise people.
+- **The exit operator takes the abuse reports.** It is a public egress; the ISP
+  letter arrives at the base station. fips-exit meters and sells packages, but it
+  does not make anyone responsible for what a client sends.
 
-- [ ] Make `airtime_ms()` modulation-aware: LoRa symbol maths where `sf`/`cr` apply,
-      `len / bitrate` plus preamble and turnaround where FLRC does.
-- [ ] Test it: an FLRC 511-byte frame at 650 kbps has a computable airtime; assert the
-      function lands within a tight band of it, the way the existing SF9/BW125 test
-      does for LoRa.
-- [ ] Assert the EU duty-cycle locks actually gate on FLRC profiles — a 10% lock at
-      869.525 must refuse a burst that a LoRa-shaped ledger would have allowed.
-- [ ] Send this as a standalone PR to `Reticulum-rs`. It is small, it is correct
-      regardless of what happens to anything else, and it is the cheapest way to find
-      out how he reviews.
+### What the mesh needs — and the thing that actually blocks it
 
-### 4. Only if 1–3 land
+Our LR2021 transport already presents `mtu: 1400` to FIPS and fragments internally to
+`radio_payload: 255`. The exit's tunnel packets are at most 1280 bytes, so they fit in
+one FIPS frame and **never need the RFC 2473 outer fragmentation** the daemon exists
+to handle. The MTUs line up. This part is fine.
 
-- [ ] Decide the exit question separately — see
-      [Reticulum is not an exit](reticulum-is-not-an-exit.html). The base station
-      runs `fips-exit`; we do not write one.
-- [ ] Revisit whether a balloon should hold a FIPS *node* rather than relay frames.
-      Nothing in this checklist assumes it does, and it is the expensive question.
+The blocker is elsewhere, and it is not in either repo:
+
+> **A raw packet pipe cannot be a relay.**
+
+The `lr2021` transport is a *link*. It fragments a FIPS frame into radio packets, and
+its ACK/NACK, dedup window and reassembly are between **two endpoints with link IDs**.
+Read the config comments: `local_id must differ per node`, "peers must use opposite
+parity (normally 1 and 2)". It is point-to-point by construction.
+
+So a balloon in the middle cannot forward radio packets. If it did, the far end's ACK
+would still be addressed to the *original* sender, which the balloon cannot deliver —
+and the sender would retransmit forever. Making a balloon a relay means **terminating
+one link and starting another**, and that protocol logic lives in the *host* crate
+(`fips-lr2021`), not in the bridge firmware. The bridge is deliberately dumb: it does
+not parse FIPS and holds no keys.
+
+Three ways to resolve it, and only one is cheap:
+
+| | What the balloon runs | Cost |
+|---|---|---|
+| **R1** | two `lr2021` link instances, forwarding FIPS frames between them | the host link logic ported to the S3 (no_std Rust); bridge stays dumb |
+| **R2** | a full FIPS node — spanning tree, TreeAnnounce, 10 s heartbeats, 2 min rekey | heavy; FIPS's control plane is sized for IP links and lists radio as a *future* direction |
+| **R3** | transparent radio repeater | does not work — the ACK model breaks, which is R1 by another name |
+
+**R1 is the answer**, and it explains the ordering below: the bridge crate has to exist
+and be trusted before a balloon can be anything but a very long cable.
+
+### And then the number that decides whether it is usable
+
+Duty cycle sets throughput, not modulation. Arithmetic from our own band table:
+
+| Profile | Rate | Duty | Sustained average | In bytes/s |
+|---|---:|---:|---:|---:|
+| `eu868` 868.1 | 650 kbps | 1% | 6.5 kbps | **~810 B/s** |
+| `eu868-high` 869.525 | 650 kbps | 10% | 65 kbps | **~8.1 kB/s** |
+| `us915` 915.0 | 1300 kbps | none (DTS) | practical ~50% | **~80 kB/s** |
+
+Before fragmentation overhead, ACK/NACK and CSMA backoff. So: on EU 868.1 a base
+station exit is a **messaging and telemetry link** — 810 bytes a second, a single
+1200-byte TCP segment costs 1.5 s of the time budget. On 869.525 it is marginal
+browsing. In the US, where the limit is power and bandwidth rather than time, it is
+a real albeit slow internet link.
+
+This is the honest answer to "can the balloon mesh be used to reach the internet": yes,
+and in Europe it is a text link unless you are on the 10% sub-band. Nobody should build
+a product on the 2600 kbps number without doing this multiplication first.
+
+### The roadmap
+
+Part A is the radio bridge, unchanged and first, because everything else depends on it.
+Part B is the exit, and it is mostly assembly of things that already exist.
+
+#### Part A — the radio bridge (Felix approved this prototype)
+
+- [ ] **A0. Unblock.** Add a root `LICENSE` to `balloon-fresh` matching what GitHub
+      already claims, plus a note where third-party code lives. Confirm with Aljaz in
+      one message: MIT crate, welcome to depend on it and send patches, would he
+      publish it standalone so it has a version and an issue tracker. Ask whether it is
+      scoped host-agnostic from day one — `modem.feed()` already is, and the answer
+      decides the `no_std` feature split.
+- [ ] **A1. `lora-bridge-core`** at `reference/fips-lr2021/lora-bridge-core/`, modelled
+      on `rnode-modem-core`: `frame` (our `A5 5A | type | len | payload | CRC16-CCITT`),
+      `modem` (multi-session, same `Fed` shape), `profiles`, `stats`. **Wire protocol
+      stays byte-identical** — this is a refactor of codec and routing, not a protocol
+      change, so current firmware keeps working.
+- [ ] **A2. Port the boards onto it**, one at a time: `esp32-bridge/main/main.cpp`
+      (473 lines), then `rp2040-bridge/src/main.cpp` (535 lines). Gate each on the
+      hardware acceptance scripts, not on compilation.
+- [ ] **A3. Host tests green before and after**: `tests/host/run_mock_e2e.sh` (20/20)
+      and the frame codec's loss / reorder / duplicate / timeout cases.
+- [ ] **A4. The FLRC opcode**, in `docs/BRIDGE-OPCODES.md`: vendor range `0x70+` inside
+      RNode KISS framing carrying `{modulation, bitrate_kbps, radio_payload_len, band}`.
+      Existing command IDs untouched. Capability bit 4 in `HELLO_ACK` (bit 3 is
+      `variable packet length`). Prove the C6L still works unchanged — if the LoRa-only
+      path breaks, the design is wrong.
+- [ ] **A5. Fix `airtime_ms()`.** It is LoRa symbol maths; an FLRC transmitter under
+      `AirtimeLocks` believes it is duty-cycle compliant while it is not. Make it
+      modulation-aware, test 511 B at 650 kbps, assert the 10% lock at 869.525 refuses
+      a burst the LoRa-shaped ledger would have allowed. **Standalone PR to
+      `Reticulum-rs`** — small, correct regardless of everything else, and the cheapest
+      way to learn how he reviews.
+
+#### Part B — the exit on a base station
+
+- [ ] **B0. Decide the topology before touching code.** Two different products:
+      *tethered* — balloon is a long cable from one ground station that also runs the
+      exit (works today once A lands, no relay needed); and *relayed* — client near
+      base station A exits at base station B through one or more balloons (needs R1).
+      B1 is worth doing first and B3 is the one that needs R1.
+- [ ] **B1. Lab-prove the tethered case.** One Linux host: fips + an LR2021 bridge +
+      `fips-exit`. One client node across the radio, admitted by npub. Acceptance is
+      the exit's own `fips-exit-client check` — it pings the exit over the mesh, pings
+      a public address through it (small and large), and resolves a name — plus an
+      HTTP fetch that is bigger than one mesh packet, so the MSS clamp and the
+      fragment path are actually exercised.
+- [ ] **B2. Record the real throughput**, per band, against the table above. Measure
+      goodput for 1240-byte packets at `radio_payload: 255`, and count radio packets
+      per FIPS frame. If 868.1 lands near 810 B/s the arithmetic is confirmed; if it
+      does not, the fragmentation or ACK path is costing more than modelled and that
+      is the finding.
+- [ ] **B3. Port the `lr2021` link logic to the S3 (R1)** so a balloon can terminate
+      two links and forward FIPS frames. Keep the bridge dumb — the relay lives above
+      it, exactly as it does on a host. Prove it with three nodes and a frame that
+      crosses both hops.
+- [ ] **B4. Decide whether the balloon needs a FIPS *node* (R2).** Nothing above
+      assumes it does. This is the expensive question and it stays deferred until B3
+      shows where it actually hurts.
+- [ ] **B5. Deployment reality for a base station**, as a written runbook, not code:
+      uplink must not be CGNAT; who holds the abuse liability; what the operator's
+      upstream terms say about resale; and a power/thermal note, since a base station
+      is the one node that is not power-limited.
+- [ ] **B6. Settle the money, and do not double-charge.** fips-exit already sells
+      Cashu packages and channels by itself. TollGate selling the same access on the
+      same box is two billing systems for one product. Pick one owner per link and
+      write down which — this is a design decision, not an implementation task.
 
 ## What I would not do
 

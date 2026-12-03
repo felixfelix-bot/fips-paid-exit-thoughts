@@ -39,7 +39,12 @@ vendor opcode range in the same framing. Also one real bug worth a standalone PR
 airtime ledger is LoRa symbol maths, so an FLRC transmitter using it believes it is
 duty-cycle compliant.
 
-*Includes the implementation checklist.*
+Also answers what it takes to put fr34aky's `fips-exit` on a base station: the exit
+itself needs nothing new, the blocker is that a raw packet pipe cannot be a relay
+because the ACK model is point-to-point, and the duty-cycle arithmetic — 810 B/s on
+EU 868.1, 8.1 kB/s on 869.525 — decides whether it is a link or a text channel.
+
+*Includes the Part A / Part B roadmap.*
 
 ### [Review for Maxime: settlement reliability and validator trust](review-for-maxime.html)
 
