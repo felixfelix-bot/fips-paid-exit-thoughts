@@ -1,0 +1,230 @@
+---
+title: Balloon transport and recursive payments
+description: "Inclusive neighbor quotes, optional exits, deployment constraints and four undecided commercial questions."
+status: "Proposal; execution not approved · 2026-12-04"
+date: 2026-12-04
+---
+
+# Balloon transport and recursive payments
+
+The approved economics are recursive inclusive quotes, not an approved prototype.
+Radio collaboration is covered separately in [One radio bridge, two stacks](shared-radio-bridge.html).
+
+## Topology is not tethering
+
+Tethering is a physical deployment choice, separate from logical topology:
+**direct radio** joins endpoints; **radio-relayed** adds forwarding hops;
+**mesh-only** reaches mesh peers without an internet exit. Either direct or relayed
+paths may optionally reach an exit. A tether does not prove any routing capability.
+
+### Pending illustration: topologies
+
+*Planned inline caption: Direct and radio-relayed paths can reach an optional exit;
+mesh-only traffic has no exit fee. Tethering is an independent physical attribute.*
+
+### Pending illustration: Linux companion versus ESP32-only
+
+*Planned inline caption: Linux owns the existing exit daemon and OS networking;
+ESP32 is its radio companion. A standalone ESP32 exit is a separate, unverified port.*
+
+## Getting `fips-exit` onto a base station
+
+The question that follows from [Reticulum is not an exit](reticulum-is-not-an-exit.html):
+what would it actually take to put fr34aky's exit on a balloon base station, so the
+balloon mesh is a path to the public internet.
+
+The answer splits cleanly in two, and only one of them is about the exit at all.
+
+### What the exit needs — it is all ordinary
+
+From `fips-exit/docs/how-it-works.md`, an exit is a Linux host with:
+
+- **a fips node with its TUN**, and **an uplink to the internet**;
+- **`fips-exitd`** — raw sockets for next-header 4 and 41 on the mesh side, one TUN
+  (`fipsexit0`) on the other. It admits a packet only from a listed client **and**
+  only when the inner source is that client's own address, then routes the reply back
+  to whoever the destination belongs to. No entry in the list, no traffic.
+- **`fips-exit`** — the script: client list, routes to the TUN, NAT masquerade for
+  both families, and an nftables table that lets clients reach the internet only —
+  not the host, not its other networks, not each other — plus a TCP MSS clamp;
+- Python 3, iproute2, nftables.
+
+None of that cares what the mesh is made of. FIPS has a transport abstraction; whether
+the far side arrives over UDP, Tor, or an LR2021 bridge is invisible to the daemon.
+Integration still requires end-to-end testing; transport abstraction is not proof.
+
+Two constraints from the exit's own documentation that do bite:
+
+- **Check uplink address overlap and routing.** Use of `100.64.0.0/10` for client
+  addresses can conflict with some CGNAT uplinks. CGNAT is not a blanket prohibition:
+  verify actual routes, NAT behavior and return traffic for the chosen deployment.
+
+- **The exit operator takes the abuse reports.** It is a public egress; the ISP
+  letter arrives at the base station. fips-exit meters and sells packages, but it
+  does not make anyone responsible for what a client sends.
+
+### What the mesh needs — verify the transport independently
+
+A Linux host running FIPS and the exit, with an ESP32 radio companion, is not a
+standalone ESP32 exit. The latter requires a separate port of networking, payment,
+persistence and resource management; this note establishes neither feasibility nor impossibility.
+
+The advertised `mtu: 1400`, `radio_payload: 255` and exit's 1280-byte inner packets
+do not prove absence of fragmentation. Check encapsulation overhead, negotiated
+MTUs, IPv4/IPv6 paths, MSS behavior and reassembly under loss end to end.
+
+The LR2021 link has endpoint IDs and ACK/reassembly state. A transparent repeater
+is not inherently impossible: bidirectional forwarding may carry ACKs unchanged.
+Timing, duplicate suppression, loops, half-duplex scheduling and link budgets need
+testing. Terminating two links is another design, not a proven prerequisite.
+
+
+
+Three candidates; costs and feasibility remain unverified:
+
+| | What the balloon runs | Cost |
+|---|---|---|
+| **R1** | two `lr2021` link instances, forwarding FIPS frames between them | the host link logic ported to the S3 (no_std Rust); bridge stays dumb |
+| **R2** | a full FIPS node — spanning tree, TreeAnnounce, 10 s heartbeats, 2 min rekey | heavy; FIPS's control plane is sized for IP links and lists radio as a *future* direction |
+| **R3** | transparent radio repeater | unverified; test bidirectional data/ACK timing, duplicates and loop prevention |
+
+R1 is a candidate, not an approved choice. A new shared bridge crate is not a
+prerequisite for evaluating an exit over an existing direct radio link.
+
+
+
+### And then the number that decides whether it is usable
+
+Illustrative rate-times-duty arithmetic is not measured goodput or legal advice:
+650 kbps × 1% / 8 = 812.5 B/s; × 10% / 8 = 8,125 B/s, before all overhead.
+These assumed duty fractions do not establish that a specific FLRC waveform is
+permitted on either band. No US DTS eligibility or 50% utilization is established.
+Verify jurisdiction, occupied bandwidth, power, channel access and airtime rules,
+then measure bidirectional application goodput including ACKs and retransmissions.
+
+
+
+## Recursive inclusive quotes
+
+### Pending illustration: inclusive costs
+
+*Planned inline caption: Own costs A=2, B=3, C=1; quotes C=1, B=4, A=6;
+user pays A 6, A pays B 4, B pays C 1. No exit fee on mesh-only paths.*
+
+### Pending illustration: quote and payment flow
+
+*Planned inline caption: Downstream quotes compose upstream; consent precedes
+neighbor payments. Expiry, repricing, delivery accounting and risk limits remain open.*
+
+
+The user-approved economic model is **recursive inclusive quotes**. Each seller
+quotes its own cost plus the downstream quote; settlement is between neighbors.
+With own costs A=2, B=3, C=1, C quotes 1, B quotes 4, A quotes 6: the user pays
+A 6, A pays B 4, and B pays C 1. This is one inclusive retail quote, not a demand
+that the user separately discover and pay every hop. Legitimate separate payments
+use separate funds/proofs; they are not double-spending the same ecash proof.
+
+An exit fee applies only when an exit is used. **Mesh-only paths have no exit fee**;
+transport may still be priced. Advertisements must distinguish transport from egress.
+
+
+
+It also means TollGate is not displaced by `fips-exit-payd`. `fips-exit` is the *last*
+hop, selling gateway access. The balloon is a *middle* hop selling transport. Different
+products, same shape, and ADR-001 already decided the balloon runs the TollGate business
+logic over the radio rather than a captive portal.
+
+### What each end actually needs
+
+Two roles that must not be confused, because they have different hardware constraints:
+
+| | The exit (base station) | The balloon |
+|---|---|---|
+| Role | wallet + access control | seller of transport |
+| Software | `fips-exit-payd` (mint self-test, wallet, HTTP 5170) | protocol-level payment over the radio |
+| Constraint | current daemon targets Linux | ESP32 resources and persistence need measurement, not blanket exclusions |
+| Hardware | Linux host plus optional ESP32 radio companion | standalone ESP32 service is a separate port |
+
+ESP32 can run wallet logic and web servers; feasibility depends on implementation,
+RAM, flash, networking and power budgets. ADR-001's `nucula` wallet and no-HTTP scope
+are design choices, not hardware impossibilities. Do not equate accepting ecash
+with avoiding wallet responsibilities. Persistence and recovery need tests.
+
+
+
+### The hard parts, stated plainly
+
+- **The unit of sale is undecided.** Bytes may be valid even on short passes; time,
+  airtime or bundles are alternatives. Define failed-delivery and pass-end behavior.
+- **Settlement risk is undecided.** Recursive quotes do not specify credit windows,
+  prefunding, atomicity or loss limits. Neighbor payments are legitimate separate
+  payments; reusing the same proof at multiple recipients would be double-spending.
+
+- **Recovery needs an explicit policy.** Durable-before-grant is a recommendation,
+  not an approved mechanism. Specify bounded losses and refunds across power failure.
+- **Channels are a draft and the two ends must agree on the revision.** A balloon and an
+  exit that computed channels by different revisions open nothing, and the client is told
+  which revision this exit has. That is tolerable for one exit; it is a support problem
+  across a fleet.
+- **Advertisements must expose scope.** Inclusive transport-plus-exit quotes are
+  valid, but mesh-only transport must not be presented as internet egress.
+
+### Four open commercial questions — approved questions, undecided answers
+
+1. **Billable unit:** bytes, airtime or time? How are retransmits, duplicates and
+   failed delivery counted or refunded?
+2. **Quote scope/expiry:** which services and directions are included, when does the
+   quote expire, and what consent is required before repricing?
+3. **Payment risk:** who extends credit, for what windows and loss limits, versus
+   what atomicity guarantees?
+4. **Reverse-direction traffic/ACK pricing:** who pays, what is included and what
+   allowance or separate meter applies?
+
+The user approved these questions, not answers. All four remain undecided.
+
+## Source evidence: pricing remains proposed
+
+The read-only source comparison dated 2026-12-04 found no automatic recursive
+`own cost + downstream quote` implementation. Its reproducible pins and paths are:
+
+- `tollgate-rs` at `5b5e045c09a6d7e710b6412c9a34581834db5dd0`:
+  `crates/tollgate-net/src/pricing.rs:29–46,105–140` is a local tariff;
+  `merchant.rs:407–423` and `wallet.rs:703–718` still fund shortfalls with free
+  upstream vouchers. A separate purchase primitive is not recursive acquisition policy.
+- `tollgate-fleet` at `4cbd41953bec8216f0e07bb3d3ca0af7c7339cab`:
+  `nixos/network.nix:126–136` permits client forwarding to/from WAN, not arbitrary mesh targets.
+- `tollgate-suite-wrt` at `9ac89549fa7f4f365bc8be43be1b2f8999b2049c`:
+  the comparison identifies Internet-exit policy, not mesh-destination service.
+
+These are inspection findings, not executed radio or payment tests. Source repositories
+are [Rust](https://gitworkshop.dev/npub1hw6amg8p24ne08c9gdq8hhpqx0t0pwanpae9z25crn7m9uy7yarse465gr/relay.ngit.dev/tollgate-rs),
+[fleet](https://gitworkshop.dev/npub1hw6amg8p24ne08c9gdq8hhpqx0t0pwanpae9z25crn7m9uy7yarse465gr/relay.ngit.dev/tollgate-fleet)
+and [suite](https://gitworkshop.dev/npub1hw6amg8p24ne08c9gdq8hhpqx0t0pwanpae9z25crn7m9uy7yarse465gr/relay.ngit.dev/tollgate-suite-wrt).
+
+## Approval gate and pending payment/spec roadmap
+
+Prototype execution is **not approved**. Any suggested defaults are recommendations,
+not user decisions. The following questions are approved for discussion only.
+
+- [ ] **Decide the billable unit**, including retransmits, duplicates and failed delivery;
+      done when examples reconcile counters, charges and refunds. **Undecided.**
+- [ ] **Decide quote scope, expiry and repricing consent**; done when path/direction
+      changes cannot silently increase the accepted price. **Undecided.**
+- [ ] **Decide payment risk, credit windows and loss limits versus atomicity**;
+      done when interrupted-hop examples state who can lose how much. **Undecided.**
+- [ ] **Decide reverse-direction traffic and ACK pricing**; done when request/reply
+      examples identify every payer without accidental duplicate charges. **Undecided.**
+- [ ] Audit existing OpenTollGate/tollgate specs and open PRs for these provisions;
+      only missing coverage should become focused spec PRs. This separate authorized
+      research/spec work is not performed by this blog correction and does not approve code.
+- [ ] Choose direct, radio-relayed or mesh-only topology independently of tethering;
+      verify routing, CGNAT overlap, MTU/fragmentation, uplink terms and abuse responsibility.
+- [ ] After explicit execution approval, test Linux plus ESP32 companion separately
+      from any standalone ESP32 port; prove delivery, reboot recovery and bounded loss.
+- [ ] Verify band legality separately from measured goodput; no arithmetic is a legal result.
+- [ ] Embed all four planned illustrations inline and verify rendered HTML/mobile;
+      illustrations are pending, not delivered by this text-only stage.
+
+
+
+

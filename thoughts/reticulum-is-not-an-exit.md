@@ -11,8 +11,8 @@ The question was simple: the balloon carries FIPS over LR2021, base stations nee
 put traffic onto the public internet, and Aljaz's Reticulum-rs repo apparently has
 such an exit. Read it, compare, say what is shareable.
 
-The first answer is the one that changes the plan. **Reticulum has no exit node.**
-Not in the Rust port, not in the Python original. It is a store-and-forward datagram
+The first answer is the one that changes the plan. **The examined Reticulum gateway mode is not an IP exit.**
+This limited review does not prove that no extension or external exit exists. It is a store-and-forward datagram
 mesh; it moves packets between identities, and it has no opinion about what happens
 when a packet needs to reach something that is not on the mesh.
 
@@ -44,8 +44,8 @@ Everything else that pattern-matches is the same kind of thing:
 | `rnx` | remote command execution *over* a Reticulum link, the Reticulum equivalent of SSH |
 | `socks5` in FIPS | (different repo) FIPS's own outbound path |
 
-There is no `tun`, no `nftables`, no address translation, no route table in the
-entire tree. FIPS, the stack the balloon actually carries, *does* have
+No equivalent IP-exit path was identified in the reviewed gateway code;
+that is not an exhaustive whole-tree absence proof. FIPS, the stack the balloon actually carries, *does* have
 `src/ipv6tun/` — a real IPv6 TUN, and that is the difference that matters.
 
 ## The exit that does exist is FIPS's
@@ -92,10 +92,10 @@ The honest split, which fr34aky also wrote down in `reticulum-fips-bridge/docs/c
 | Best at | the edge: LoRa, serial, packet radio | the backbone: UDP/TCP/Tor/Nym, NAT traversal |
 | Routing | announce flooding + path tables, "transport nodes" forward | spanning tree, bloom-filter lookups, every node forwards |
 | Control-plane load | announce-driven | 10 s heartbeats, 30 s link-dead, 2 min rekey |
-| Exit to internet | **none** | `fips-exit` |
+| Exit to internet | **not established by this review** | `fips-exit` |
 
-Reticulum is a good **last mile** and a bad **backbone**. Its control plane is sized
-for intermittency; FIPS's is sized for IP links and is heavy on a 650 kbps radio.
+Reticulum is a candidate for constrained links; FIPS offers an IP-oriented path.
+Comparative control-plane cost on the intended radio workload remains unmeasured.
 
 That inverts the assumption in the plan. The balloon chain is not "a FIPS mesh with
 Reticulum somewhere"; Reticulum is not in the balloon at all right now. What the
@@ -118,17 +118,20 @@ Worth knowing it exists, because it is the shape people reach for first.
 
 Three things change:
 
-1. **We adopt `fips-exit` rather than writing an exit.** It is shipped, it has a
+1. **Recommendation: evaluate `fips-exit` before writing an exit.** It is shipped, it has a
    payment model, a discovery model, a client on a phone and a client on Linux, and
    a threat model that took someone real work. Writing a fourth one is the
    reinvention the question was trying to avoid.
 2. **The base station is an ordinary FIPS node with an exit on it.** Base station
-   runs FIPS, has internet, runs `fips-exit`. Balloons relay FIPS frames over
-   LR2021. Nothing new is needed at the network layer for the tethered / local-egress
-   case that early deployments are made of.
+   runs Linux, FIPS and `fips-exit`, with an ESP32 radio companion if needed.
+   A standalone ESP32 exit is a separate port. Direct-link integration and radio
+   relaying remain to be tested; tethering is physical deployment, not topology.
 3. **Collaboration with Aljaz is a radio-bridge question, not an exit question.**
    See [One radio bridge, two stacks](shared-radio-bridge.html), which is where the
    actual shared code is and where the actual gap is.
+
+See [Balloon transport and recursive payments](balloon-payments.html) for the approved
+inclusive-quote model and undecided commercial rules. No prototype is approved.
 
 ## What is still open
 
@@ -141,10 +144,18 @@ Three things change:
 - **Exit capacity per base station.** `fips-exit` meters bytes; a balloon pass is
   minutes long. What a client can usefully buy in that window is not measured.
 - **Whether Reticulum belongs in the balloon at all.** Aljaz's C6L does
-  wifi→LoRa Reticulum with no external compute. That is a genuinely nice edge node.
+  a WiFi-to-radio modem path; verify where the Reticulum stack itself runs.
+  A modem is not automatically an autonomous network node.
   It is not obviously a balloon node, and nobody has said what it would carry.
 
 *Code: [`Reticulum-rs`](https://github.com/aljazceru/Reticulum-rs) ·
 [`fips-exit`](https://github.com/fr34aky/fips-exit) ·
 [`reticulum-fips-bridge`](https://github.com/fr34aky/reticulum-fips-bridge) ·
 [`balloon-fresh`](https://github.com/felixfelix-bot/balloon-fresh)*
+
+
+## Approval gate and pending decisions
+
+- [ ] Approve evaluation scope before prototype execution; recommendations are not decisions.
+- [ ] Verify direct and relayed transport, MTU behavior and standalone ESP32 feasibility separately.
+- [ ] Resolve the four open commercial questions in [Balloon payments](balloon-payments.html).
