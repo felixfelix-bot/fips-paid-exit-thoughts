@@ -251,6 +251,68 @@ This is the honest answer to "can the balloon mesh be used to reach the internet
 and in Europe it is a text link unless you are on the 10% sub-band. Nobody should build
 a product on the 2600 kbps number without doing this multiplication first.
 
+## Each hop bills the next
+
+The design that resolves the money question, and it is cleaner than either "TollGate
+sells the exit" or "the exit sells everything": **every owner of a transport bills the
+next.** The exit bills for gateway access. The balloon bills for transport to the exit.
+Nothing tries to be one payment for a two-hop product.
+
+```
+client  ──pays──▶  balloon  ──pays──▶  exit  ──pays──▶  upstream ISP
+        ◀─transport─        ◀─gateway──
+```
+
+That is a **transit chain**, and each hop is a real business: the balloon's cost is
+launch and recovery, the exit's cost is bandwidth and abuse liability. Neither can price
+the other's hop, which is exactly why collapsing them into one bill was wrong.
+
+It also means TollGate is not displaced by `fips-exit-payd`. `fips-exit` is the *last*
+hop, selling gateway access. The balloon is a *middle* hop selling transport. Different
+products, same shape, and ADR-001 already decided the balloon runs the TollGate business
+logic over the radio rather than a captive portal.
+
+### What each end actually needs
+
+Two roles that must not be confused, because they have different hardware constraints:
+
+| | The exit (base station) | The balloon |
+|---|---|---|
+| Role | wallet + access control | seller of transport |
+| Software | `fips-exit-payd` (mint self-test, wallet, HTTP 5170) | protocol-level payment over the radio |
+| Why | it holds the money and settles | it cannot run a wallet, a mint test, or a web server |
+| Hardware | any Linux box | flight payload: mass and power budgeted |
+
+`fips-exit-payd`'s own docs say the mint self-test "opens two channels of a few sat with
+itself" and "takes two to three minutes", and the wallet seed lives in
+`/var/lib/fips-exit-payd/seed`. A balloon that reboots loses anything not in flash — so
+the balloon must be a *seller* that accepts ecash and commits before granting access,
+not a node running a wallet. ADR-001 already scopes exactly this: "Cashu payment logic —
+token receive, validate, swap via `nucula` wallet", "no captive portal HTML", "no HTTP
+server". Reuse that; do not ship the exit daemon to altitude.
+
+### The hard parts, stated plainly
+
+- **The unit of sale does not exist yet.** An exit sells gigabytes. A balloon pass is
+  minutes. Transport to an exit that is only reachable for four minutes is not a
+  quantity anyone can price with `PRICE_MSAT_PER_GB` — it needs its own unit, and the
+  buyer needs to be told what happens when the pass ends mid-transfer.
+- **Someone holds a float or the ecash is spent twice.** Client→balloon→exit is two
+  payments. Either the client pays each hop separately (two wallets, two proofs, and the
+  client must know both) or the balloon collects once and settles with the exit — which
+  makes the balloon a float-holder, and puts the settlement risk on a thing that might
+  not come back down.
+- **Acceptance has to survive a power cycle.** Paid-for access must be committed to flash
+  before it is granted, and "paid, then the balloon died" needs an answer that is not
+  "pay again".
+- **Channels are a draft and the two ends must agree on the revision.** A balloon and an
+  exit that computed channels by different revisions open nothing, and the client is told
+  which revision this exit has. That is tolerable for one exit; it is a support problem
+  across a fleet.
+- **A balloon must not look like an exit.** With `ACCESS=paid` the exit advertises price,
+  packages and mints on the relays clients ask. If a balloon advertises the same way, a
+  buyer will believe one payment bought both hops.
+
 ## What I would not do
 
 - **Not fork `rnode-modem-core`.** Depend on it, or get it published, or send patches
@@ -278,6 +340,7 @@ Every item is done when something specific is true, not when the code exists:
 | B1 | `fips-exit-client check` passes and an HTTP object larger than one mesh packet arrives byte-exact |
 | B2 | measured goodput per band is recorded next to the arithmetic, and any gap is explained |
 | B3 | a frame originates at node 1, crosses the balloon, and is answered by node 3 |
+| B6 | a written transit contract names the counterparty and unit of sale per hop, and a balloon has accepted ecash, committed it to flash, and granted access across a reboot |
 
 #### Part A — the radio bridge (Felix approved this prototype)
 
@@ -338,10 +401,35 @@ Every item is done when something specific is true, not when the code exists:
       uplink must not be CGNAT; who holds the abuse liability; what the operator's
       upstream terms say about resale; and a power/thermal note, since a base station
       is the one node that is not power-limited.
-- [ ] **B6. Settle the money, and do not double-charge.** fips-exit already sells
-      Cashu packages and channels by itself. TollGate selling the same access on the
-      same box is two billing systems for one product. Pick one owner per link and
-      write down which — this is a design decision, not an implementation task.
+- [ ] **B6. Compose the transit chain; do not collapse it.** Each owner of a transport
+      bills the next: the exit bills for gateway access, the balloon bills for transport
+      to the exit. That is one product per hop, not two billing systems for one product,
+      and it changes the earlier plan — TollGate is not replaced by `fips-exit-payd`, it
+      becomes the second hop. See *Each hop bills the next* below, then:
+      - [ ] **B6a. Write the transit contract** as a doc, not code: who is the
+            counterparty per hop, what a balloon's unit of sale is (bytes? a time window?
+            a bundle for a pass?), and what a buyer is told when the balloon's pass ends
+            mid-transfer. A balloon pass is minutes; a package that outlives it is a
+            promise the chain cannot keep.
+      - [ ] **B6b. Decide who does the paying and who does the collecting.** The client
+            pays the balloon; the balloon pays the exit. Either the client's ecash is
+            spent twice (once per hop) or the balloon holds a float and settles. Write
+            down which, because the float is capital and the risk is on the balloon.
+      - [ ] **B6c. Do not put the exit's wallet on the balloon.** `fips-exit-payd` is a
+            wallet, a mint self-test that opens two channels of itself and takes two to
+            three minutes, and an HTTP service on 5170. That is not a flight payload.
+            The balloon needs a *seller* — the protocol-level payment handling ADR-001
+            already specifies with the `nucula` Cashu library, no browser and no HTTP —
+            while the exit keeps the *wallet*. Two roles, two machines.
+      - [ ] **B6d. Make the balloon's acceptance durable.** A balloon that reboots or
+            dies mid-pass loses any state it did not commit. Whatever buys access has to
+            be accepted exactly once across a power cycle, so payment state must be in
+            flash before access is granted, and the loss case (paid, balloon died before
+            delivery) needs an answer that is not "ask again".
+      - [ ] **B6e. Reconcile with the exit's own advert.** With `ACCESS=paid` the exit
+            already advertises price, packages and mints on the relays clients ask. A
+            balloon selling transport must not present itself as the exit, or a buyer
+            will think one payment bought both hops.
 
 *Code: [`rnode-modem-core`](https://github.com/aljazceru/Reticulum-rs/tree/main/rnode-modem-core) ·
 [`c6l-modem-idf`](https://github.com/aljazceru/Reticulum-rs/tree/main/firmware/c6l-modem-idf) ·

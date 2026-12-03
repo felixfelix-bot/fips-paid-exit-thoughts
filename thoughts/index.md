@@ -44,7 +44,10 @@ itself needs nothing new, the blocker is that a raw packet pipe cannot be a rela
 because the ACK model is point-to-point, and the duty-cycle arithmetic — 810 B/s on
 EU 868.1, 8.1 kB/s on 869.525 — decides whether it is a link or a text channel.
 
-*Includes the Part A / Part B roadmap.*
+The money question has an answer that is better than "pick one owner": each hop bills the
+next. The exit sells gateway access, the balloon sells transport to the exit, and the
+client pays each hop it uses. Includes the Part A / Part B roadmap and the transit
+contract it has to settle.
 
 ### [Review for Maxime: settlement reliability and validator trust](review-for-maxime.html)
 
