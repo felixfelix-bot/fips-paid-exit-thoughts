@@ -147,14 +147,15 @@ delivery. No acknowledgment, no retransmission"* — there is no delivery fact t
 
 ### [Who carries the auction payment?](auction-settlement.html)
 
-Two snapshots of the Plebeian Arena auction chain, compared on one question: after
-the bids are in, who signs the committed outcome and who carries that signature to
-the mint? In both, the elected coordinator validator signs and an external courier
-submits; the main branch keeps no settlement record, while the validator-execution
-PR makes the signer replaceable and records the move. Argues for seller-first
-collection with a bounded fallback, and treats a proposed replicated recovery
-package as recovery *data* rather than a mirrored balance — the mint alone says
-whether a proof is still unspent. Ends with a status/owner/evidence checklist.
+The Plebeian Arena auction chain, compared on one question: after the bids are in,
+who signs the committed outcome and who carries that signature to the mint? The
+elected coordinator validator signs and an external executor submits; main keeps no
+settlement record, the first validator-execution PR made the signer replaceable but
+also recorded the move, and the record-free branch that replaced it kept the ladder
+and dropped the record. Argues for seller-first collection with a bounded fallback,
+and treats a replicated recovery package as recovery *data* rather than a mirrored
+balance — the mint alone says whether a proof is still unspent. Ends with a
+status/owner/evidence checklist rewritten after the branch changed under it.
 
 *Three figures. Read with the HTLC note; the two answer different halves.*
 

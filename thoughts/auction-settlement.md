@@ -1,7 +1,7 @@
 ---
 title: "Who carries the auction payment?"
 description: "External couriers, validator execution, and a seller-first settlement policy with bounded fallback."
-status: "Analysis · 2026-12-03"
+status: "Analysis · updated 2026-12-03"
 date: 2026-12-03
 ---
 
@@ -9,7 +9,11 @@ date: 2026-12-03
 
 An auction can agree who won without delivering the seller's money. That gap is where settlement design matters: someone must carry an authorized request to the mint, handle an uncertain response, and preserve enough information for recovery.
 
-Plebeian Arena's v0.6.0 external-courier design and its validator-execution PR1 divide that responsibility differently. This compares the pinned [main snapshot][main] and [PR1 snapshot][pr1], not a running deployment. My preference is seller-first execution with validator fallback: let the beneficiary collect promptly, without making their availability a condition of payment.
+Plebeian Arena's v0.6.0 external-courier design and two generations of validator-execution work divide that responsibility differently. This compares the pinned [main snapshot][main], the original [PR1 snapshot][pr1], and the [record-free PR][pr2] that replaced it, not a running deployment. My preference is seller-first execution with validator fallback: let the beneficiary collect promptly, without making their availability a condition of payment.
+
+*Updated after review.* The first version of this note compared main against PR1. PR1 was then
+closed and replaced by a record-free branch, which changes the status of most of what was open —
+so the list at the end now reports what landed rather than what to ask for.
 
 ## Carrying is not spending
 
@@ -23,8 +27,9 @@ Main has no on-chain settlement record and one elected signing coordinator. The 
 
 In both snapshots the division is the same: the elected coordinator validator **signs** the committed template's digest and publishes the committee signature; an external executor — the courier, or the recipient's wallet — only **submits** the resulting swap to the mint. The chain makes no mint call.
 
-PR1 adds a rank ladder so a lower-ranked validator can take over, plus an on-chain settlement record that validators verify at block time. The rank is just the validator npubs sorted as lowercase hex: rank 0 is the smallest, rank *k* waits *k* times a fixed offset before acting, and every node derives the same order from the committed roster, so there is no separate list to drift. It orders who goes first, not who counts for more — the FROST threshold is unchanged. Takeover makes execution replaceable without re-signing; it does not by itself make a signed move reach the mint.
+PR1 added a rank ladder so a lower-ranked validator can take over, so the role can be replaced without re-signing — but it also kept an on-chain settlement record, and it predated a decision to remove one. The [record-free PR][pr2] that replaced it keeps the ladder and drops the record, which is the shape the project settled on. Takeover makes execution replaceable; it does not by itself make a signed move reach the mint.
 
+The rank is the validator npubs sorted as lowercase hex, and it orders who goes first, not who counts for more.
 ## A seller-first policy
 
 I would rather have the beneficiary collect promptly than have payment depend on a volunteer's uptime. So: prompt signing, with takeover kept separate; a short bounded grace period for the seller; and fallback well before locktime. Fallback needs margin for retries, a queue, clock skew, and takeover — a fallback at the last minute is not a fallback.
@@ -68,86 +73,43 @@ The principle underneath is simple: stored immutable recovery bytes are not a mi
 ## What still needs doing
 
 A checklist, ordered by what blocks a launch rather than by what is interesting.
-Status is read off the two snapshots, not a running deployment. Suggested owners
-follow authorship and the handover, not commit counts: ChiefmonkeyArt wrote the
-chain PR1, so signing and execution; Maxime maintains the chain and, per the
-handover, authored the app and the courier — the app repository was not
-independently reachable while writing this, so that half is unconfirmed here.
-Policy and acceptance stay unassigned until both agree.
+Status is read off three pinned commits — main `d20f9b9`, PR1 `6cff8abe`, PR2 `41e08e4` — not a
+running deployment. Suggested owners follow authorship, not commit counts; they are suggestions, not
+assignments.
 
-- [ ] **Signing takeover (rank ladder).** The ladder is the validator npubs
-      sorted as lowercase hex; rank 0 is the smallest and acts first. Main
-      elects that one coordinator and nothing else signs. *Status: absent on
-      main `70d95c6`; proposed in PR1 `6cff8abe`; integration unverified.*
-      *Owner: ChiefmonkeyArt (signing/execution port).* *Evidence: two
-      validators, stop rank 0 mid-round, rank 1 produces a valid committee
-      signature over the same committed digest.*
-- [ ] **Land PR1's chain half.** Not a mechanical rebase: it needs design
-      decisions. ADR `0012` collides with main's accepted "remove settlement
-      record" ADR, and the branch re-adds the settlement fields and the 1452
-      ingest that ADR removed. Decide whether the record returns before
-      rebasing. *Status: open.* *Owner: ChiefmonkeyArt, review Maxime.*
-      *Evidence: branch merges with the ADR renumbered and the record decision
-      written down; existing suite green.*
-- [ ] **Panic isolation in mint-facing code.** An engineering review item, not a
-      demonstrated exploit: the chain package contains no `recover()`, and PR1
-      puts ~318 lines of mint HTTP handling inside the validator process, so an
-      unhandled panic there could stop a validator. *Status: open on both.*
-      *Owner: chain maintainer (Maxime).* *Evidence: recover at the executor
-      boundary, plus a test that a malformed mint response does not kill the
-      process.*
-- [ ] **Check the deadline before swapping.** The facilitator refuses a move it
-      estimates cannot finish before locktime (`clock.ts` `deadlineRefusal`,
-      sized by `estimatedSwapSeconds`). Neither main's signing pass nor PR1's
-      executor carries that guard. These are estimates, not guarantees.
-      *Status: guard exists in `facilitator/` only.* *Owner: ChiefmonkeyArt for
-      the executor, Maxime for the courier.* *Evidence: executor declines a swap
-      whose estimate crosses locktime, with a test.*
-- [ ] **Stop abandoning escrows silently.** `settleWindowSec` (7 days,
-      `settle.go`) drops due moves for lots closed longer ago, recording
-      nothing. *Status: open on main and PR1.* *Owner: chain maintainer
-      (Maxime).* *Evidence: a counted, visible failure counter, and a test that
-      an aged unresolved move is reported rather than dropped.*
-- [ ] **Give the chain an operator surface.** The facilitator counts `declined`
-      and `failed`; the chain's own pass logs only failures. *Status: open.*
-      *Owner: chain maintainer (Maxime).* *Evidence: signed, executed and
-      failed counts exposed on `/status`.*
-- [x] **Refuse non-denomination output amounts at admission.** Done on main:
-      `sigAllAmountPinned` (`sigall.go`) rejects an amount the pinned keyset
-      cannot sign, and `settle.go` re-checks before building the swap.
-      *Evidence: a test rejecting an amount the keyset cannot sign — the defect
-      class that stranded 72- and 80-sat escrows.*
-- [ ] **Replicated recovery package.** The template is not missing: the bidder
-      pre-signs it and the chain commits it. What does not exist is a durable
-      copy outside the bid record, plus a receipt. Ship a content-addressed
-      package holding the exact signed request and template, the output secret
-      and `r`, the keyset identifier, and the resulting signatures once known —
-      no seeds, private keys or FROST nonces — with durable copies at validators
-      or independent archives before fallback is relied on. *Status: open.*
-      *Owner: Maxime (app and courier).* *Evidence: restore the committed
-      outputs from the package alone, with the seed, after wiping the wallet's
-      local state.*
-- [ ] **Authenticated seller acknowledgement and retention.** Bound to auction,
-      bid, outcome, package hash and intended wallet or an explicitly authorized
-      identity; emitted only after the wallet has durably saved and verified the
-      proofs, ideally after redeeming them into backed-up outputs. The ACK means
-      receipt, not current unspentness. Grace period after the ACK, explicit
-      archive terms, no silent TTL deletion of unresolved data, bounded storage.
-      *Status: open.* *Owner: Maxime.* *Evidence: negative tests for a forged
-      or unbound ACK and for an ACK issued before the proofs were durably
-      saved.*
-- [ ] **Agree the policy numbers.** Seller grace, takeover offset and fallback
-      margin are unset. Anything between five seconds and two minutes is
-      currently a guess; measure signing, queue and mint latency first.
-      *Status: unset.* *Owner: joint, unassigned until agreed.* *Evidence: one
-      written table of the three values with the measurement behind each.*
+- [x] **Validators execute, with failover.** PR2 `41e08e4`; the rank ladder is in
+      `settlement_execute.go`, and `go test -count=1 ./...` passes on the branch merged with
+      current main.
+- [x] **No chain settlement record.** PR2 drops `Bid.Settled`, the 1452 ingest and the 1443/1444
+      receipts; `chainFormat` stays `"7"`, so the earlier "no wipe" claim is now true rather than
+      premature.
+- [x] **ADR numbering.** ADR 0013, with main's 0012 untouched.
+- [x] **Locktime guard before swapping.** `executionDeadlineOK` refuses a move that cannot finish
+      with margin.
+- [x] **Panic containment at the executor boundary.** `recover()` in both `node.go` and
+      `settlement_execute.go`; mint redirects refused.
+- [x] **Operator surface.** `/status` now carries `{signed, executed, completedElsewhere, failed,
+      unresolved, pastLocktime, expired}`, `inflight`, and a bounded unresolved list.
+- [x] **No silent expiry.** A move leaving the 7-day window is counted and logged, not dropped.
+- [x] **Non-denomination outputs refused at admission.** `sigAllAmountPinned` on main.
+- [ ] **Failover offset is shorter than the mint timeout.** `settlementFailoverSec = 5` against a
+      `10 * time.Second` client timeout, so on a slow mint two validators submit the same swap by
+      construction. Safe, but it doubles round-trips and makes the ladder mean "duplicate
+      tolerance". *Owner: PR author.*
+- [ ] **Deadline check uses a local clock.** Escrow locktime is chain time. *Owner: PR author.*
+- [ ] **Journal durability is undocumented.** `append` has no `fsync`; recovery relies on
+      `spent()` → `restore()`. One sentence in ADR 0013, not a code change. *Owner: PR author.*
+- [ ] **Replicated recovery package and seller ACK.** Nothing preserves a retrievable copy of the
+      committed template outside the bid record, and there is no acknowledgement to retire it. This
+      is the one item genuinely still out of scope. *Owner: app side.*
+- [ ] **Agree the policy numbers.** Seller grace, takeover offset and fallback margin are unset;
+      measure signing, queue and mint latency before choosing. *Owner: joint.*
 
-Where these items are tracked: the blocking ones are raised as review threads on
-[PR #1](https://github.com/maxime-tt/plebeian-arena-auctions/pull/1); the ones that
-outlive that PR are tracked as issues. This list is a snapshot of the two commits
-above and will drift — the PR threads are the live record.
+Where these are tracked: the open items live as review threads on [PR #2][pr2]; issues are disabled
+on that repository, so the PR thread is the durable record.
 
 [main]: https://github.com/maxime-tt/plebeian-arena-auctions/tree/70d95c62
 [pr1]: https://github.com/maxime-tt/plebeian-arena-auctions/tree/6cff8abe
+[pr2]: https://github.com/maxime-tt/plebeian-arena-auctions/pull/2
 [settle]: https://github.com/maxime-tt/plebeian-arena-auctions/blob/6cff8abe/chain/settle.go
 [cashu]: https://github.com/maxime-tt/plebeian-arena-auctions/blob/6cff8abe/chain/cashu.go
