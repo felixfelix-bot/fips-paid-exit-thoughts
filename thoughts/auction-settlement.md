@@ -142,6 +142,11 @@ Policy and acceptance stay unassigned until both agree.
       *Status: unset.* *Owner: joint, unassigned until agreed.* *Evidence: one
       written table of the three values with the measurement behind each.*
 
+Where these items are tracked: the blocking ones are raised as review threads on
+[PR #1](https://github.com/maxime-tt/plebeian-arena-auctions/pull/1); the ones that
+outlive that PR are tracked as issues. This list is a snapshot of the two commits
+above and will drift — the PR threads are the live record.
+
 [main]: https://github.com/maxime-tt/plebeian-arena-auctions/tree/70d95c62
 [pr1]: https://github.com/maxime-tt/plebeian-arena-auctions/tree/6cff8abe
 [settle]: https://github.com/maxime-tt/plebeian-arena-auctions/blob/6cff8abe/chain/settle.go
