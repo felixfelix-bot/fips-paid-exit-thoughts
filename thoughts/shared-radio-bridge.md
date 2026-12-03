@@ -251,10 +251,33 @@ This is the honest answer to "can the balloon mesh be used to reach the internet
 and in Europe it is a text link unless you are on the 10% sub-band. Nobody should build
 a product on the 2600 kbps number without doing this multiplication first.
 
-### The roadmap
+## What I would not do
+
+- **Not fork `rnode-modem-core`.** Depend on it, or get it published, or send patches
+  — but two copies of a protocol implementation is the failure mode this whole
+  exercise is meant to avoid.
+- **Not invent a bridge protocol.** Both projects independently arrived at a raw
+  packet pipe that does not parse the layer above. That convergence is evidence; a
+  third design would not be.
+- **Not claim the 2.4 GHz numbers.** 20/20 reciprocal delivery with the zero-error
+  gate red is an experiment with a boundary, not a result.
+
+
+## The roadmap
 
 Part A is the radio bridge, unchanged and first, because everything else depends on it.
 Part B is the exit, and it is mostly assembly of things that already exist.
+
+Every item is done when something specific is true, not when the code exists:
+
+| Item | Done when |
+|---|---|
+| A1, A2, A3 | `run_mock_e2e.sh` reports 20/20 and the hardware acceptance scripts pass on the real board |
+| A4 | the C6L runs its full 16-check acceptance unchanged, and the LR2021 runs FLRC under the same firmware |
+| A5 | the FLRC airtime test passes and the 10% lock at 869.525 refuses a burst the LoRa ledger allowed |
+| B1 | `fips-exit-client check` passes and an HTTP object larger than one mesh packet arrives byte-exact |
+| B2 | measured goodput per band is recorded next to the arithmetic, and any gap is explained |
+| B3 | a frame originates at node 1, crosses the balloon, and is answered by node 3 |
 
 #### Part A — the radio bridge (Felix approved this prototype)
 
@@ -319,17 +342,6 @@ Part B is the exit, and it is mostly assembly of things that already exist.
       Cashu packages and channels by itself. TollGate selling the same access on the
       same box is two billing systems for one product. Pick one owner per link and
       write down which — this is a design decision, not an implementation task.
-
-## What I would not do
-
-- **Not fork `rnode-modem-core`.** Depend on it, or get it published, or send patches
-  — but two copies of a protocol implementation is the failure mode this whole
-  exercise is meant to avoid.
-- **Not invent a bridge protocol.** Both projects independently arrived at a raw
-  packet pipe that does not parse the layer above. That convergence is evidence; a
-  third design would not be.
-- **Not claim the 2.4 GHz numbers.** 20/20 reciprocal delivery with the zero-error
-  gate red is an experiment with a boundary, not a result.
 
 *Code: [`rnode-modem-core`](https://github.com/aljazceru/Reticulum-rs/tree/main/rnode-modem-core) ·
 [`c6l-modem-idf`](https://github.com/aljazceru/Reticulum-rs/tree/main/firmware/c6l-modem-idf) ·
