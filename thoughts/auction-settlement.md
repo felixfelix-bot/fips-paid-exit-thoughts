@@ -23,7 +23,7 @@ Main has no on-chain settlement record and one elected signing coordinator. The 
 
 In both snapshots the division is the same: the elected coordinator validator **signs** the committed template's digest and publishes the committee signature; an external executor — the courier, or the recipient's wallet — only **submits** the resulting swap to the mint. The chain makes no mint call.
 
-PR1 adds a rank ladder so a lower-ranked validator can take over, plus an on-chain settlement record that validators verify at block time. Takeover makes execution replaceable without re-signing; it does not by itself make a signed move reach the mint.
+PR1 adds a rank ladder so a lower-ranked validator can take over, plus an on-chain settlement record that validators verify at block time. The rank is just the validator npubs sorted as lowercase hex: rank 0 is the smallest, rank *k* waits *k* times a fixed offset before acting, and every node derives the same order from the committed roster, so there is no separate list to drift. It orders who goes first, not who counts for more — the FROST threshold is unchanged. Takeover makes execution replaceable without re-signing; it does not by itself make a signed move reach the mint.
 
 ## A seller-first policy
 
@@ -75,8 +75,9 @@ handover, authored the app and the courier — the app repository was not
 independently reachable while writing this, so that half is unconfirmed here.
 Policy and acceptance stay unassigned until both agree.
 
-- [ ] **Signing takeover (rank ladder).** Main elects one coordinator — the
-      smallest validator pubkey — and nothing else signs. *Status: absent on
+- [ ] **Signing takeover (rank ladder).** The ladder is the validator npubs
+      sorted as lowercase hex; rank 0 is the smallest and acts first. Main
+      elects that one coordinator and nothing else signs. *Status: absent on
       main `70d95c6`; proposed in PR1 `6cff8abe`; integration unverified.*
       *Owner: ChiefmonkeyArt (signing/execution port).* *Evidence: two
       validators, stop rank 0 mid-round, rank 1 produces a valid committee
