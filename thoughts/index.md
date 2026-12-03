@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: Fifteen notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
+description: Sixteen notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
 status: ""
 date: 2026-11-30
 ---
@@ -19,35 +19,24 @@ treating them as one.
 
 ### [Reticulum is not an exit](reticulum-is-not-an-exit.html)
 
-A balloon relay needs somewhere for traffic to leave the mesh. The Reticulum repo
-looks like it has one; it does not, and that is a property of Reticulum rather than a
-gap in the port. What the whole tree calls a *gateway* is an announce-forwarding mode,
-not a default route. The exit that already exists on the stack the balloon actually
-carries is `fips-exit` — with a per-identity allow-list, a Nostr advert, a Cashu
-payment model and a threat model that refuses forged LAN-source replies. Ends with
-what a base station is, and what is still unmeasured about a balloon pass.
-
-*Read this before writing any exit code.*
+The reviewed Reticulum gateway mode forwards mesh announcements; it is not an IP
+exit. Background on evaluating `fips-exit` on a Linux base station, with explicit
+limits on what this review establishes. No prototype execution is approved.
 
 ### [One radio bridge, two stacks](shared-radio-bridge.html)
 
-The shared library I was about to propose already exists: `rnode-modem-core` in
-Aljaz's tree is the RNode KISS device half, radio-agnostic and tested against a real
-host stack in CI without hardware. The whole interop problem is one struct — its
-`RadioParams` has no bitrate field, so FLRC is unrepresentable — and the fix is a
-vendor opcode range in the same framing. Also one real bug worth a standalone PR: the
-airtime ledger is LoRa symbol maths, so an FLRC transmitter using it believes it is
-duty-cycle compliant.
+Collaboration with Aljaz around `rnode-modem-core`: protocol/driver boundaries,
+reuse prospects, opcode compatibility, future FLRC airtime accounting and an
+approval-gated test checklist. A shared crate is not an exit prerequisite.
 
-Also answers what it takes to put fr34aky's `fips-exit` on a base station: the exit
-itself needs nothing new, the blocker is that a raw packet pipe cannot be a relay
-because the ACK model is point-to-point, and the duty-cycle arithmetic — 810 B/s on
-EU 868.1, 8.1 kB/s on 869.525 — decides whether it is a link or a text channel.
+### [Balloon transport and recursive payments](balloon-payments.html)
 
-The money question has an answer that is better than "pick one owner": each hop bills the
-next. The exit sells gateway access, the balloon sells transport to the exit, and the
-client pays each hop it uses. Includes the Part A / Part B roadmap and the transit
-contract it has to settle.
+Recursive inclusive quotes: with own costs A=2, B=3, C=1, the user pays A 6,
+A pays B 4 and B pays C 1. Mesh-only paths have no exit fee. Separates physical
+tethering from topology and Linux plus radio companion from standalone ESP32.
+Four approved questions remain undecided: billable units/failures, quote scope and
+expiry/repricing consent, credit risk versus atomicity, and reverse traffic/ACK pricing.
+Both focused articles mark inline illustrations pending; neither approves a prototype.
 
 ### [Review for Maxime: settlement reliability and validator trust](review-for-maxime.html)
 
