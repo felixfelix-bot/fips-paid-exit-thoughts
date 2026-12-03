@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: Twelve notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
+description: Thirteen notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
 status: ""
 date: 2026-11-30
 ---
@@ -16,6 +16,11 @@ two different products, and most of the confusion in this design comes from
 treating them as one.
 
 ## The notes
+
+### [Review for Maxime: settlement reliability and validator trust](review-for-maxime.html)
+
+A review of the Settlement Security Programme: agreement on execution, four
+reconciliation questions, and the evidence still needed before deployment.
 
 ### [Roadmap](roadmap.html)
 
