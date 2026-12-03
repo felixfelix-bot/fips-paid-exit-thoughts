@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: Thirteen notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
+description: Fifteen notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
 status: ""
 date: 2026-11-30
 ---
@@ -16,6 +16,30 @@ two different products, and most of the confusion in this design comes from
 treating them as one.
 
 ## The notes
+
+### [Reticulum is not an exit](reticulum-is-not-an-exit.html)
+
+A balloon relay needs somewhere for traffic to leave the mesh. The Reticulum repo
+looks like it has one; it does not, and that is a property of Reticulum rather than a
+gap in the port. What the whole tree calls a *gateway* is an announce-forwarding mode,
+not a default route. The exit that already exists on the stack the balloon actually
+carries is `fips-exit` — with a per-identity allow-list, a Nostr advert, a Cashu
+payment model and a threat model that refuses forged LAN-source replies. Ends with
+what a base station is, and what is still unmeasured about a balloon pass.
+
+*Read this before writing any exit code.*
+
+### [One radio bridge, two stacks](shared-radio-bridge.html)
+
+The shared library I was about to propose already exists: `rnode-modem-core` in
+Aljaz's tree is the RNode KISS device half, radio-agnostic and tested against a real
+host stack in CI without hardware. The whole interop problem is one struct — its
+`RadioParams` has no bitrate field, so FLRC is unrepresentable — and the fix is a
+vendor opcode range in the same framing. Also one real bug worth a standalone PR: the
+airtime ledger is LoRa symbol maths, so an FLRC transmitter using it believes it is
+duty-cycle compliant.
+
+*Includes the implementation checklist.*
 
 ### [Review for Maxime: settlement reliability and validator trust](review-for-maxime.html)
 
