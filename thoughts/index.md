@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: Eight notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
+description: Twelve notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
 status: ""
 date: 2026-11-30
 ---
@@ -148,14 +148,15 @@ delivery. No acknowledgment, no retransmission"* — there is no delivery fact t
 ### [Who carries the auction payment?](auction-settlement.html)
 
 Two snapshots of the Plebeian Arena auction chain, compared on one question: after
-the bids are in, who is responsible for getting the signed request to the mint? The
-main branch leaves that with a single signing coordinator and keeps no settlement
-record; the validator-execution PR makes the role replaceable and writes one. Argues
-for seller-first collection with a bounded fallback, and treats a proposed replicated
-recovery package as recovery *data* rather than a mirrored balance — the mint alone
-says whether a proof is still unspent.
+the bids are in, who signs the committed outcome and who carries that signature to
+the mint? In both, the elected coordinator validator signs and an external courier
+submits; the main branch keeps no settlement record, while the validator-execution
+PR makes the signer replaceable and records the move. Argues for seller-first
+collection with a bounded fallback, and treats a proposed replicated recovery
+package as recovery *data* rather than a mirrored balance — the mint alone says
+whether a proof is still unspent. Ends with a status/owner/evidence checklist.
 
-*No figure. Read with the HTLC note; the two answer different halves.*
+*Three figures. Read with the HTLC note; the two answer different halves.*
 
 ## What is settled, and what is not
 

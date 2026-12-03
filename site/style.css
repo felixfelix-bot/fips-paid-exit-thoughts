@@ -357,3 +357,31 @@ main h3 + p + p em { color: var(--muted); font-size: 13px; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Dense comparison diagrams: below the break-out width the labels cannot fit in
+   the reading column, so scroll them sideways instead of shrinking to mush. */
+figure.wide-scroll { overflow-x: auto; }
+figure.wide-scroll img { min-width: 720px; }
+figure.wide-scroll figcaption {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 8px;
+  min-width: 0;
+}
+@media (min-width: 1180px) {
+  figure.wide-scroll { overflow-x: visible; }
+  figure.wide-scroll img { min-width: 0; }
+}
+figure.wide-scroll a.fig-open { display: block; }
+figure.wide-scroll figcaption .hint {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.9;
+}
+@media (min-width: 1180px) {
+  figure.wide-scroll figcaption .hint { display: none; }
+}
