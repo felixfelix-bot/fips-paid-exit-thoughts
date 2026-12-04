@@ -44,7 +44,7 @@ internet, because it has no backhaul.
 | Dimension | What the plan implies | Honest number | Verdict |
 |---|---|---|---|
 | **Budget** | ~€209 "still to acquire" | **~€25 per successful flight in consumables** (€10.60 envelope + €5–10 He 4.6 at 67 %), **excluding the payload — which is lost on every flight, because there is no cut-down** | Reasonable, and cheap — but the true per-flight figure is ~€40–70 |
-| **Mass** | "Minimal ~9 g", `< 15 g` | A single 50 × 40 mm board build, all-up, is ≈14.7 g night-active and ≈11 g night-off, from the repository's own component estimates | Optimistic by ~1.6×, not fatal |
+| **Mass** | Minimal ~9 g / Mesh V1 ~14 g night-off, ~17 g night-active | A single 50 × 40 mm board build, all-up, is ≈16 g night-active and ≈11 g night-off, from the repository's own component estimates | **Broadly right** — the 17 g and 14 g figures survive; "Minimal 9 g" and the 3.5 g board figure do not |
 | **Range** | "300 km", "600 km" hop | Those are *radio-horizon geometry*, not a link budget: 4.12·(√h_b + √h_g) = 457 km at 12 km + 2 m | Confused, not merely optimistic |
 | **Throughput** | Enough for mesh, TollGate, Nostr, IP | The repository's own best honest case is **293 bps at 70 km** (SF12, +14 dBm, 2 dBi whips) | Off by 1–3 orders of magnitude |
 | **Duration** | Long-duration float | 11–13.7 km proven band; community records 60–528 days at 14–22 g | Reasonable, conditional on gas and seal |
@@ -160,9 +160,9 @@ premise is legally void inside Germany even though the hardware cost supports it
   backhaul cannot sell internet.** Store-and-forward messaging at a few hundred
   bit/s is a different product.
 - **The BOM's own arithmetic is wrong.** €149 inventory + €5 + €7 + €20 + €7 +
-  €170 = **€348**, but the table prints **~€209**. Four different PCB cost figures
-  (€15, $2–8, ~$5, $12–16) appear across four documents with four different
-  scopes.
+  €170 = **€358**, but the table prints **~€209** — a €149 discrepancy in its own
+  favour. Four different PCB cost figures (€15, $2–8, ~€5, $12–16) appear across
+  four documents with four different scopes.
 - **Documents as a substitute for flights.** 338 documents, 60 of them plans,
   before one flight is not thoroughness. It is a way of feeling productive
   without confronting the unknown.
@@ -253,7 +253,7 @@ the word actually requires.
 - **Honest legal framing per jurisdiction.** In Germany that means a permit per
   flight and no "deploy it anywhere" claim. A commodity product with a false legal
   premise is a liability, not a product.
-- **A cost model that survives arithmetic.** If the BOM total is off by €139 and
+- **A cost model that survives arithmetic.** If the BOM total is off by €149 and
   the per-flight figure forgets that the payload is lost, the commodity story is
   being told with numbers that do not add up.
 
@@ -279,7 +279,7 @@ the data they produce.
 | **P0** | Radio bring-up on the bench | Invalidates the entire board plan if it fails | €0 | 1 evening |
 | **P1** | Pre-stretch plus a circumference log | The number-one documented cause of flight loss | €15 | 1 weekend |
 | **P1** | One night-off flight, whip dipole, 50 km goal | The first real data the project has ever had | €25 | 1 weekend |
-| **P2** | Measure mass; correct every document figure | Six conflicting mass figures, none measured | €0 | 1 hour |
+| **P2** | Measure mass; correct every document figure | Six conflicting mass figures, none measured; the 3.5 g board figure is impossible | €0 | 1 hour |
 | **P2** | Replace supercaps with a small LiPo, or accept night-off | 3 g of caps holds 71 s of relay | ~€5 | 1 hour |
 | **P2** | Kill the consolidation cron; prune firmware trees; keep one planning doc | 127 auto-PRs, 47 worktrees, 338 docs, two ESP-IDF trees | €0 | 1 day |
 | **P2** | Fix `pytest` collection (5 errors) so CI means something | A docs-only PR currently fails a unit-test job | €0 | 1 file |
@@ -292,11 +292,11 @@ the data they produce.
   2.2 × 2.2 × 0.04 cm = 0.194 cm³ → 0.36 g bare, 0.41 g corrected. Wing
   6.5 × 2.8 × 0.04 cm = 0.728 cm³ → 1.35 g bare, 1.55 g corrected. Four wings plus
   hub: **5.76 g bare, 6.61 g corrected at 0.4 mm**; **8.62 g bare, 9.91 g corrected
-  at 0.6 mm**. A single 50 × 40 mm board at 0.6 mm is 0.60 cm³ → 1.11 g bare,
-  **1.28 g corrected**.
-- **All-up mass for a single-board build.** Board 1.28 + ESP-C3-12F 1.0 + LoRa2021
+  at 0.6 mm**. A single 50 × 40 mm board at 0.6 mm is 5.0 × 4.0 × 0.06 cm = **1.20
+  cm³** → 2.22 g bare, **2.55 g corrected**.
+- **All-up mass for a single-board build.** Board 2.55 + ESP-C3-12F 1.0 + LoRa2021
   1.8 + 2× 3.3 F caps 3.0 + 12 cells 6.0 + MAX-M10S 0.6 + PA/SP4T/passives 0.5 +
-  wire and solder 0.5 ≈ **14.7 g**, plus ~1 g harness. Night-off (0.5 g cap, 6–8
+  wire and solder 0.5 ≈ **16.0 g**, plus ~1 g harness. Night-off (0.5 g cap, ~7
   cells) ≈ **11 g**. Component masses are the repository's own estimates
   (`docs/power-budget.md`, `docs/component-guide.md`); none is measured.
 - **Supercapacitor energy.** E = ½CV², C = 1.65 F (two 3.3 F in series), 5.4 V to
@@ -334,10 +334,22 @@ nothing was not a review.
 5. The €25 per-flight figure omitted the payload, which is unrecoverable under the
    no-cut-down decision. Flagged, with the ~€40–70 range.
 6. The "6.6–8.6 g board set / 1.8× optimism" framing was replaced with the
-   measured-artifact version: one 50 × 40 mm board, ≈14.7 g all-up, ≈1.6× the 9 g
-   claim.
+   measured-artifact version: one 50 × 40 mm board, ≈16 g all-up.
 7. The draft's objection to the five-PCB stack was understated. The verifiable
    point is stronger: **no board file implements it at all.**
+
+A second review round on the corrected text found one more, and it changed a
+conclusion rather than a digit:
+
+8. The single-board mass was computed as **0.60 cm³ instead of 1.20 cm³** — the
+   volume of 0.3 mm laminate, not the 0.6 mm actually specified. Correct board
+   mass at 0.6 mm is 2.22 g bare / 2.55 g corrected, so the all-up figure is
+   **≈16 g, not 14.7 g**. That lands within a gram of the plan's own "~17 g
+   night-active" estimate — which means **the mass expectation is broadly right**,
+   and the failures are confined to the "Minimal 9 g" variant and the 3.5 g board
+   figure. Corrected in the table, which now says so.
+9. The BOM arithmetic was mis-summed in my draft as €348; the five line items are
+   **€358** against a printed ~€209, a €149 discrepancy.
 
 One consultant finding was also rejected after checking. A lane argued the
 free-lift arithmetic leaves "no float margin" because a 12–15 g payload against a
