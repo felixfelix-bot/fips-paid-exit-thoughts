@@ -17,6 +17,20 @@ treating them as one.
 
 ## The notes
 
+### [The balloon is not the problem](balloon-red-team.html)
+
+A red team of the pico-balloon programme, asked for by the person building it and
+answered honestly. The vehicle is already cheap and the mass is already adequate —
+and four months of work has produced excellent documentation and zero flights.
+Covers which of the expectations on budget, range, throughput and mass survive
+contact with arithmetic (one does), the BOM line that contradicts the ADR that
+chose the gas, the supercapacitors that hold 71 seconds of night relay rather than
+73 hours, the backhaul that does not exist and therefore the revenue model that
+does not either, and a five-step plan that costs about fifty euros and settles
+more than the previous four months.
+
+*No figures. Read it before the next board revision, not after.*
+
 ### [A one-byte bug in rnode-modem-core](reticulum-modem-finding.html)
 
 Addressed to Aljaz. Reports a real defect in `Reticulum-rs` — `CMD_STAT_PHYPRM` is
