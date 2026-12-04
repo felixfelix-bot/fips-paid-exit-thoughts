@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-label="A buyer's packets travel over the FIPS mesh to the phone, which forwards them to the internet and returns the replies">
+  <style>
+    .bg{fill:#3b0764}
+    .card{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .hot{fill:#4c1d95;stroke:#fbbf24;stroke-width:2}
+    .bad{fill:#3b0764;stroke:rgba(251,191,36,0.55);stroke-width:1.5;stroke-dasharray:6 4}
+    .t{fill:#f7931a;font:600 15px system-ui,-apple-system,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px system-ui,-apple-system,sans-serif}
+    .b{fill:#f7931a;font:600 12.5px system-ui,-apple-system,sans-serif}
+    .m{fill:#fbbf24;font:600 11px system-ui,-apple-system,sans-serif;letter-spacing:.09em}
+    .n{fill:#fbbf24;font:700 18px system-ui,-apple-system,sans-serif}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .dash{stroke:#fbbf24;stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+    .x{stroke:#fbbf24;stroke-width:2.4;fill:none;opacity:.9}
+  </style>
+  <rect class="bg" width="860" height="400" rx="14"/>
+
+  <text class="m" x="30" y="36">THE DEMO PATH — one pinned device, both directions</text>
+
+  <rect class="card" x="30" y="58" width="150" height="92" rx="10"/>
+  <text class="t" x="50" y="88">Buyer device</text>
+  <text class="s" x="50" y="110">an npub you pinned</text>
+  <text class="s" x="50" y="130">mesh identity</text>
+
+  <rect class="hot" x="238" y="58" width="176" height="92" rx="10"/>
+  <text class="t" x="258" y="88">Phone</text>
+  <text class="s" x="258" y="110">the exit, in this demo</text>
+  <text class="s" x="258" y="130">an app, not a router</text>
+
+  <rect class="card" x="472" y="58" width="150" height="92" rx="10"/>
+  <text class="t" x="492" y="88">Phone's uplink</text>
+  <text class="s" x="492" y="110">Wi-Fi or cellular</text>
+  <text class="s" x="492" y="130">whatever it has</text>
+
+  <rect class="card" x="680" y="58" width="150" height="92" rx="10"/>
+  <text class="t" x="700" y="88">Internet</text>
+  <text class="s" x="700" y="110">the destination</text>
+  <text class="s" x="700" y="130">the buyer named</text>
+
+  <path class="line" d="M180 104 H238"/>
+  <path class="line" d="M414 104 H472"/>
+  <path class="line" d="M622 104 H680"/>
+  <text class="s" x="186" y="96">mesh</text>
+  <text class="s" x="430" y="96">socket</text>
+  <text class="s" x="636" y="96">IP</text>
+
+  <path class="dash" d="M326 150 V196"/>
+  <text class="s" x="30" y="216">The buyer's IPv4 packet arrives inside an IPv6 packet addressed to this phone.</text>
+  <text class="s" x="30" y="238">The phone unwraps it, checks who sent it, and dials the destination itself.</text>
+  <text class="s" x="30" y="260">Replies come back the same way, rewrapped for that one peer.</text>
+
+  <rect class="bad" x="30" y="286" width="800" height="86" rx="10"/>
+  <text class="m" x="50" y="310">WHAT THE PHONE CAN SEE</text>
+  <text class="s" x="50" y="334">The mesh address of the sender — not a claim inside the packet, but what FIPS reconstructed</text>
+  <text class="s" x="50" y="354">from the authenticated session that carried it. That is why the pin is an identity.</text>
+</svg>

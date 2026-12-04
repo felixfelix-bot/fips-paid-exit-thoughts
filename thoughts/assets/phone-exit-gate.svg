@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" width="860" height="380" role="img" aria-label="A packet is refused unless it comes from the one pinned peer, to this node, with a matching inner source and TCP or UDP">
+  <style>
+    .bg{fill:#3b0764}
+    .card{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .hot{fill:#4c1d95;stroke:#fbbf24;stroke-width:2}
+    .bad{fill:#3b0764;stroke:rgba(251,191,36,0.55);stroke-width:1.5;stroke-dasharray:6 4}
+    .t{fill:#f7931a;font:600 15px system-ui,-apple-system,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px system-ui,-apple-system,sans-serif}
+    .b{fill:#f7931a;font:600 12.5px system-ui,-apple-system,sans-serif}
+    .m{fill:#fbbf24;font:600 11px system-ui,-apple-system,sans-serif;letter-spacing:.09em}
+    .n{fill:#fbbf24;font:700 18px system-ui,-apple-system,sans-serif}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .dash{stroke:#fbbf24;stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+    .x{stroke:#fbbf24;stroke-width:2.4;fill:none;opacity:.9}
+  </style>
+  <rect class="bg" width="860" height="380" rx="14"/>
+
+  <text class="m" x="30" y="36">EVERY PACKET PASSES THIS GATE — refusals are the default</text>
+
+  <rect class="hot" x="30" y="56" width="240" height="64" rx="10"/>
+  <text class="t" x="50" y="84">Packet arrives</text>
+  <text class="s" x="50" y="104">from the mesh, already authenticated</text>
+
+  <path class="line" d="M270 88 H320"/>
+  <polygon points="320,88 310,83 310,93" fill="#f7931a" opacity="0.75"/>
+
+  <rect class="card" x="320" y="46" width="510" height="150" rx="10"/>
+  <text class="m" x="340" y="70">REFUSED, IN THIS ORDER</text>
+  <text class="s" x="340" y="94">not from the one pinned peer · addressed to some other node</text>
+  <text class="s" x="340" y="116">inner source is not that peer's derived 100.64 address</text>
+  <text class="s" x="340" y="138">a fragment · not TCP or UDP</text>
+  <text class="s" x="340" y="160">longer than one mesh packet (1280) · too short to be IP</text>
+  <text class="s" x="340" y="182">the 64-flow budget is already spent</text>
+
+  <path class="dash" d="M330 196 V232"/>
+  <text class="s" x="340" y="222">only what survives all of that is forwarded</text>
+
+  <rect class="card" x="30" y="240" width="240" height="86" rx="10"/>
+  <text class="t" x="50" y="270">Admitted</text>
+  <text class="s" x="50" y="292">MSS clamped to the</text>
+  <text class="s" x="50" y="310">mesh, then dialled</text>
+
+  <rect class="bad" x="320" y="240" width="510" height="86" rx="10"/>
+  <text class="m" x="340" y="264">REPLIES ARE CHECKED TOO</text>
+  <text class="s" x="340" y="288">A reply is only sent back if its inner destination is that peer's</text>
+  <text class="s" x="340" y="308">derived address — then it is wrapped back onto the mesh.</text>
+
+  <text class="s" x="30" y="356">This is the same shape as the client's own defence, turned around.</text>
+</svg>

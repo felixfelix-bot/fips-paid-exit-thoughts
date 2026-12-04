@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360" role="img" aria-label="On a Linux host the exit needs raw sockets and privileges; on a phone the mesh ends in an app-owned tunnel so the same bytes arrive in userspace">
+  <style>
+    .bg{fill:#3b0764}
+    .card{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .hot{fill:#4c1d95;stroke:#fbbf24;stroke-width:2}
+    .bad{fill:#3b0764;stroke:rgba(251,191,36,0.55);stroke-width:1.5;stroke-dasharray:6 4}
+    .t{fill:#f7931a;font:600 15px system-ui,-apple-system,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px system-ui,-apple-system,sans-serif}
+    .b{fill:#f7931a;font:600 12.5px system-ui,-apple-system,sans-serif}
+    .m{fill:#fbbf24;font:600 11px system-ui,-apple-system,sans-serif;letter-spacing:.09em}
+    .n{fill:#fbbf24;font:700 18px system-ui,-apple-system,sans-serif}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .dash{stroke:#fbbf24;stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+    .x{stroke:#fbbf24;stroke-width:2.4;fill:none;opacity:.9}
+  </style>
+  <rect class="bg" width="860" height="360" rx="14"/>
+
+  <text class="m" x="30" y="36">WHY THIS NEEDS NO ROOT WHERE THE LINUX DAEMON DOES</text>
+
+  <text class="b" x="30" y="70">On a Linux host</text>
+  <rect class="card" x="30" y="82" width="380" height="130" rx="10"/>
+  <text class="s" x="50" y="106">The mesh ends at a kernel TUN.</text>
+  <text class="s" x="50" y="128">IP-in-IPv6 (next header 4 / 41) is not</text>
+  <text class="s" x="50" y="150">delivered to userspace any other way,</text>
+  <text class="s" x="50" y="172">so fips-exitd binds raw sockets.</text>
+  <text class="s" x="50" y="196">That needs CAP_NET_RAW, CAP_NET_ADMIN.</text>
+
+  <text class="b" x="450" y="70">On the phone</text>
+  <rect class="hot" x="450" y="82" width="380" height="130" rx="10"/>
+  <text class="s" x="470" y="106">The mesh ends in a TUN the app owns</text>
+  <text class="s" x="470" y="128">and already reads packet by packet.</text>
+  <text class="s" x="470" y="150">The same bytes arrive through a seam</text>
+  <text class="s" x="470" y="172">the app already has, in userspace.</text>
+  <text class="s" x="470" y="196">No raw socket. No system privilege.</text>
+
+  <path class="dash" d="M430 82 V212"/>
+
+  <rect class="bad" x="30" y="240" width="800" height="96" rx="10"/>
+  <text class="m" x="50" y="264">SO THE DAEMON WAS NOT PORTED</text>
+  <text class="s" x="50" y="288">Its raw-socket design solves a kernel boundary the phone does not have. Porting it</text>
+  <text class="s" x="50" y="308">would have needed root and would have proved nothing about an unrooted app.</text>
+  <text class="s" x="50" y="326">The demo reuses the app's existing forwarder instead.</text>
+</svg>

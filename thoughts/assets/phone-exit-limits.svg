@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 368" width="860" height="368" role="img" aria-label="The demo pins one peer and allows 64 flows; it does not cap bytes, does not pin a destination, and charges nothing">
+  <style>
+    .bg{fill:#3b0764}
+    .card{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .hot{fill:#4c1d95;stroke:#fbbf24;stroke-width:2}
+    .bad{fill:#3b0764;stroke:rgba(251,191,36,0.55);stroke-width:1.5;stroke-dasharray:6 4}
+    .t{fill:#f7931a;font:600 15px system-ui,-apple-system,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px system-ui,-apple-system,sans-serif}
+    .b{fill:#f7931a;font:600 12.5px system-ui,-apple-system,sans-serif}
+    .m{fill:#fbbf24;font:600 11px system-ui,-apple-system,sans-serif;letter-spacing:.09em}
+    .n{fill:#fbbf24;font:700 18px system-ui,-apple-system,sans-serif}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .dash{stroke:#fbbf24;stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+    .x{stroke:#fbbf24;stroke-width:2.4;fill:none;opacity:.9}
+  </style>
+  <rect class="bg" width="860" height="368" rx="14"/>
+
+  <text class="m" x="30" y="36">WHAT IS BOUNDED — read from the draft code, not the plan</text>
+
+  <rect class="card" x="30" y="56" width="255" height="112" rx="10"/>
+  <text class="n" x="50" y="90">1</text>
+  <text class="t" x="76" y="90">peer</text>
+  <text class="s" x="50" y="116">One npub, pinned. Everything</text>
+  <text class="s" x="50" y="136">else is refused by identity.</text>
+  <text class="s" x="50" y="156">A new pin turns the demo off.</text>
+
+  <rect class="card" x="302" y="56" width="255" height="112" rx="10"/>
+  <text class="n" x="322" y="90">64</text>
+  <text class="t" x="372" y="90">flows</text>
+  <text class="s" x="322" y="116">Distinct flows per run.</text>
+  <text class="s" x="322" y="136">The 65th is refused. This is</text>
+  <text class="s" x="322" y="156">a count, not a byte budget.</text>
+
+  <rect class="card" x="574" y="56" width="256" height="112" rx="10"/>
+  <text class="n" x="594" y="90">0</text>
+  <text class="t" x="620" y="90">revenue</text>
+  <text class="s" x="594" y="116">Nothing is charged.</text>
+  <text class="s" x="594" y="136">Payments are a separate</text>
+  <text class="s" x="594" y="156">piece of work entirely.</text>
+
+  <rect class="bad" x="30" y="192" width="800" height="120" rx="10"/>
+  <text class="m" x="50" y="216">NOT BOUNDED, AND WORTH KNOWING</text>
+  <text class="s" x="50" y="240">The destination is not pinned. The peer decides where its packets go, and the phone</text>
+  <text class="s" x="50" y="260">forwards them. Only replies are checked against the peer's own address.</text>
+  <text class="s" x="50" y="284">There is no byte cap. Sixty-four flows of any size, for as long as the session lives,</text>
+  <text class="s" x="50" y="304">and the operator pays for all of it.</text>
+
+  <text class="s" x="30" y="340">Earlier fork PR #1 had different limits. These diagrams describe draft PR #2 at 6fa0bc04.</text>
+</svg>

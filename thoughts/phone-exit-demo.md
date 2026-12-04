@@ -1,65 +1,52 @@
 ---
-title: "A phone that sells its connection: the first running demo"
-description: "What the phone-exit demo actually does, why it needs no root, and what it deliberately refuses to do. The point is not that it is good — it is that it runs, so the argument about where this belongs can stop being hypothetical."
-status: "Demo · 2026-12-04"
+title: "A phone as a mesh exit: the demo explained"
+description: "Four diagrams explain the packet path, peer checks, userspace forwarding and limits of the experimental phone-exit app."
+status: "Experimental · remote traffic not yet verified"
 date: 2026-12-04
 ---
 
-# A phone that sells its connection: the first running demo
+# A phone as a mesh exit: the demo explained
 
-For months the question in this project has been *where should the exit role live*. In the FIPS app? In a separate app that embeds the node? Upstream, as a seam? Every side of that argument has been made in prose, and prose is cheap.
+This experimental app explores sharing a phone's internet connection with an **authenticated FIPS mesh peer**. It is not a keyless Wi-Fi hotspot or a captive portal. The other device must participate in the mesh.
 
-So we built one. Not a product, not a proposal — a demo that carries real packets, so the argument can be about something that runs.
+The purpose is to build and measure a prototype before deciding its permanent architecture. **It does not charge anyone.** Payments, battery cost and dependable background operation remain separate work.
 
-**Code:** [felixfelix-bot/fips2go, branch `pr/phone-exit-demo`](https://github.com/felixfelix-bot/fips2go/pull/1)
+**Current code:** [phone-exit demo, draft PR #2](https://github.com/felixfelix-bot/fips-phone-exit/pull/2), illustrated here at [`6fa0bc04`](https://github.com/felixfelix-bot/fips-phone-exit/blob/6fa0bc04e291b0d7eecfecbc500a48b776caf9f2/shim/src/phone_exit.rs).
 
-## What it does
+**Version clarification:** the earlier post described the narrower implementation in [fork PR #1](https://github.com/felixfelix-bot/fips2go/pull/1). PR #2 is a different implementation: one pinned peer and up to 64 distinct flows, **not** a pinned destination or byte budget. Those earlier limits must not be attributed to this APK. Neither PR is merged.
 
-A phone with this build becomes an exit for **one** device. That device sends its internet traffic over the FIPS mesh to the phone; the phone sends it out through its own connection and returns the replies.
+## 1. What happens to a packet?
 
-Everything is pinned:
+![Packet path: peer to phone over the mesh, then through the phone's uplink to the destination; replies return over the mesh.](assets/phone-exit-path.png)
 
-- **one peer**, identified by its mesh identity
-- **one destination**, an IPv4 address and port
-- **one flow** per run
-- a **cap of 1–16 MiB**, counted over admitted bytes
+The peer wraps its IPv4 traffic in a mesh packet addressed to the phone. The app checks it, unwraps it and uses its existing userspace forwarder to open an outbound socket. Replies are wrapped back to the peer. The diagram shows the implemented path, **not a completed end-to-end device test**.
 
-Anything else is refused. A packet claiming to come from a different source is refused. A packet aimed at a different destination is refused. Fragments, IP options, unsupported inner protocols, malformed lengths and oversized packets are refused.
+## 2. Who is allowed through?
 
-It is off unless a configuration file exists, and only in a debug build.
+![Admission checks: pinned peer, matching addresses, permitted protocols and packet sizes, and the 64-flow limit.](assets/phone-exit-gate.png)
 
-## Why it needs no root, which is the interesting part
+The mesh supplies authenticated sender identity; the app applies authorization. It checks the outer source against the pinned peer and the inner source against that peer's derived address. TCP and UDP are supported; fragmented inner packets are refused.
 
-The existing Linux exit daemon binds **raw sockets** for IP-in-IPv6 next-header 4 and 41. It has to: on a normal Linux machine, the kernel will not hand those packets to a userspace program any other way. That is why the shipped exit wants `CAP_NET_RAW`, `CAP_NET_ADMIN` and `/dev/net/tun` — privileges an ordinary Android app cannot have.
+In Settings, **Experimental phone exit** is off by default. Enter the buyer's npub, save the pin, then explicitly enable and reconnect. Saving a new pin leaves the feature off; changing the controls stops a live session. These are implementation behaviours being turned into device tests, not a claim that every lifecycle case has passed.
 
-But on the phone the mesh does not end at the kernel. It ends in a tunnel file descriptor the app itself owns, and the app already reads mesh packets from it and sorts them. The same IP-in-IPv6 bytes arrive through a seam the app already has.
+## 3. Why an ordinary Android app can attempt this
 
-So the demo does not port the daemon, and does not need root. It reuses the app's existing forwarder, which already opens sockets in a way that keeps them out of the tunnel.
+![Linux uses privileged raw sockets and kernel forwarding; the Android app can use its existing userspace packet and socket interfaces.](assets/phone-exit-noroot.png)
 
-That is the whole feasibility answer, and it is the reason the demo was worth building rather than reasoning about further.
+The Linux exit implementation uses raw sockets, a TUN and kernel networking rules. The Android app instead receives authenticated mesh packets through its in-process channel. It does not need to recreate that Linux raw-socket boundary.
 
-## Where the trust actually sits
+Its existing forwarder calls the Android socket-protection hook to avoid routing outbound traffic back into the VPN. **That hook's actual behaviour on the device still needs verification**; a host test invoking a callback is not the same evidence.
 
-The allow-list is an identity, not a claim written in the packet.
+## 4. What the demo limits—and what it does not
 
-FIPS reconstructs a packet's outer source from the **authenticated session** that carried it. The demo checks the peer there, so a device cannot pretend to be the one device you allowed. This is the same property the Linux exit relies on, reached through a different door.
+![Limits: one pinned peer, 64 flows, no payments; no destination allow-list or byte cap.](assets/phone-exit-limits.png)
 
-## What it deliberately will not do
+A flow limit is **not a data allowance**. A long-lived flow can transfer substantial traffic. There is no destination allow-list in this version, including no demonstrated protection against access to the phone's local network. Use a controlled test network, not an unattended public exit.
 
-- **No payments.** Nothing here charges anyone. The paid path is a separate piece of work with its own evidence.
-- **No open exit.** One peer, one destination. It cannot be turned into a general-purpose relay by configuration drift.
-- **No general internet for the peer.** One address and port, not a default route.
-- **No battery or lifecycle claims.** Background execution, Doze and handover are real problems here and none of them are measured yet.
-- **No billing claim.** The byte cap counts admitted traffic inside the tunnel. That is not the same number as what a carrier charges.
+## What is actually verified?
 
-## What is verified, and what is not
+The APK is installed on an Android 14 emulator. The PR reports seven Rust phone-exit tests and five config unit tests; its forwarding test uses host loopback. The full host suite still has a failing two-node integration test whose cause needs resolution before claiming an all-green integration result.
 
-Verified: four Rust tests around the demo role, including real loopback forwarding, the socket-protection hook being called, and a reply being wrapped for the mesh. The full host suite is 143 passed with one pre-existing failure unrelated to this work. The native library builds for x86_64, the APK builds, and it installs on an Android 14 emulator.
+**Still unverified:** a real authenticated buyer's traffic through this APK, on-device socket protection, encrypted two-node forwarding, and physical-phone battery, handover and lifecycle behaviour. PRTA device tests are in progress and are not yet green.
 
-**Not verified: a real authenticated mesh peer sending traffic to the phone.** That test — the only one that would make this a demo rather than code that compiles — is the next step. Until it passes, read the above as "this is the shape of the thing", not "this works".
-
-## Why publish a half-finished demo
-
-Because the alternative was another document arguing about architecture with nothing to point at. A demo that forwards one peer's packets to one address, with a cap and a refusal list, is enough to make the real questions concrete: what does a phone-as-exit cost in battery, what happens when the uplink changes, who pays for the bytes, and — the one that is not ours to answer — where does this belong.
-
-Those are better questions with a running binary in the room.
+The diagrams make the goal and the current boundaries concrete. They do not replace the missing traffic test.
