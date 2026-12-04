@@ -304,6 +304,9 @@ code {
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 1px 5px;
+  /* long hashes and commit ids must wrap instead of widening the page */
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 pre {

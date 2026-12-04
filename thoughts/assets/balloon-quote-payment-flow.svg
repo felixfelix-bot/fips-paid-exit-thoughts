@@ -44,7 +44,7 @@
   <polygon points="92.0,194.0 97.5,206.0 86.5,206.0" fill="#f7931a"/>
   <text class="mono" x="80" y="221.0" text-anchor="end">pays 1</text>
   <text class="m" x="410" y="108">quotes flow down</text>
-  <text class="m" x="96" y="444">payments flow up</text>
+  <text class="m" x="96" y="459">payments flow up</text>
   <rect class="box" x="460" y="120" width="520" height="130" rx="9"/>
   <text class="m" x="478" y="148">BEFORE ANY DEBIT</text>
   <text class="s" x="478" y="174">1. Frozen quote: id, destination, direction,</text>

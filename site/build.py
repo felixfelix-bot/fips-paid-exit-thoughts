@@ -55,6 +55,9 @@ def pandoc(body: str) -> str:
         ["pandoc", "-f", "markdown+smart", "-t", "html5", "--no-highlight", "--wrap=none"],
         input=body, text=True, capture_output=True, check=True,
     )
+    # No class surgery here: pandoc (3.1.3) preserves the class attribute on
+    # <figure> written directly in the markdown, and the notes already mark
+    # wide figures explicitly with <figure class="wide-scroll">.
     return proc.stdout
 
 

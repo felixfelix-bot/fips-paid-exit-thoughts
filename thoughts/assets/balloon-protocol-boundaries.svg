@@ -14,17 +14,18 @@
   <text class="m" x="30" y="34">FOUR LAYERS, TWO WIRE FORMATS</text>
   <text class="s" x="30" y="56">Each layer has one job. The framings are not interchangeable.</text>
   <rect class="box2" x="30" y="84" width="200" height="74" rx="9"/>
-  <text class="t" x="44" y="112">Host stack</text>
-  <text class="s" x="44" y="136">fips / RNS, sockets</text>
+  <text class="t" x="44" y="108">Host stack</text>
+  <text class="s" x="44" y="128">fips / RNS, sockets</text>
   <rect class="box2" x="245" y="84" width="200" height="74" rx="9"/>
-  <text class="t" x="259" y="112">Protocol + sessions</text>
-  <text class="s" x="259" y="136">candidate lora-bridge-core, not built</text>
+  <text class="t" x="259" y="108">Protocol + sessions</text>
+  <text class="s" x="259" y="128">candidate lora-bridge-core</text>
+  <text class="s" x="259" y="145">not built</text>
   <rect class="box2" x="460" y="84" width="200" height="74" rx="9"/>
-  <text class="t" x="474" y="112">Board driver</text>
-  <text class="s" x="474" y="136">esp32 473 L · rp2040 535 L</text>
+  <text class="t" x="474" y="108">Board driver</text>
+  <text class="s" x="474" y="128">esp32 473 L · rp2040 535 L</text>
   <rect class="box2" x="675" y="84" width="200" height="74" rx="9"/>
-  <text class="t" x="689" y="112">Radio</text>
-  <text class="s" x="689" y="136">LR2021 · LoRa / FLRC</text>
+  <text class="t" x="689" y="108">Radio</text>
+  <text class="s" x="689" y="128">LR2021 · LoRa / FLRC</text>
   <line x1="231" y1="121" x2="245" y2="121" stroke="#f7931a" stroke-width="2.4"/>
   <polygon points="245.0,121.0 233.0,126.5 233.0,115.5" fill="#f7931a"/>
   <line x1="446" y1="121" x2="460" y2="121" stroke="#f7931a" stroke-width="2.4"/>

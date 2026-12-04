@@ -47,3 +47,6 @@ from the merged blog-correction milestone.
 - Standalone ESP32 exit port remains unverified; nothing here measures it.
 - No merge; single WIP draft PR from pr/balloon-figures-2 to main.
 - D1/D3 (topologies, inclusive-costs, phone-exit) untouched.
+
+## Final embedding verification
+Parent reran standalone guard: 5/5 PASS; site build:19 pages; asset check:0 defects; Chromium desktop1280/mobile390:0 defects, all five images load, wide figures contained-scroll. D5 clipping repaired and D4 border collision moved. Browser squeeze check applies regardless of figure equality. Worker reports fresh D5 visual PASS; no hardware readiness implied.

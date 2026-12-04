@@ -203,7 +203,9 @@ def fig_quote_flow():
         f.text(px - 12, (y1 + y2) / 2 + 5, label, "mono", "end")
 
     f.text(ax + 14, 108, "quotes flow down", "m")
-    f.text(nx, 444, "payments flow up", "m")
+    # sits in the open gap between the A box (bottom 442) and the client box
+    # (top 470); at 444 the letters straddled the A box's bottom border
+    f.text(nx, 459, "payments flow up", "m")
 
     # consent card
     f.rect(460, 120, 520, 130)
@@ -232,16 +234,20 @@ def fig_boundaries():
     f.text(30, 34, "FOUR LAYERS, TWO WIRE FORMATS", "m")
     f.text(30, 56, "Each layer has one job. The framings are not interchangeable.", "s")
 
+    # Each box is 200px wide with a 14px inset; the "Protocol + sessions"
+    # subtitle must wrap or it runs under the next box (observed in the
+    # rendered PNG: "...not b" cut off at the Board driver edge).
     layers = [
-        ("Host stack", "fips / RNS, sockets", 30),
-        ("Protocol + sessions", "candidate lora-bridge-core, not built", 245),
-        ("Board driver", "esp32 473 L · rp2040 535 L", 460),
-        ("Radio", "LR2021 · LoRa / FLRC", 675),
+        ("Host stack", ("fips / RNS, sockets",), 30),
+        ("Protocol + sessions", ("candidate lora-bridge-core", "not built"), 245),
+        ("Board driver", ("esp32 473 L · rp2040 535 L",), 460),
+        ("Radio", ("LR2021 · LoRa / FLRC",), 675),
     ]
-    for name, sub, x in layers:
+    for name, subs, x in layers:
         f.rect(x, 84, 200, 74, "box2")
-        f.text(x + 14, 112, name, "t")
-        f.text(x + 14, 136, sub, "s")
+        f.text(x + 14, 108, name, "t")
+        for i, sub in enumerate(subs):
+            f.text(x + 14, 128 + i * 17, sub, "s")
 
     for x in (230, 445, 660):
         f.arrow(x + 1, 121, x + 15, 121)

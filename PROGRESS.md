@@ -20,3 +20,5 @@ run browser-measured SVG geometry guards plus desktop/mobile checks, fresh
 rendered-image vision verdict, then move the draft PR out of WIP.
 
 Draft PR open (no merge). See REPORT.md for the full evidence and limits.
+
+Embedded D2/D4/D5; corrected caption and mobile inline-code overflow; verified build/assets/browser -> ready for authorized blog merge.

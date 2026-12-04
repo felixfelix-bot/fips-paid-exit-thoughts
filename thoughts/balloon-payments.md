@@ -22,10 +22,10 @@ paths may optionally reach an exit. A tether does not prove any routing capabili
 <figcaption>Direct and radio-relayed internet paths are shown with a ground exit; mesh-only traffic ends at a mesh peer and has no exit fee. Arrows describe logical paths, not radio feasibility. Tethering is an independent physical choice.</figcaption>
 </figure>
 
-### Pending illustration: Linux companion versus ESP32-only
-
-*Planned inline caption: Linux owns the existing exit daemon and OS networking;
-ESP32 is its radio companion. A standalone ESP32 exit is a separate, unverified port.*
+<figure class="wide-scroll">
+<img src="assets/balloon-companion-vs-standalone.svg" alt="Left: Linux host runs fips-exit, wallet, seed, nftables and routing while the ESP32 is bridge firmware with no keys and the LR2021 moves packets. Right: a standalone ESP32-only exit, drawn as a dashed unverified port, would need the daemon, wallet, firewall and acceptance all inside the payload." width="920" height="500" style="width:920px;max-width:100%;height:auto">
+<figcaption>Moving the exit onto a balloon is not a firmware port; the bridge moves frames, it does not terminate, route or settle. The standalone ESP32 exit on the right is an unverified port, not a supported configuration.</figcaption>
+</figure>
 
 ## Getting `fips-exit` onto a base station
 
@@ -124,10 +124,10 @@ then measure bidirectional application goodput including ACKs and retransmission
 <figcaption>Illustrative transport-only units: own costs A=2, B=3, C=1 compose into quotes C=1, B=4, A=6. Neighbor payments redistribute the user's 6; they are not an 11-unit user bill. A terminal gateway charge applies only if that gateway is used and is not priced in this example. Mesh-only paths have no exit fee.</figcaption>
 </figure>
 
-### Pending illustration: quote and payment flow
-
-*Planned inline caption: Downstream quotes compose upstream; consent precedes
-neighbor payments. Expiry, repricing, delivery accounting and risk limits remain open.*
+<figure class="wide-scroll">
+<img src="assets/balloon-quote-payment-flow.svg" alt="C, B, A and the client stacked top to bottom. Quote arrows point down from C to the client, growing 1, 4, 6; payment arrows point up from the client to A to B to C. A side panel shows frozen quote, explicit acceptance and fresh consent for changed terms, with still-open items listed below." width="1020" height="560" style="width:1020px;max-width:100%;height:auto">
+<figcaption>Quotes flow down the drawing and grow on the way: C quotes 1, B quotes 4, A quotes 6. The client then pays A 6 once, and payments flow back up — A pays B 4, B pays C 1. Consent for the exact frozen quote precedes any debit. Expiry, repricing, delivery accounting and risk limits remain open.</figcaption>
+</figure>
 
 
 The user-approved economic model is **recursive inclusive quotes**. Each seller
@@ -235,8 +235,9 @@ not user decisions. The following questions are approved for discussion only.
 - [ ] After explicit execution approval, test Linux plus ESP32 companion separately
       from any standalone ESP32 port; prove delivery, reboot recovery and bounded loss.
 - [ ] Verify band legality separately from measured goodput; no arithmetic is a legal result.
-- [ ] Embed all four planned illustrations inline and verify rendered HTML/mobile;
-      illustrations are pending, not delivered by this text-only stage.
+- [ ] Embed all four planned illustrations inline and verify rendered HTML/mobile.
+      All four are now embedded and the built HTML references each asset (checked by
+      `site/check_assets.py`); desktop/mobile visual verification is still outstanding.
 
 
 
