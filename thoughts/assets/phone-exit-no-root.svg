@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" role="img"><title>Linux and Android packet delivery seams</title>
+<style>text{font:22px sans-serif;fill:#fbbf24}.heading{font-weight:700;fill:#f7931a}.note{fill:#c4a0ff}</style>
+<rect data-background="1" width="1100" height="650" fill="#3b0764"/>
+<text x="30" y="42" class="heading">SAME EXIT ROLE, DIFFERENT PACKET DELIVERY</text>
+<text x="30" y="90" class="heading">LINUX EXIT DAEMON</text>
+<text x="580" y="90" class="heading">ANDROID APP · THIS DEMO</text>
+<g><rect data-container="1" x="30" y="115" width="490" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="46" y="153" class="">Kernel-delivered</text>
+<text x="46" y="183" class="">IP-in-IPv6</text>
+</g>
+<line x1="275" y1="220" x2="275" y2="252" stroke="#f7931a" stroke-width="3"/>
+<polygon points="275,252 269,242 281,242" fill="#f7931a"/>
+<g><rect data-container="1" x="30" y="260" width="490" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="46" y="298" class="">Raw socket</text>
+<text x="46" y="328" class="">requires CAP_NET_RAW</text>
+</g>
+<line x1="275" y1="365" x2="275" y2="397" stroke="#f7931a" stroke-width="3"/>
+<polygon points="275,397 269,387 281,387" fill="#f7931a"/>
+<g><rect data-container="1" x="30" y="405" width="490" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="46" y="443" class="">Linux exit daemon</text>
+<text x="46" y="473" class="">privileged host setup</text>
+</g>
+<g><rect data-container="1" x="580" y="115" width="490" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="596" y="153" class="">FIPS node → app-owned</text>
+<text x="596" y="183" class="">mesh receive channel</text>
+</g>
+<line x1="825" y1="220" x2="825" y2="252" stroke="#f7931a" stroke-width="3"/>
+<polygon points="825,252 819,242 831,242" fill="#f7931a"/>
+<g><rect data-container="1" x="580" y="260" width="490" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="596" y="298" class="">Demo exit admission</text>
+<text x="596" y="328" class="">then userspace forwarder</text>
+</g>
+<line x1="825" y1="365" x2="825" y2="397" stroke="#f7931a" stroke-width="3"/>
+<polygon points="825,397 819,387 831,387" fill="#f7931a"/>
+<g><rect data-container="1" x="580" y="405" width="490" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="596" y="443" class="">Protected socket</text>
+<text x="596" y="473" class="">phone’s own connection</text>
+</g>
+<text x="30" y="558" class="note">Raw-socket receive is privileged.</text>
+<text x="580" y="558" class="note">No raw-socket receive; no root.</text>
+<text x="30" y="607" class="heading">Separate path: local phone apps ↔ VpnService TUN fd</text>
+<text x="30" y="638" class="note">Relayed peer packets reach demo admission from the mesh channel, not from that fd.</text>
+</svg>

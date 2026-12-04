@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img"><title>The bounded phone-exit path</title>
+<style>text{font:22px sans-serif;fill:#fbbf24}.heading{font-weight:700;fill:#f7931a}.note{fill:#c4a0ff}</style>
+<rect data-background="1" width="1200" height="420" fill="#3b0764"/>
+<text x="30" y="42" class="heading">ONE PEER → ONE DESTINATION</text>
+<text x="30" y="78" class="note">Intended packet path · authenticated remote-peer test still pending</text>
+<g><rect data-container="1" x="30" y="125" width="205" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="46" y="163" class="">Authenticated</text>
+<text x="46" y="193" class="">peer</text>
+</g>
+<line x1="238" y1="157" x2="263" y2="157" stroke="#f7931a" stroke-width="3"/>
+<polygon points="263,157 253,151 253,163" fill="#f7931a"/>
+<line x1="263" y1="197" x2="238" y2="197" stroke="#c4a0ff" stroke-width="3"/>
+<polygon points="238,197 248,191 248,203" fill="#c4a0ff"/>
+<g><rect data-container="1" x="265" y="125" width="195" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="281" y="163" class="">Encrypted</text>
+<text x="281" y="193" class="">FIPS mesh</text>
+</g>
+<line x1="463" y1="157" x2="488" y2="157" stroke="#f7931a" stroke-width="3"/>
+<polygon points="488,157 478,151 478,163" fill="#f7931a"/>
+<line x1="488" y1="197" x2="463" y2="197" stroke="#c4a0ff" stroke-width="3"/>
+<polygon points="463,197 473,191 473,203" fill="#c4a0ff"/>
+<g><rect data-container="1" x="490" y="125" width="195" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="506" y="163" class="">Phone exit</text>
+<text x="506" y="193" class="">admission</text>
+</g>
+<line x1="688" y1="157" x2="713" y2="157" stroke="#f7931a" stroke-width="3"/>
+<polygon points="713,157 703,151 703,163" fill="#f7931a"/>
+<line x1="713" y1="197" x2="688" y2="197" stroke="#c4a0ff" stroke-width="3"/>
+<polygon points="688,197 698,191 698,203" fill="#c4a0ff"/>
+<g><rect data-container="1" x="715" y="125" width="230" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="731" y="163" class="">Protected</text>
+<text x="731" y="193" class="">userspace socket</text>
+</g>
+<line x1="948" y1="157" x2="973" y2="157" stroke="#f7931a" stroke-width="3"/>
+<polygon points="973,157 963,151 963,163" fill="#f7931a"/>
+<line x1="973" y1="197" x2="948" y2="197" stroke="#c4a0ff" stroke-width="3"/>
+<polygon points="948,197 958,191 958,203" fill="#c4a0ff"/>
+<g><rect data-container="1" x="975" y="125" width="195" height="100" rx="8" fill="#4c1d95" stroke="#fbbf24"/>
+<text x="991" y="163" class="">ONE allowed</text>
+<text x="991" y="193" class="">destination</text>
+</g>
+<text x="30" y="267" class="note">Orange → outbound     Lilac ← replies (wrapped back into the mesh)</text>
+<text x="30" y="318" class="">One peer · one IPv4 address + port · one flow per engine lifetime</text>
+<text x="30" y="355" class="">1–16 MiB admitted-byte cap · debug-only · off by default · no payments</text>
+<text x="30" y="392" class="note">The socket uses the phone’s connection, outside its VPN tunnel.</text>
+</svg>

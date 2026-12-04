@@ -17,6 +17,8 @@ So we built one. Not a product, not a proposal — a demo that carries real pack
 
 A phone with this build becomes an exit for **one** device. That device sends its internet traffic over the FIPS mesh to the phone; the phone sends it out through its own connection and returns the replies.
 
+<figure class="wide-scroll"><a class="fig-open" href="assets/phone-exit-path.png"><img src="assets/phone-exit-path.svg" alt="Authenticated peer through encrypted FIPS mesh, phone exit admission and a protected userspace socket to one allowed destination; replies return in reverse."></a><figcaption><span class="hint">Scroll or tap for full size.</span> The intended path in fips2go PR #1, not a payment flow. Admission pins the authenticated peer and destination; the protected socket uses the phone’s connection outside its VPN tunnel. Replies are wrapped back into the mesh. This is the architecture, not evidence that the remote-peer end-to-end test has passed.</figcaption></figure>
+
 Everything is pinned:
 
 - **one peer**, identified by its mesh identity
@@ -32,9 +34,11 @@ It is off unless a configuration file exists, and only in a debug build.
 
 The existing Linux exit daemon binds **raw sockets** for IP-in-IPv6 next-header 4 and 41. It has to: on a normal Linux machine, the kernel will not hand those packets to a userspace program any other way. That is why the shipped exit wants `CAP_NET_RAW`, `CAP_NET_ADMIN` and `/dev/net/tun` — privileges an ordinary Android app cannot have.
 
-But on the phone the mesh does not end at the kernel. It ends in a tunnel file descriptor the app itself owns, and the app already reads mesh packets from it and sorts them. The same IP-in-IPv6 bytes arrive through a seam the app already has.
+But on the phone the FIPS node delivers mesh packets to an app-owned receive channel. The bridge checks demo-exit admission there, before delivery to the local apps’ tunnel. This is separate from the Android `VpnService` TUN file descriptor: relayed peer packets are not read from that fd. The same IP-in-IPv6 bytes arrive through a seam the app already has. See the [mesh receive bridge in PR #1](https://github.com/felixfelix-bot/fips2go/blob/3b3369e3bbccb3f44d87aae74137459f95c1d60c/shim/src/pump.rs).
 
 So the demo does not port the daemon, and does not need root. It reuses the app's existing forwarder, which already opens sockets in a way that keeps them out of the tunnel.
+
+<figure class="wide-scroll"><a class="fig-open" href="assets/phone-exit-no-root.png"><img src="assets/phone-exit-no-root.svg" alt="Linux receives encapsulated packets through a privileged raw socket. Android receives them from the FIPS node’s app-owned mesh channel, then uses demo admission, a userspace forwarder and a protected socket. The local apps’ VpnService TUN fd is a separate path."></a><figcaption><span class="hint">Scroll or tap for full size.</span> Two packet-delivery seams, not a port of the Linux daemon. Raw-socket receive needs CAP_NET_RAW on Linux; the Android demo handles the node’s mesh receive channel in userspace. The separate local-app TUN path is not the source of the relayed peer packets.</figcaption></figure>
 
 That is the whole feasibility answer, and it is the reason the demo was worth building rather than reasoning about further.
 
