@@ -265,11 +265,10 @@ Compatibility must be demonstrated on pinned revisions and real boards.
 
 
 
-### Pending illustration: protocol and driver boundaries
-
-*Planned inline caption: Host stack → protocol/session core → board driver → radio;
-existing balloon framing and RNode KISS remain distinct until compatibility is proven.*
-No illustration is delivered in this text-only stage.
+<figure class="wide-scroll">
+<img src="assets/balloon-protocol-boundaries.svg" alt="Four layers left to right: host stack, protocol and sessions (a candidate lora-bridge-core, not built), board driver, radio. Below them two separate serial wire formats side by side: balloon framing with its A5 5A header and CRC16, and RNode KISS with 0xC0 framing and a 255-byte cap. A dashed note states no shared session core or serial framing is claimed." width="920" height="540" style="width:920px;max-width:100%;height:auto">
+<figcaption>Host stack → protocol + sessions (candidate lora-bridge-core, not built) → board driver → radio. Balloon serial framing and RNode KISS remain distinct until compatibility is proven; no shared session core or serial framing is claimed here.</figcaption>
+</figure>
 
 
 
