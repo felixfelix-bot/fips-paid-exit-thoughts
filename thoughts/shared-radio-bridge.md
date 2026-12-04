@@ -15,6 +15,69 @@ so that it is radio-agnostic and runs on a microcontroller behind a thin shim.
 That is a better starting point than anything I would have written, because it is
 already tested against a real host stack in CI, on the host, without hardware.
 
+## What the bridge actually does
+
+Before the collision claims, the scope. **A radio bridge is an adapter between
+networking software and a radio.** Software hands it a packet; it transmits that
+packet. A packet arrives; it hands the bytes back. It is not an internet exit, not a
+payment system and not a mesh router.
+
+It is worth separating two pieces that are easy to blur, because they fail
+differently:
+
+```text
+                 HOST                                       HOST
+    ┌───────────────────────────┐              ┌───────────────────────────┐
+    │ applications              │              │ applications              │
+    │ FIPS                      │              │ FIPS                      │
+    │ link transport:           │              │ link transport:           │
+    │   fragment / reassemble   │              │   fragment / reassemble   │
+    │   ACK, retries, dedup     │              │   ACK, retries, dedup     │
+    └─────────────┬─────────────┘              └─────────────┬─────────────┘
+                  │ USB                                      │ USB
+    ┌─────────────┴─────────────┐              ┌─────────────┴─────────────┐
+    │ bridge firmware           │              │ bridge firmware           │
+    │   configure the radio     │              │   configure the radio     │
+    │   TX a packet / RX a      │              │   TX a packet / RX a      │
+    │   packet, report status   │              │   packet, report status   │
+    └─────────────┬─────────────┘              └─────────────┬─────────────┘
+                  │ SPI                                      │ SPI
+             ┌────┴────┐                                    ┌────┴────┐
+             │ LR2021  │◀───────────── radio ──────────────▶│ LR2021  │
+             └─────────┘                                    └─────────┘
+```
+
+**Bridge firmware** runs on the ESP32 or RP2040 next to the radio. It receives
+configuration, configures frequency and modulation, transmits a packet, reports a
+received packet, and reports status such as signal strength and errors. In this design
+it does **not** interpret the payload as FIPS traffic, and it holds no endpoint keys.
+A compromised bridge can still expose metadata, drop packets or disrupt service — it
+is a smaller attack surface, not no attack surface.
+
+**Host-side link transport** runs beside FIPS. It takes a FIPS frame, splits it into
+radio-sized packets, reassembles what arrives, and runs the link's acknowledgements,
+retries and duplicate suppression. Radio packet size and FIPS frame size are different
+things; this layer is the adapter between them.
+
+For the balloon project that division is the useful part. The airborne node needs the
+hardware path to work — configure, transmit, receive, report — and that is what a bridge
+is for. **Relay behaviour is a separate responsibility**: deciding which received
+packets to forward, on which radio, when, suppressing duplicates, preventing loops and
+scheduling half-duplex airtime. A bridge alone does not make a balloon a relay, and a
+relay alone does not make a balloon an exit.
+
+| Piece | Question it answers |
+|---|---|
+| Radio bridge | "Transmit or receive these bytes." |
+| Relay | "Forward these bytes toward another station." |
+| FIPS | "Which peers are authenticated, and where does a packet go next?" |
+| Internet exit | "Forward a customer's traffic onto the public internet." |
+| TollGate | "Authorise, meter and settle the service being sold." |
+
+Mesh-only traffic needs the first three and neither of the last two. That is why
+payment and exit questions are in
+[Balloon transport and recursive payments](balloon-payments.html), not here.
+
 ## What is in it
 
 The device crate is no_std + alloc. The earlier 4,297-line total incorrectly included the 3,322-line host client; the four device-module counts below total 925 and need rechecking against a pinned revision:

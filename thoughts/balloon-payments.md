@@ -65,6 +65,19 @@ Two constraints from the exit's own documentation that do bite:
 
 ### What the mesh needs — verify the transport independently
 
+Two layers are involved and they are not the same thing. The **radio bridge** (the
+ESP32/RP2040 next to the LR2021) configures the radio and moves individual packets:
+transmit, receive, report status. It does not parse FIPS and holds no keys. The
+**host-side link transport** does the rest — fragmenting a FIPS frame into radio-sized
+packets, reassembling, acknowledging, retrying and suppressing duplicates. Radio packet
+size and FIPS frame size are different things, and that layer is the adapter between
+them.
+
+That split matters for cost accounting: the bridge's work is radio airtime, the link
+layer's work is retransmission, and neither is "gateway access". See
+[One radio bridge, two stacks](shared-radio-bridge.html) for what the bridge does and
+does not do.
+
 A Linux host running FIPS and the exit, with an ESP32 radio companion, is not a
 standalone ESP32 exit. The latter requires a separate port of networking, payment,
 persistence and resource management; this note establishes neither feasibility nor impossibility.
