@@ -1,11 +1,49 @@
-# Blog correction and split
+# D2 / D4 / D5 figure corrections (recovered continuation)
 
-Base: fresh origin/main d861c39. Dedicated pr/balloon-blog-correction worktree; blog-reticulum-fips untouched.
+Recovered existing worktree pr/balloon-figures-2 (base fa607b2) — no restart.
+Scope: factual/direction corrections to the three balloon figures, a
+direction/claim test observed RED before the fix, regenerated assets, this
+report. No merge; WIP draft PR only. Supersedes the earlier untracked report
+from the merged blog-correction milestone.
 
-Corrected unsupported radio, licensing, ESP32, CGNAT, MTU and regulatory assertions. Split payment/deployment material into thoughts/balloon-payments.md; preserved shared-radio-bridge.md for collaboration and reticulum-is-not-an-exit.md as corrected background. Both focused articles are index-linked and cross-linked.
+## Corrections (all traced to repo records)
 
-Recursive inclusive economics are approved; prototype execution and answers to four commercial questions are not. Added pinned source-comparison findings, explicitly inspection-only and not implemented recursive pricing.
+- D4 quote-payment flow: C, B, A, Client run top to bottom. Quote arrows now
+  point DOWN (hop -> client) and payment arrows point UP (client -> hops);
+  previously quotes wrongly pointed up. Captions and aria-label updated to
+  "quotes flow down / payments flow up". Quote values C=1, B=4, A=6 unchanged,
+  per thoughts/balloon-payments.md "Recursive inclusive quotes".
+- D2 companion-vs-standalone: removed the unsupported "8 KB stack" restriction
+  and the wallet-on-flight assumption. Standalone exit now shown as a separate,
+  unverified port (networking/payment/persistence porting, persistence and
+  recovery need tests), per thoughts/balloon-payments.md lines 28, 82, 159-164.
+- D5 protocol boundaries: serial framing (host to board) is now labeled and
+  separated from the on-air protocol; the layer diagram no longer presents an
+  established shared session core (shows "candidate lora-bridge-core, not
+  built"); disclaimer changed to "No shared session core or serial framing is
+  claimed here" + "On-air protocol is a separate layer, not shown as settled",
+  per thoughts/shared-radio-bridge.md A1/A4 and its pending-illustration note.
 
-Verification: python3 site/build.py built 18 pages; git diff --check passed. No firmware, hardware test or upstream write. Root LICENSE existence checked at balloon-fresh origin/master. Broader claims retained from prior text are not freshly audited.
+## Executed checks (RED first, then GREEN)
 
-Missing: illustrations are NOT delivered. Exact inline insertion headings/captions are present; next stage must embed and check HTML/mobile. No live Pages deployment claimed. Separate spec-duplication audit and any authorized missing-provision PRs remain outside this correction.
+- New test thoughts/diagrams/test_balloon_figure_directions.py, run against
+  the PRE-FIX generator first: 2/5 passed, observed failures exactly on the
+  three defects (quote arrow up; "8 kb" claim; "Protocol + session core").
+- After short patches to make_balloon_figures.py and regeneration
+  (rsvg-convert, PNG at 2x viewBox): 5/5 passed, exit 0.
+- Committed SVGs byte-identical to fresh generator output (drift guard).
+- PNG endpoints verified non-empty, IHDR 2x SVG viewBox dimensions.
+- python3 thoughts/diagrams/make_balloon_figures.py rerun: 3 assets emitted.
+
+## Limits — NOT claimed by this milestone
+
+- check_layout.py is broken (skips shape checks entirely; wrong per-class font
+  metrics for this generator's classes) and was NOT run as evidence. No clean
+  layout is claimed for any figure.
+- Figures are NOT embedded in thoughts/*.md articles; the "Pending
+  illustration" placeholders remain, as planned.
+- No desktop/mobile HTML verification, no browser getBBox geometry run, no
+  vision render verdict for this milestone — all remain NEXT, after embedding.
+- Standalone ESP32 exit port remains unverified; nothing here measures it.
+- No merge; single WIP draft PR from pr/balloon-figures-2 to main.
+- D1/D3 (topologies, inclusive-costs, phone-exit) untouched.
