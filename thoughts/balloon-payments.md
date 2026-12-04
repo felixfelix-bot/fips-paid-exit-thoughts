@@ -17,10 +17,10 @@ Tethering is a physical deployment choice, separate from logical topology:
 **mesh-only** reaches mesh peers without an internet exit. Either direct or relayed
 paths may optionally reach an exit. A tether does not prove any routing capability.
 
-### Pending illustration: topologies
-
-*Planned inline caption: Direct and radio-relayed paths can reach an optional exit;
-mesh-only traffic has no exit fee. Tethering is an independent physical attribute.*
+<figure>
+<img src="assets/balloon-topologies.svg" alt="Direct: ground endpoint to ground exit to internet. Relayed: ground endpoint through balloons to ground exit to internet. Mesh-only: endpoint through balloons to endpoint, without an exit." width="360" height="1050" style="width:360px;max-width:100%;height:auto">
+<figcaption>Direct and radio-relayed internet paths are shown with a ground exit; mesh-only traffic ends at a mesh peer and has no exit fee. Arrows describe logical paths, not radio feasibility. Tethering is an independent physical choice.</figcaption>
+</figure>
 
 ### Pending illustration: Linux companion versus ESP32-only
 
@@ -119,10 +119,10 @@ then measure bidirectional application goodput including ACKs and retransmission
 
 ## Recursive inclusive quotes
 
-### Pending illustration: inclusive costs
-
-*Planned inline caption: Own costs A=2, B=3, C=1; quotes C=1, B=4, A=6;
-user pays A 6, A pays B 4, B pays C 1. No exit fee on mesh-only paths.*
+<figure>
+<img src="assets/balloon-inclusive-costs.svg" alt="Illustrative own costs A 2, B 3, C 1 give inclusive quotes C 1, B 4, A 6. User pays A 6; A pays B 4; B pays C 1. User total is 6, not 11." width="360" height="850" style="width:360px;max-width:100%;height:auto">
+<figcaption>Illustrative transport-only units: own costs A=2, B=3, C=1 compose into quotes C=1, B=4, A=6. Neighbor payments redistribute the user's 6; they are not an 11-unit user bill. A terminal gateway charge applies only if that gateway is used and is not priced in this example. Mesh-only paths have no exit fee.</figcaption>
+</figure>
 
 ### Pending illustration: quote and payment flow
 
