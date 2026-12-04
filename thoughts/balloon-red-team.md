@@ -43,7 +43,7 @@ internet, because it has no backhaul.
 
 | Dimension | What the plan implies | Honest number | Verdict |
 |---|---|---|---|
-| **Budget** | ~€209 "still to acquire" | **~€25 per successful flight in consumables** (€10.60 envelope + €5–10 He 4.6 at 67 %), **excluding the payload — which is lost on every flight, because there is no cut-down** | Reasonable, and cheap — but the true per-flight figure is ~€40–70 |
+| **Budget** | ~€209 "still to acquire" | **~€25 per successful flight in consumables** — €10.60 envelope + €5–10 gas = €16–21 per attempt, divided by the ADR's 67 % success rate — **excluding the payload, which is lost on every flight because there is no cut-down** | Reasonable, and cheap — but the true per-flight figure is ~€40–70 |
 | **Mass** | Minimal ~9 g / Mesh V1 ~14 g night-off, ~17 g night-active | A single 50 × 40 mm board build, all-up, is ≈16 g night-active and ≈11 g night-off, from the repository's own component estimates | **Broadly right** — the 17 g and 14 g figures survive; "Minimal 9 g" and the 3.5 g board figure do not |
 | **Range** | "300 km", "600 km" hop | Those are *radio-horizon geometry*, not a link budget: 4.12·(√h_b + √h_g) = 457 km at 12 km + 2 m | Confused, not merely optimistic |
 | **Throughput** | Enough for mesh, TollGate, Nostr, IP | The repository's own best honest case is **293 bps at 70 km** (SF12, +14 dBm, 2 dBi whips) | Off by 1–3 orders of magnitude |
@@ -291,7 +291,7 @@ the data they produce.
 - **Board mass.** FR4 1.85 g/cm³ plus ~15 % for copper, mask and silk. Hub
   2.2 × 2.2 × 0.04 cm = 0.194 cm³ → 0.36 g bare, 0.41 g corrected. Wing
   6.5 × 2.8 × 0.04 cm = 0.728 cm³ → 1.35 g bare, 1.55 g corrected. Four wings plus
-  hub: **5.76 g bare, 6.61 g corrected at 0.4 mm**; **8.62 g bare, 9.91 g corrected
+  hub: **5.75 g bare, 6.61 g corrected at 0.4 mm**; **8.62 g bare, 9.91 g corrected
   at 0.6 mm**. A single 50 × 40 mm board at 0.6 mm is 5.0 × 4.0 × 0.06 cm = **1.20
   cm³** → 2.22 g bare, **2.55 g corrected**.
 - **All-up mass for a single-board build.** Board 2.55 + ESP-C3-12F 1.0 + LoRa2021
