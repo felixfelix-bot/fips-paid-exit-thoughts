@@ -23,11 +23,13 @@ amount of further documentation can fix.
 markdown files under `docs/`, 40 ADRs, 47 git worktrees, 65 KiCad board files,
 twelve firmware trees.
 
-Four model families reviewed the brief independently (DeepSeek, GLM, MiniMax,
-Kimi). They disagreed about remedies and agreed about the diagnosis, which is the
-useful shape for a review. Two of them found arithmetic errors in my own first
-draft; those are fixed here and listed at the end. Where a number could not be
-verified from the repository it says so rather than asserting it.
+Three model families reviewed the brief independently (DeepSeek, GLM, MiniMax).
+A fourth (Kimi) answered only the verdict and the expectations section before
+truncating — its contribution is partial, not a full review. They disagreed about
+remedies and agreed about the diagnosis, which is the useful shape for a review.
+Two of them found arithmetic errors in my own first draft; those are fixed here
+and listed at the end. Where a number could not be verified from the repository
+it says so rather than asserting it.
 
 ## The verdict
 
