@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: Sixteen notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
+description: Twelve notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
 status: ""
 date: 2026-11-30
 ---
@@ -17,31 +17,14 @@ treating them as one.
 
 ## The notes
 
-### [Reticulum is not an exit](reticulum-is-not-an-exit.html)
+### [A one-byte bug in rnode-modem-core](reticulum-modem-finding.html)
 
-The reviewed Reticulum gateway mode forwards mesh announcements; it is not an IP
-exit. Background on evaluating `fips-exit` on a Linux base station, with explicit
-limits on what this review establishes. No prototype execution is approved.
+Addressed to Aljaz. Reports a real defect in `Reticulum-rs` — `CMD_STAT_PHYPRM` is
+`0x2C` in the modem core and `0x26` upstream — explains why the existing parity test
+could not catch it, describes the shared LoRa/FLRC bridge codec we built alongside it,
+and ends with four questions about upstreaming.
 
-### [One radio bridge, two stacks](shared-radio-bridge.html)
-
-Collaboration with Aljaz around `rnode-modem-core`: protocol/driver boundaries,
-reuse prospects, opcode compatibility, future FLRC airtime accounting and an
-approval-gated test checklist. A shared crate is not an exit prerequisite.
-
-### [Balloon transport and recursive payments](balloon-payments.html)
-
-Recursive inclusive quotes: with own costs A=2, B=3, C=1, the user pays A 6,
-A pays B 4 and B pays C 1. Mesh-only paths have no exit fee. Separates physical
-tethering from topology and Linux plus radio companion from standalone ESP32.
-Four approved questions remain undecided: billable units/failures, quote scope and
-expiry/repricing consent, credit risk versus atomicity, and reverse traffic/ACK pricing.
-Both focused articles mark inline illustrations pending; neither approves a prototype.
-
-### [Review for Maxime: settlement reliability and validator trust](review-for-maxime.html)
-
-A review of the Settlement Security Programme: agreement on execution, four
-reconciliation questions, and the evidence still needed before deployment.
+*No figures. Read it if you maintain `Reticulum-rs` or want the codec handover.*
 
 ### [Roadmap](roadmap.html)
 
@@ -79,18 +62,6 @@ MAC. Android then closes the other route for a different reason entirely. Ends w
 eight open questions for the author of the exit daemon.
 
 *Eight figures. The longest note.*
-
-### [A phone that sells its connection: the first running demo](phone-exit-demo.html)
-
-The note above argued that a phone could not be an exit because the daemon needs
-raw sockets no app may have. That was true of the daemon and false of the phone:
-the mesh already ends in a tunnel the app owns, so the same packets arrive
-through a seam that needs no privileges. This is the demo that came out of that
-correction — one authenticated peer, one destination, a byte cap and a refusal
-list — and what it deliberately will not do. Ends where it should: with the one
-test not yet run, a real peer's traffic over a real mesh.
-
-*Code, not just prose, for once.*
 
 ### [The alphabet, settled](alphabet.html)
 
