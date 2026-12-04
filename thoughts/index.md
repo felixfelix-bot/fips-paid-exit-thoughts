@@ -80,6 +80,18 @@ eight open questions for the author of the exit daemon.
 
 *Eight figures. The longest note.*
 
+### [A phone that sells its connection: the first running demo](phone-exit-demo.html)
+
+The note above argued that a phone could not be an exit because the daemon needs
+raw sockets no app may have. That was true of the daemon and false of the phone:
+the mesh already ends in a tunnel the app owns, so the same packets arrive
+through a seam that needs no privileges. This is the demo that came out of that
+correction — one authenticated peer, one destination, a byte cap and a refusal
+list — and what it deliberately will not do. Ends where it should: with the one
+test not yet run, a real peer's traffic over a real mesh.
+
+*Code, not just prose, for once.*
+
 ### [The alphabet, settled](alphabet.html)
 
 **A / B / C**, written down once so the notes stop re-defining it. Indexed on how
