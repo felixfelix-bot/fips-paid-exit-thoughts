@@ -17,7 +17,11 @@ treating them as one.
 
 ## The notes
 
-### [The balloon is not the problem](balloon-red-team.html)
+### [The balloon is not the problem — ARCHIVED](balloon-red-team.html)
+
+> **Archived.** This audit was written against a checkout 1,953 commits behind
+> `master` and describes a superseded design generation. It is kept public as a
+> record of the error, not as advice. The gas finding still stands.
 
 A red team of the pico-balloon programme, asked for by the person building it and
 answered honestly. The vehicle is already cheap and the mass is already adequate —
