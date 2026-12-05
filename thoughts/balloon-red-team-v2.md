@@ -214,6 +214,64 @@ The next artefact that teaches you anything is a flight record, not a revision.
 | **P2** | Prune to one worktree per live branch | 47 worktrees, 489 branches | €0 | 1 day |
 | **P3** | Reintroduce wings / jettison / dual radio | Only after a measured link budget | — | — |
 
+## The checklist — in the order you can actually do it
+
+Tick these in sequence. Each line names the file or command it touches, so it can
+be verified rather than believed.
+
+### Day 1 — money and gas
+
+- [ ] Replace the helium line in `bom/BOM.md:61` with **He 4.6 (99.996 %) or 99.999 %**; keep the consumer canister only for ground leak tests.
+- [ ] Source that cylinder and record the fill pressure and purity on the purchase line.
+- [ ] Add a `gas_purity` field to the flight log template so no future flight can omit it.
+
+### Day 1 — unblock the ground side
+
+- [ ] Run one FreeRouting pass on the base station (`docs/boards/GALLERY.md` currently shows **0/44**).
+- [ ] Confirm the gallery regenerates to **44/44** and commit the generated artefact, not a hand-written claim.
+
+### Day 2 — make the existing hub fab-grade
+
+- [ ] Clear the **4 `unconnected`** DRC items on the v9 hub.
+- [ ] Fix the **2 `power_pin_not_driven`** on `U4` (`VDD_IN`, `VBAT_IO`) — the radio's own power pins.
+- [ ] Route the wing's missing **2 of 6** nets.
+- [ ] Re-run the three gates in `docs/fab/GATE-RESULTS.md` and record the numbers before and after.
+
+### Day 2 — make the order possible
+
+- [ ] Regenerate the BOM with an **LCSC or MPN column** for all 41 lines (per `FINDING-bom-not-order-ready.md`).
+- [ ] Get one JLCPCB PCBA quote from the regenerated file; if it will not quote, the finding is not closed.
+
+### Day 3 — decide v11 honestly
+
+- [ ] Run one FreeRouting pass on `hub_board_v11_stage1.kicad_pcb`; expect the concentrated solar-return and `+3V3` nets to close as the base station's did.
+- [ ] Re-run ERC and record the `unconnected` count (currently **81**).
+- [ ] Write **one** verdict sentence and use it in both the commit message and the document title — the current `verdict is write-off` vs `rework, not write-off` split is what made a merged generation read as dead.
+- [ ] If it does not converge in one pass, ship **v10** (already in hand) and record that decision.
+
+### Week 1 — prove the radio
+
+- [ ] Breadboard the LR2021: read the chip ID over SPI and capture the log.
+- [ ] Two-board loopback: TX from one, RX on the other, PER recorded.
+- [ ] Only after both pass, populate a B1 hub and measure its mass on a **non-magnetic** scale.
+- [ ] Compare the measured mass against the **12.9 g** model figure and record the delta.
+
+### Week 2 — fly and log
+
+- [ ] Pre-stretch one envelope; record circumference at 85 % and 105 in, hold time, and the inspection result.
+- [ ] Measure free lift with calibrated non-magnetic weights (target 5–7 g).
+- [ ] Launch B1; log gas purity, fill, free lift, seal method, TX cadence, and how the flight ended.
+- [ ] Publish that log as the first entry in a flight-record file — this is the artefact the project has never produced.
+
+### Housekeeping, when there is a spare hour
+
+- [ ] Close or consume the **127** `consolidation:` PRs; they have no consumer and have never had `mergeable` computed.
+- [ ] Prune to one worktree per live branch (**47** currently).
+- [ ] Archive superseded documents rather than leaving contradicting claims live.
+
+**Done is a flight record with a mass number in it.** Everything above that is not
+on the path to those two artefacts is optional.
+
 ## Appendix — what changed from v1, and why
 
 v1 was written against branch `pr/v1-flight-gpio-fixes` @ `2c05171d` (2026-10-15),
