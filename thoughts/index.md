@@ -17,6 +17,19 @@ treating them as one.
 
 ## The notes
 
+### [The balloon is not the problem (v2)](balloon-red-team-v2.html)
+
+The corrected red team, against `master` at `1b2c01dc`. The mass budget **closes** —
+12.9 g light variant with seven grams of margin — while the full 62.2 g build sits
+outside the class of anything the community has ever floated. Covers why the gas
+line is still the cheapest win, why the PCBA order cannot even be quoted (no
+part-number column), why the base station at 0/44 routed blocks every range test,
+and why v11 looks lost when nine of its eleven branches are already merged and its
+board only needs one FreeRouting pass.
+
+*Three tables. Read this one; the archived note below describes a design that no
+longer exists.*
+
 ### [The balloon is not the problem — ARCHIVED](balloon-red-team.html)
 
 > **Archived.** This audit was written against a checkout 1,953 commits behind
