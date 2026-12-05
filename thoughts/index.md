@@ -94,6 +94,17 @@ eight open questions for the author of the exit daemon.
 
 *Eight figures. The longest note.*
 
+### [A phone that sells its connection: the demo explained](phone-exit-demo.html)
+
+The note above argued a phone could not be an exit because the exit daemon needs raw
+sockets an app may never have. That was true of the daemon and false of the phone: the
+mesh already ends in a tunnel the app owns, so the same packets arrive through a seam
+that needs no privileges. Four diagrams trace the packet path — outer wrap, peer check,
+userspace forwarding, and the limits the demo deliberately keeps — including what it
+will not do and why the pin, not the packet, is what decides.
+
+*Four figures. Read it after the note above; it is the correction, drawn.*
+
 ### [The alphabet, settled](alphabet.html)
 
 **A / B / C**, written down once so the notes stop re-defining it. Indexed on how
