@@ -1,9 +1,35 @@
 ---
-title: The balloon is not the problem
-description: "A red team of the pico-balloon programme: what the physics allows, what the BOM contradicts, the board file that implements no mechanical design, and the five steps that cost 50 euros and settle more than four months of documents."
-status: "Red team reviewed by four model families · 2026-12-04"
+title: "The balloon is not the problem (archived draft)"
+description: "ARCHIVED — an audit of a superseded generation of the balloon repo. Kept publicly for the record; conclusions about board geometry, mass and storage do not describe the current design."
+status: "ARCHIVED · superseded audit · 2026-12-04"
 date: 2026-12-04
 ---
+
+> ## ⚠ Archived — superseded audit, do not act on this
+>
+> **This note reviewed the wrong generation of the repository.** It was written
+> against a working checkout parked on branch `pr/v1-flight-gpio-fixes` at
+> commit `2c05171d` (2026-10-15), which is **1,953 commits behind `master`**
+> (`1b2c01dc`, 2026-12-04).
+>
+> The design moved underneath it. Specifically, these conclusions are **void**:
+>
+> | This note says | Actually current |
+> |---|---|
+> | 22 × 22 mm hub + 4 × 65 × 28 mm wings | **60 × 60 mm 4-layer hub**, ADR-068 (hub v9). `docs/hardware-design.md` is an archived stub that says *"Do not cite as authority"* |
+> | ESP32-C3 + SKY66112 FEM + SP4T | **ESP32-S3-WROOM-1U**, FEM **omitted**, ADR-029/069 + ADR-037 |
+> | "The 5-PCB design has no board file" | `hub_board_v9.kicad_pcb`, `v9_routed.kicad_pcb`, `wing_board_v9.kicad_pcb`, `docs/fab/hub-v9/gerbers/` all exist |
+> | "Six mass figures, none measured" | `docs/analysis/MEASURED-MASSES.md` — **operator scale readings**, 2026-10-14 |
+> | "Supercaps are the wrong storage class" | Already decided: **ADR-036**, burst-sized storage + daylight-only TX |
+> | "338 docs, mostly process noise" | 996 docs, including measured-mass models you can run |
+> | "No board ready to order" | v9 gerbers exist; **v10 was fabricated and delivered** by JLCPCB |
+>
+> **What still stands:** the gas contradiction (`bom/BOM.md:61` buys consumer
+> helium the ADR scores at 0/9), no recorded flight, and the open-PR pileup.
+> Those were verified against `master` itself.
+>
+> The note is kept public as a record of the error, not as advice. A corrected
+> review against the current tree is the successor to this document.
 
 # The balloon is not the problem
 
