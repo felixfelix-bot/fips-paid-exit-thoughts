@@ -17,6 +17,12 @@ treating them as one.
 
 ## The notes
 
+### [Existing ecash first — the architecture for approval](architecture-for-approval.html)
+
+Three diagrams separating first-token payment, optional eHash funding, and collaboration boundaries. What is recommended, what needs agreement, and which earlier claims were wrong.
+
+*Three figures. Review before approving implementation.*
+
 ### [The balloon is not the problem (v2)](balloon-red-team-v2.html)
 
 The corrected red team, against `master` at `1b2c01dc`. The mass budget **closes** —
