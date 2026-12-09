@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: Twelve notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
+description: Seventeen notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, who should build it, and how to get the hardware online in the first place.
 status: ""
 date: 2026-11-30
 ---
@@ -16,6 +16,13 @@ two different products, and most of the confusion in this design comes from
 treating them as one.
 
 ## The notes
+
+### [Getting an NR7101 onto the internet](nr7101-field-guide.html)
+
+A Zyxel NR7101 outdoor CPE, a 9eSIM and an activation code. The measured path from
+a bare box to working internet, the four **free** gates that stop you burning a
+code, and the traps that cost me real money — including a verification that read
+as green on a device carrying no traffic at all.
 
 ### [A one-byte bug in rnode-modem-core](reticulum-modem-finding.html)
 
