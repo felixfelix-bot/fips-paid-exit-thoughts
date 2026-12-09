@@ -17,6 +17,17 @@ treating them as one.
 
 ## The notes
 
+### [Trust on a ring, and a restaurant that takes sats](ring-signatures-and-paid-services.html)
+
+The project status note for the ring-signature and ContextVM work: proving you
+belong to a trusted set without naming yourself, services that announce
+themselves in indexed tags and price from a committed catalog, one real order
+paid in sats at a real Berlin restaurant. Says plainly what is a prototype, what
+is currently broken, and which six things block a stranger — including four
+repositories with no licence and a facilitator console that answers 502.
+
+*No figures. Read this first if you are picking the work up.*
+
 ### [Ordering a burger with a ring proof](ordering-with-a-ring-proof.html)
 
 A sats-paid restaurant order end to end: a customer pays a Lightning invoice, the
@@ -35,6 +46,7 @@ that cost us days, and the next steps in execution order. Says plainly that the
 ring gate is tested but unwired and the refund has no HTTP route.
 
 *No figures. The one to hand to a new maintainer.*
+
 
 ### [Existing ecash first — the architecture for approval](architecture-for-approval.html)
 
