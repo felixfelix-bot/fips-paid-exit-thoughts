@@ -136,6 +136,10 @@ must go through `claimSettlement()`, not through a state transition.
 ## 7. Access notes
 
 - All five repos are public and mirrored to ngit; clone URLs are in each README.
+- **No licence is declared on any of the four `cvm-services` repos.** Measured
+  2026-12-09: `NOASSERTION` on `cvm-orders`, empty on the other three. Public
+  visibility is not a grant of rights; if you intend to redistribute or build a
+  product on this, that is an operator decision, and it is unresolved.
 - Secrets live in OpenBao under `secret/data/fleet/*` and are read by the node's
   AppRole. The food-order path needs `nwc_url`; see
   `docs/handover/OPENBAO-food-order.md` — its header corrects the first draft's
