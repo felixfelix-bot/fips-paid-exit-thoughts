@@ -195,6 +195,12 @@ it.
 - [`felixfelix-bot/fips-paid-exit-thoughts`](https://github.com/felixfelix-bot/fips-paid-exit-thoughts)
   — this site, and the handover document that goes with this post.
 
+**Before you build on these:** none of the four `cvm-services` repositories
+declares a licence. `gh api repos/<owner>/<repo> --jq .license.spdx_id` returns
+`NOASSERTION` for `cvm-orders` and nothing at all for the other three, measured
+2026-12-09. Public is not the same as licensed — ask the operator before you
+redistribute.
+
 Live: the customer app at `https://cvm-pwa.orangesync.tech/order/`, the discovery
 dashboard at `https://cvm.orangesync.tech/`. Every repo above is also mirrored to
 ngit, so it is reachable without GitHub — clone URLs are in each README.
