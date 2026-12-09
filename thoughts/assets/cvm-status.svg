@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 392" width="960" height="392" role="img" aria-label="Three columns: verified by running it, merged but not wired, and not built">
+  <style>
+    .bg{fill:#3b0764}
+    .card{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .live{fill:#4c1d95;stroke:#fbbf24;stroke-width:2}
+    .gap{fill:#3b0764;stroke:rgba(251,191,36,0.55);stroke-width:1.5;stroke-dasharray:6 4}
+    .t{fill:#f7931a;font:600 15px system-ui,-apple-system,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px system-ui,-apple-system,sans-serif}
+    .b{fill:#f7931a;font:600 12.5px system-ui,-apple-system,sans-serif}
+    .m{fill:#fbbf24;font:600 11px system-ui,-apple-system,sans-serif;letter-spacing:.09em}
+    .n{fill:#fbbf24;font:700 17px system-ui,-apple-system,sans-serif}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .dash{stroke:#fbbf24;stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.65}
+    .no{stroke:#fbbf24;stroke-width:1.6;fill:none;opacity:.9}
+  </style>
+  <rect class="bg" width="960" height="392" rx="14"/>
+
+  <text class="m" x="30" y="38">WHAT IS REAL, AND WHAT ONLY READS AS REAL</text>
+
+  <rect class="live" x="30" y="56" width="286" height="286" rx="10"/>
+  <text class="b" x="48" y="82">verified by running it</text>
+  <text class="s" x="48" y="110">venue suite, both runners:</text>
+  <text class="s" x="48" y="130">74 deno + 188 bun, 0 failed</text>
+  <text class="s" x="48" y="158">order service: 252 passed,</text>
+  <text class="s" x="48" y="178">87.9% line coverage</text>
+  <text class="s" x="48" y="206">ring gate: 17 passed</text>
+  <text class="s" x="48" y="234">7 venues / 791 items in the</text>
+  <text class="s" x="48" y="254">committed anchor</text>
+  <text class="s" x="48" y="282">17 venues served live by the</text>
+  <text class="s" x="48" y="302">catalog the PWAs read</text>
+
+  <rect class="card" x="336" y="56" width="286" height="286" rx="10"/>
+  <text class="b" x="354" y="82">merged, not wired</text>
+  <text class="s" x="354" y="110">the ring gate has no</text>
+  <text class="s" x="354" y="130">production caller — nothing</text>
+  <text class="s" x="354" y="150">in the venue server is even</text>
+  <text class="s" x="354" y="170">the same language</text>
+  <text class="s" x="354" y="198">refund leg: code + tests,</text>
+  <text class="s" x="354" y="218">no HTTP route</text>
+  <text class="s" x="354" y="246">CEP drafts: status Draft,</text>
+  <text class="s" x="354" y="266">number provisional</text>
+  <text class="s" x="354" y="294">two venue PRs open since</text>
+  <text class="s" x="354" y="314">9 October</text>
+
+  <rect class="gap" x="642" y="56" width="288" height="286" rx="10"/>
+  <text class="b" x="660" y="82">not built</text>
+  <text class="s" x="660" y="110">settlement inside the venue</text>
+  <text class="s" x="660" y="130">CVM itself (it is Stage 1:</text>
+  <text class="s" x="660" y="150">"no settlement, no Lightning")</text>
+  <text class="s" x="660" y="178">unattended fiat: the card rail</text>
+  <text class="s" x="660" y="198">has no authorize endpoint, and</text>
+  <text class="s" x="660" y="218">3-D Secure needs a human</text>
+  <text class="s" x="660" y="246">a venue API that confirms an</text>
+  <text class="s" x="660" y="266">order — the reference is read</text>
+  <text class="s" x="660" y="286">off the confirmation page</text>
+
+  <text class="s" x="30" y="376">The gap between the middle column and the right one is the whole handover: everything is tested, almost nothing is connected.</text>
+</svg>
