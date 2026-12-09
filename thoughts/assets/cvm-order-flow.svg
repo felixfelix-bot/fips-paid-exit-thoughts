@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-label="Customer, order service, treasury and venue checkout, with the three places money can be stranded and how each is closed">
+  <style>
+    .bg{fill:#3b0764}
+    .card{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .live{fill:#4c1d95;stroke:#fbbf24;stroke-width:2}
+    .gap{fill:#3b0764;stroke:rgba(251,191,36,0.55);stroke-width:1.5;stroke-dasharray:6 4}
+    .t{fill:#f7931a;font:600 15px system-ui,-apple-system,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px system-ui,-apple-system,sans-serif}
+    .b{fill:#f7931a;font:600 12.5px system-ui,-apple-system,sans-serif}
+    .m{fill:#fbbf24;font:600 11px system-ui,-apple-system,sans-serif;letter-spacing:.09em}
+    .n{fill:#fbbf24;font:700 17px system-ui,-apple-system,sans-serif}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .dash{stroke:#fbbf24;stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.65}
+    .no{stroke:#fbbf24;stroke-width:1.6;fill:none;opacity:.9}
+  </style>
+  <rect class="bg" width="960" height="410" rx="14"/>
+
+  <text class="m" x="30" y="38">WHAT ACTUALLY MOVES IN A SATS-PAID PICKUP ORDER</text>
+
+  <rect class="live" x="30" y="58" width="176" height="150" rx="10"/>
+  <text class="t" x="48" y="86">customer</text>
+  <text class="s" x="48" y="110">PWA at /order/</text>
+  <text class="s" x="48" y="132">picks from 17 live</text>
+  <text class="s" x="48" y="152">venues, pays one</text>
+  <text class="s" x="48" y="172">BOLT11 invoice</text>
+
+  <rect class="live" x="238" y="58" width="200" height="150" rx="10"/>
+  <text class="t" x="256" y="86">cvm-orders</text>
+  <text class="s" x="256" y="110">prices from its own</text>
+  <text class="s" x="256" y="132">catalog, never the</text>
+  <text class="s" x="256" y="152">client. SQLite, one</text>
+  <text class="s" x="256" y="172">claim per payment</text>
+
+  <rect class="live" x="470" y="58" width="200" height="150" rx="10"/>
+  <text class="t" x="488" y="86">treasury</text>
+  <text class="s" x="488" y="110">sats in, fiat out:</text>
+  <text class="s" x="488" y="132">2fiat virtual card,</text>
+  <text class="s" x="488" y="152">topped up by the</text>
+  <text class="s" x="488" y="172">invoice's own amount</text>
+
+  <rect class="live" x="702" y="58" width="228" height="150" rx="10"/>
+  <text class="t" x="720" y="86">venue checkout</text>
+  <text class="s" x="720" y="110">driven in a browser,</text>
+  <text class="s" x="720" y="132">captcha solved by a</text>
+  <text class="s" x="720" y="152">human over VNC.</text>
+  <text class="s" x="720" y="172">Card never enters a server</text>
+
+  <path class="line" d="M206 133 H232"/>
+  <path class="line" d="M438 133 H464"/>
+  <path class="line" d="M670 133 H696"/>
+  <polygon points="232,133 224,129 224,137" fill="#f7931a"/>
+  <polygon points="464,133 456,129 456,137" fill="#f7931a"/>
+  <polygon points="696,133 688,129 688,137" fill="#f7931a"/>
+
+  <text class="m" x="30" y="248">THE THREE PLACES MONEY CAN BE STRANDED</text>
+  <rect class="card" x="30" y="264" width="286" height="92" rx="10"/>
+  <text class="b" x="48" y="288">1 · invoice re-quoted</text>
+  <text class="s" x="48" y="310">a restart that mints a second</text>
+  <text class="s" x="48" y="330">BOLT11 for a paid order.</text>
+  <text class="s" x="48" y="348">Closed by a compare-and-set write.</text>
+
+  <rect class="card" x="336" y="264" width="286" height="92" rx="10"/>
+  <text class="b" x="354" y="288">2 · claim raced</text>
+  <text class="s" x="354" y="310">two pollers, or a poll and the</text>
+  <text class="s" x="354" y="330">sweep, both marking it paid.</text>
+  <text class="s" x="354" y="348">Closed: one quote, one order, forever.</text>
+
+  <rect class="card" x="642" y="264" width="288" height="92" rx="10"/>
+  <text class="b" x="660" y="288">3 · sats settled, food not</text>
+  <text class="s" x="660" y="310">the venue fails after the card</text>
+  <text class="s" x="660" y="330">was charged. Refund leg exists</text>
+  <text class="s" x="660" y="348">in code; no HTTP route wires it.</text>
+
+  <text class="s" x="30" y="392">Sats are final before any fiat is spent (ADR-0008) — so the failure mode is always "we owe the customer", never "the venue was charged twice".</text>
+</svg>

@@ -1,6 +1,6 @@
 ---
 title: Notes
-description: Twelve notes on selling a network connection between phones, routers and microcontrollers — what is possible, what is not, what is left to build, and who should build it.
+description: Notes on selling a network connection between phones, routers and microcontrollers — and on selling a burger — with what is possible, what is not, what is left to build, and who should build it.
 status: ""
 date: 2026-11-30
 ---
@@ -27,6 +27,26 @@ is currently broken, and which six things block a stranger — including four
 repositories with no licence and a facilitator console that answers 502.
 
 *No figures. Read this first if you are picking the work up.*
+
+### [Ordering a burger with a ring proof](ordering-with-a-ring-proof.html)
+
+A sats-paid restaurant order end to end: a customer pays a Lightning invoice, the
+sats become a card payment at the venue's own checkout, and a linkable ring
+signature is meant to prove *one of this pinned set of vendors* asked for it
+without saying which. What runs, what the proof actually proves, what did not
+work, and the five repositories to build on.
+
+*Four figures. The project overview; read it before the handover.*
+
+### [Handover: sats-paid venue ordering](handover-cvm-orders.html)
+
+The same work written for whoever picks it up next: verified heads and the command
+that produced each number, the two invariants that must not be broken, the traps
+that cost us days, and the next steps in execution order. Says plainly that the
+ring gate is tested but unwired and the refund has no HTTP route.
+
+*No figures. The one to hand to a new maintainer.*
+
 
 ### [Existing ecash first — the architecture for approval](architecture-for-approval.html)
 
@@ -179,6 +199,56 @@ against, a measured hardware matrix, and an advert publisher in a repo we can me
 Ends with four things to do this week that need nobody's permission.
 
 *A short note, and the only one that is mostly a plan.*
+
+### [The balloon is not the problem](balloon-payments.html)
+
+The approved economics — recursive inclusive quotes with optional exits — stated
+as a proposal rather than a prototype, with the deployment constraints and the four
+commercial questions that remain undecided. Topology is separated from tethering on
+purpose: a tether proves nothing about routing.
+
+*One figure. Read it when you want the balloon economics rather than the mesh.*
+
+### [A phone as a mesh exit, explained](phone-exit-demo.html)
+
+Four figures on the experimental app that shares a phone's uplink with an
+**authenticated mesh peer** — not a keyless hotspot. States the version confusion
+between the two draft PRs, what the forwarder actually does, and that it charges
+nobody and has not been verified with remote traffic.
+
+*Four figures. Experimental; read the limits before repeating them.*
+
+### [Reticulum is not an exit](reticulum-is-not-an-exit.html)
+
+A balloon mesh needs somewhere for traffic to leave, and the Reticulum repo looks
+like it has one. It does not, and saying so early changed a plan: a store-and-forward
+datagram mesh has no opinion about packets that need to reach the public internet.
+
+*No figures. The negative result that saved a rebuild.*
+
+### [One radio bridge, two stacks](shared-radio-bridge.html)
+
+Reticulum-rs already contains the shared modem crate I was about to propose. What it
+offers, the FLRC extension questions, relay options, and an approval-gated exit
+evaluation.
+
+*Analysis plus plan.*
+
+### [Three things called ehash](three-things-called-ehash.html)
+
+Making both TollGate implementations support "ehash" turned out to mean inventing a
+token type twice, because the word names a live mint, a LoRa packet format nobody
+calls that, and nothing at all in the Go module.
+
+*Plan. Read this before assuming the word means one thing.*
+
+### [Review for Maxime: settlement reliability and validator trust](review-for-maxime.html)
+
+An independent review of a settlement security programme: where we agree, four
+reconciliation questions, and the evidence still missing before deployment. A
+response to a document, not a new audit.
+
+*The one review note on the site.*
 
 ### [What an HTLC can and cannot buy you](htlc-what-it-buys.html)
 
