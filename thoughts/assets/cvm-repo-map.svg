@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Map of the five repositories: spec and catalogue, order service, registry and PWAs, service kit, and this notes site">
+  <style>
+    .bg{fill:#3b0764}
+    .card{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .live{fill:#4c1d95;stroke:#fbbf24;stroke-width:2}
+    .gap{fill:#3b0764;stroke:rgba(251,191,36,0.55);stroke-width:1.5;stroke-dasharray:6 4}
+    .t{fill:#f7931a;font:600 15px system-ui,-apple-system,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px system-ui,-apple-system,sans-serif}
+    .b{fill:#f7931a;font:600 12.5px system-ui,-apple-system,sans-serif}
+    .m{fill:#fbbf24;font:600 11px system-ui,-apple-system,sans-serif;letter-spacing:.09em}
+    .n{fill:#fbbf24;font:700 17px system-ui,-apple-system,sans-serif}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .dash{stroke:#fbbf24;stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.65}
+    .no{stroke:#fbbf24;stroke-width:1.6;fill:none;opacity:.9}
+  </style>
+  <rect class="bg" width="960" height="400" rx="14"/>
+
+  <text class="m" x="30" y="38">FIVE REPOSITORIES, ONE AXIS EACH</text>
+
+  <rect class="live" x="30" y="56" width="286" height="150" rx="10"/>
+  <text class="t" x="48" y="82">contextvm-services</text>
+  <text class="s" x="48" y="106">specs, ADRs, CEP drafts, the</text>
+  <text class="s" x="48" y="126">venue catalog, and the venue</text>
+  <text class="s" x="48" y="146">CVM server + ring gate.</text>
+  <text class="b" x="48" y="176">what a venue declares</text>
+
+  <rect class="live" x="336" y="56" width="286" height="150" rx="10"/>
+  <text class="t" x="354" y="82">cvm-orders</text>
+  <text class="s" x="354" y="106">order lifecycle, pricing,</text>
+  <text class="s" x="354" y="126">invoice, exactly-once</text>
+  <text class="s" x="354" y="146">settlement, queue.</text>
+  <text class="b" x="354" y="176">where the money is safe</text>
+
+  <rect class="live" x="642" y="56" width="288" height="150" rx="10"/>
+  <text class="t" x="660" y="82">cvm-registry</text>
+  <text class="s" x="660" y="106">collector, allow-list, cache,</text>
+  <text class="s" x="660" y="126">and the two PWAs customers</text>
+  <text class="s" x="660" y="146">and facilitators actually use.</text>
+  <text class="b" x="660" y="176">what a customer clicks</text>
+
+  <rect class="card" x="30" y="228" width="440" height="128" rx="10"/>
+  <text class="t" x="48" y="254">cvm-service-kit</text>
+  <text class="s" x="48" y="278">CEP-6 announcement emitter: one card per service,</text>
+  <text class="s" x="48" y="298">computed input tier, geohash at two precisions,</text>
+  <text class="s" x="48" y="318">per-tool cap. 24 tests. Payments and the ring gate</text>
+  <text class="s" x="48" y="338">are still to come (v0.1).</text>
+
+  <rect class="card" x="490" y="228" width="440" height="128" rx="10"/>
+  <text class="t" x="508" y="254">felixfelix-bot/fips-paid-exit-thoughts</text>
+  <text class="s" x="508" y="278">This site. Where the notes, the handover for another</text>
+  <text class="s" x="508" y="298">agent, and the honest status board live — so nobody</text>
+  <text class="s" x="508" y="318">has to read a commit log to find out what is real.</text>
+
+  <text class="s" x="30" y="384">Each repo builds its own suite; the venue catalogue is data, and every served venue must be reproducible from committed evidence on disk.</text>
+</svg>

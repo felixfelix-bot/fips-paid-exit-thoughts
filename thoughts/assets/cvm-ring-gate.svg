@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" width="960" height="452" role="img" aria-label="The ordered verification rules of the LSAG ring gate, the non-member attack it exists to refuse, and what the proof does not claim">
+  <style>
+    .bg{fill:#3b0764}
+    .card{fill:#4c1d95;stroke:rgba(247,147,26,0.35);stroke-width:1.5}
+    .live{fill:#4c1d95;stroke:#fbbf24;stroke-width:2}
+    .gap{fill:#3b0764;stroke:rgba(251,191,36,0.55);stroke-width:1.5;stroke-dasharray:6 4}
+    .t{fill:#f7931a;font:600 15px system-ui,-apple-system,sans-serif}
+    .s{fill:#fbbf24;font:400 12.5px system-ui,-apple-system,sans-serif}
+    .b{fill:#f7931a;font:600 12.5px system-ui,-apple-system,sans-serif}
+    .m{fill:#fbbf24;font:600 11px system-ui,-apple-system,sans-serif;letter-spacing:.09em}
+    .n{fill:#fbbf24;font:700 17px system-ui,-apple-system,sans-serif}
+    .line{stroke:#f7931a;stroke-width:2;fill:none;opacity:.75}
+    .dash{stroke:#fbbf24;stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.65}
+    .no{stroke:#fbbf24;stroke-width:1.6;fill:none;opacity:.9}
+  </style>
+  <rect class="bg" width="960" height="452" rx="14"/>
+
+  <text class="m" x="30" y="38">THE RING GATE: SEVEN CHECKS, IN ORDER, FIRST FAILURE WINS</text>
+
+  <rect class="live" x="30" y="56" width="440" height="356" rx="10"/>
+  <text class="b" x="52" y="82">verify_order_proof (trust/gate.py)</text>
+
+  <text class="s" x="52" y="112">1  proof present and fields parse —</text>
+  <text class="s" x="72" y="132"><tspan class="b">missing-proof / bad-proof-structure</tspan></text>
+  <text class="s" x="52" y="160">2  no duplicate keys in the ring —</text>
+  <text class="s" x="72" y="180"><tspan class="b">duplicate-ring-keys</tspan></text>
+  <text class="s" x="52" y="208">3  ring size ≥ k_min (4 demo, 16 prod)</text>
+  <text class="s" x="52" y="236">4  ring is a SUBSET of the pinned set —</text>
+  <text class="s" x="72" y="256"><tspan class="b">not-in-set</tspan></text>
+  <text class="s" x="52" y="284">5  the set is current, not future-dated</text>
+  <text class="s" x="52" y="312">6  verifier rebuilds the message from ITS</text>
+  <text class="s" x="72" y="332">own order first — <tspan class="b">order-mismatch</tspan></text>
+  <text class="s" x="52" y="360">7  LSAG closes, image unseen — <tspan class="b">bad-signature</tspan></text>
+  <text class="s" x="52" y="380">   or <tspan class="b">order-already-proven</tspan></text>
+  <text class="s" x="52" y="404">The seen-set runs LAST, so a refused proof never burns an image.</text>
+
+  <rect class="card" x="502" y="56" width="428" height="150" rx="10"/>
+  <text class="m" x="522" y="82">THE ATTACK THE DESIGN EXISTS FOR</text>
+  <text class="s" x="522" y="108">ring = {attacker key, three scraped member keys}</text>
+  <text class="s" x="522" y="130">signed by the attacker.</text>
+  <text class="s" x="522" y="158">"Does the ring contain a trusted key?" → yes,</text>
+  <text class="s" x="522" y="178">and a naive verifier accepts it.</text>
+  <text class="s" x="522" y="198">Subset, not "contains", is the rule. Test asserts both.</text>
+
+  <rect class="card" x="502" y="222" width="428" height="164" rx="10"/>
+  <text class="m" x="522" y="248">WHAT THE PROOF DOES NOT SAY</text>
+  <text class="s" x="522" y="274">Which member signed. Whether one of them is</text>
+  <text class="s" x="522" y="294">solvent, or still listed today, or a stolen hot key.</text>
+  <text class="s" x="522" y="322">Anonymity is capped by the pinned set: a one-key</text>
+  <text class="s" x="522" y="342">set is a signature with more arithmetic, and the</text>
+  <text class="s" x="522" y="362">UI has to say so (ADR-0001 D12).</text>
+
+  <text class="s" x="30" y="436">17 tests pass — after tests/gen_keys.py writes the gitignored keys.local.json. A fresh clone cannot run them until it does.</text>
+</svg>
