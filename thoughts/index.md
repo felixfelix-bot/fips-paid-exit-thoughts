@@ -17,6 +17,12 @@ treating them as one.
 
 ## The notes
 
+### [TollGate adoption starts with a working connection](tollgate-adoption.html)
+
+Community Wi-Fi leads and a cellular paid-access hypothesis, with the evidence separated
+from the integration work still needed. A draft ending in the current-state checklist;
+no pilot, partner commitment or cellular compatibility is claimed.
+
 ### [Getting an NR7101 onto the internet](nr7101-field-guide.html)
 
 A Zyxel NR7101 outdoor CPE, a 9eSIM and an activation code. The measured path from
