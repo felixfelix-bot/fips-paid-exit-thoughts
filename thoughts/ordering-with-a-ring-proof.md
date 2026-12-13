@@ -68,12 +68,14 @@ failure wins.
 <figure class="wide-scroll">
 <img src="assets/cvm-ring-gate.svg" alt="Seven ordered checks in verify_order_proof, the non-member attack where a ring of attacker plus scraped keys fools a contains-based verifier, and the limits of what the proof claims" width="960" height="452"
      style="width:960px;max-width:100%;height:auto">
-<figcaption>Two rules carry the scheme: the ring must be a <em>subset</em> of the
-pinned set, and the verifier rebuilds the signed message from its own copy of the
-order before checking the signature.</figcaption>
+<figcaption>Three rules carry the scheme: the ring must be a <em>subset</em> of the
+pinned set, the verifier rebuilds the signed message from its own copy of the order
+before checking the signature, and the key image must be derived per <em>order</em>
+rather than per key — which it was not, until the correction below.</figcaption>
 </figure>
 
-Two details are worth stealing even if you never use LSAG:
+Two details are worth stealing even if you never use LSAG (and one warning about a
+third, corrected below):
 
 **Subset, not "contains".** The regression test builds `ring = {attacker key,
 three scraped member keys}`, signs with the attacker, and first asserts that the
@@ -112,6 +114,30 @@ turned our own defect from "unexamined" into "reproduced". ADR-0001 D10 already
 chose per-order scoping; the implementation did not follow it. Worth saying plainly
 in a handover: the tests were green, the construction was still wrong, and no test
 we had could see it — because every test signed one message.
+
+### How it was fixed, and the one place our message layout forces a different shape
+
+`cvm-services/contextvm-services` PR #109, 2026-12-13. Their engine derives the
+image from the **full signed message**, which is the cleaner arrangement. Ours
+cannot: our message **commits to the key image**, so deriving the image from the
+message would be circular. Ours derives it from an *order binding* — every message
+field except the image, under its own domain tag — which still differs per order
+and still commits to amount, verifier, pinned set and expiry, so an image cannot
+be transplanted between orders. If you port between the two implementations, that
+difference is the thing to understand, not the hex.
+
+The original test is corrected rather than deleted: it was named
+`test_key_image_is_deterministic_and_scoped_per_order` and asserted
+`proof_a["key_image"] == proof_b["key_image"]` for two different orders, i.e. it
+encoded the defect as a requirement. It now asserts they differ, and its docstring
+says what it used to claim and why that was wrong.
+
+Two honest notes on the fix itself. First, two tests went red before the change,
+and the second was **the same defect, not a second one**: I spliced order A's image
+into a proof bound to order B expecting a refusal, and it verified — because the
+two images were identical, so the splice was a no-op. Second, the property holds
+only on the `(order, image)` dedup scope; a verifier that dedups globally would
+still link, which is why the seen-set stays per order deliberately.
 
 ## What worked
 

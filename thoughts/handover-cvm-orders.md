@@ -28,7 +28,7 @@ have never been exercised together outside two manual reference runs. Specifical
 |---|---|---|
 | exactly-once settlement | 252 tests, 4-process race | `cvm-orders` HTTP routes |
 | venue menu + basket | 74 deno + 188 bun tests, live relay | `cvm-registry` PWA |
-| ring gate (LSAG) | 17 tests | **nothing** — no production caller, and its key image is `I = x·H(P)`, i.e. **linkable across orders**; the fix (`I = x·H(m,P)`) is unmerged |
+| ring gate (LSAG) | 25 tests (17 + 8 new) | **nothing** — no production caller. Key image fixed to per-order (`I = x·H(order_binding, P)`) in PR #109, **unmerged**; until it lands the image is linkable across orders |
 | refund leg | unit tests against a real mint | **no HTTP route** |
 | card payment at venue | two manual runs, real sats | a VNC session with a human |
 
@@ -80,6 +80,12 @@ must go through `claimSettlement()`, not through a state transition.
 1. **The ring gate is Python; the venue server is TypeScript.** `verify_order_proof`
    has no caller outside `trust/__init__.py` and its tests. Wiring it is a design
    decision (port vs sidecar), not a one-line import.
+1a. **The key image was linkable until 2026-12-13.** It was `I = x_s·H(P_s)`,
+   per key, so one signer's proofs shared an image across every order. Now
+   `I = x_s·H(order_binding, P_s)` — PR #109, and `Amperstrand/dropshop`
+   `packages/trust-ring` (#24) is the same lineage with a cleaner derivation,
+   because their message does not commit to the image and ours does. If you port
+   between the two, that difference is the thing to understand, not the hex.
 2. **The gate's tests do not run on a fresh clone.** `trust/tests/keys.local.json`
    is gitignored. Run `python3 tests/gen_keys.py` first, or you get 17 fixture
    errors that look like a broken suite.
