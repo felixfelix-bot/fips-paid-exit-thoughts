@@ -15,7 +15,7 @@ Start with two or three happy dogfood sites: small deployments where the people 
 
 In the Philippines, World Mobile's [CWC partnership announcement](https://worldmobile.io/blog/post/world-mobile-announces-a-partnership-with-cwc) describes a pipeline of 2,140 locations. A pipeline is not a live network count.
 
-[BusinessMirror's September 28, 2026 report](https://businessmirror.com.ph/2026/09/28/remote-surigao-islands-now-wirelessly-wired/) describes four General Luna sites using the SSID `eSariSari WiFi`, with GCash, Maya, cards, load and cash among the payment options. This is company-attributed reporting, not an independent field audit. The January launch stated there conflicts with a September date in the forwarded lead; the date remains unresolved.
+[BusinessMirror's September 28, 2026 report](https://businessmirror.com.ph/2026/09/28/remote-surigao-islands-now-wirelessly-wired/) describes four General Luna sites using the SSID `eSariSari WiFi`, with GCash, Maya, cards, load and cash among the payment options. This is company-attributed reporting, not an independent field audit. [eSariSari's own post](https://esarisari.net/blog/superwifi-siargao) describes the same four sites as its "first live rollout in the Philippines" and calls 2,140 locations a "planned" framework. Neither page publishes a dated publication stamp, so the January-versus-September question is still unresolved.
 
 The question for a future, authorized pilot is narrower than replacing those payment methods: can a site offer another way to buy access without making operation or support harder? We still need the router and controller inventory, authority to change access rules, and a clear account of how payment currently opens a session.
 
@@ -45,7 +45,7 @@ The proposed journey is straightforward to describe:
 
 [silent.link's rates page](https://silent.link/rates) describes pay-as-you-go service in more than 160 countries, network-dependent prices, and a balance and plan that never expire, including at zero balance. Those product terms are not proof that its restricted-access path could carry a third-party payment protocol. Specific regional per-GB prices are not verified here.
 
-[1GLOBAL](https://www.1global.com/) markets eSIM, IoT, mobile-operator and embedded-connectivity services. That is a possible infrastructure lead, not evidence that the required licensing, eSIM provisioning standards support, or charging APIs are available to this project. Those details still need primary documentation and an authorized integration path.
+[1GLOBAL](https://www.1global.com/) markets eSIM, IoT, mobile-operator and embedded-connectivity services. Its [IoT Portal API reference](https://docs.things.1global.com/apireference/) documents automating operations that would otherwise be manual — activating a SIM or changing a rate plan — and the API root answers `401` rather than `404`, so an authenticated interface exists. That is a documented SIM-management surface, not evidence that payment-to-access authorization is exposed, that an account with the needed rights would be granted, or that TollGate could be implemented on top of it.
 
 ## Spare capacity is a hypothesis, not a cost model
 
@@ -66,6 +66,7 @@ No outreach is part of this milestone. An optional interest form remains a desig
 This checklist is the working state of the article, not a claim that the proposed systems have been built. Checked items establish only the evidence level stated.
 
 - [x] **Verified documentation:** BetterRoaming describes top-up without internet via the Welcome SMS link; the source is linked above. Network mechanism and applicability to TollGate remain unverified.
+- [x] **Verified documentation:** 1GLOBAL's IoT Portal API reference describes programmatic SIM activation and rate-plan changes, and its API root answers `401` (authenticated) rather than `404`. Payment-to-access authorization is not shown.
 - [x] **Verified product terms:** silent.link describes PAYG coverage and non-expiring balance/plan; no regional price or third-party endpoint capability is asserted.
 - [x] **Sourced leads:** distinguish Common Room's self-description, CWC's announced pipeline and four reported sites; none constitutes a field audit or TollGate deployment.
 - [x] **Scope clarified:** an open protocol, not our MVNO; SIM authentication and payment remain separate, with provisioning and regulatory prerequisites unresolved.
