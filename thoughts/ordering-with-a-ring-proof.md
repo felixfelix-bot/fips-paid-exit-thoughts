@@ -93,6 +93,26 @@ or whether they are still listed today. Anonymity is capped by the pinned set �
 one-key set is a signature with extra arithmetic, and ADR-0001 D12 requires the UI
 to label that rather than imply privacy.
 
+**A third limit, and it is a defect, not a design choice.** The key image is what
+makes the scheme *linkable* — and where we derive it wrong, it makes it linkable
+too much. Ours is `I = x_s·H(P_s)`: a function of the signer's key alone, so the
+same vendor emits the **same 33-byte image for every order**. Anyone reading the
+public feed can then count *"this member signed forty orders"* without ever
+learning which member it was — the set stops being an anonymity set and becomes a
+pseudonym. Measured, in `trust/lsag.py` at `main`: signing `order-A:1000sats` and
+`order-B:9999sats` with one key yields an identical `key_image`.
+
+The fix is the one Amperstrand's `mcp-cashu-exchange` shipped as its issue #24:
+domain-separate the hash-to-curve by the order, `I = x_s·H(m, P_s)`, and dedup on
+the pair `(order, key image)`. Their `dropshop` engine
+(`packages/trust-ring/src/lsag.ts:183`) does exactly that, and its
+`docs/PROVENANCE.md` names cross-order linkability as the security reason for the
+refresh. **Their engine is ahead of ours here**, and their code comment is what
+turned our own defect from "unexamined" into "reproduced". ADR-0001 D10 already
+chose per-order scoping; the implementation did not follow it. Worth saying plainly
+in a handover: the tests were green, the construction was still wrong, and no test
+we had could see it — because every test signed one message.
+
 ## What worked
 
 - **Exactly-once settlement survived the boring attacks.** Four independent OS
@@ -194,6 +214,15 @@ it.
   payments and the ring gate still to come).
 - [`felixfelix-bot/fips-paid-exit-thoughts`](https://github.com/felixfelix-bot/fips-paid-exit-thoughts)
   — this site, and the handover document that goes with this post.
+- [`Amperstrand/dropshop`](https://github.com/Amperstrand/dropshop) — **private,
+  by invitation.** The clean-room extraction of the shop-adapter framework: 15
+  adapters under a five-level conformance matrix (read / cache / quote / stage /
+  track), a leak gate that scans full history and fails closed, and the
+  `@dropshop/rail` payment boundary the adapters hand off to. Its `trust-ring`
+  engine is **ahead of ours** on the key-image defect above, and it is the place
+  to read if you want the per-order form done correctly. I reviewed it on
+  2026-12-13: 533 tests pass, and the packages that build without its four private
+  dependencies run 249 green.
 
 **Before you build on these:** none of the four `cvm-services` repositories
 declares a licence. `gh api repos/<owner>/<repo> --jq .license.spdx_id` returns
