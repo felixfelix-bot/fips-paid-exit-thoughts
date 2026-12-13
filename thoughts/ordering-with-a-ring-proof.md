@@ -117,7 +117,8 @@ we had could see it — because every test signed one message.
 
 ### How it was fixed, and the one place our message layout forces a different shape
 
-`cvm-services/contextvm-services` PR #109, 2026-12-13. Their engine derives the
+`cvm-services/contextvm-services` PR #109, merged 2026-12-13 as `8c89456` with 25
+tests green on `main`. Their engine derives the
 image from the **full signed message**, which is the cleaner arrangement. Ours
 cannot: our message **commits to the key image**, so deriving the image from the
 message would be circular. Ours derives it from an *order binding* — every message
