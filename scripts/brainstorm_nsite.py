@@ -107,14 +107,14 @@ def main() -> int:
         return 2
 
     relays = args.relay or cfg.get("relays") or []
+    env = os.environ.copy()
+    env["NOSTR_SECRET_KEY"] = args.sec
     staging = Path(tempfile.mkdtemp(prefix="brainstorm-nsite-"))
     try:
         upload_dir = staging / "public"
         shutil.copytree(public, upload_dir, ignore=shutil.ignore_patterns(".nojekyll", ".DS_Store"))
         cmd = [
             "nak",
-            "--sec",
-            args.sec,
             "nsite",
             "upload",
             str(upload_dir),
@@ -131,7 +131,7 @@ def main() -> int:
             "--yes",
             *relays,
         ]
-        proc = subprocess.run(cmd, capture_output=True, text=True)
+        proc = subprocess.run(cmd, capture_output=True, text=True, env=env)
     finally:
         shutil.rmtree(staging, ignore_errors=True)
     if proc.stdout:

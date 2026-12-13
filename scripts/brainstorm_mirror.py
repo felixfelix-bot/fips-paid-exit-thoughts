@@ -272,10 +272,10 @@ def nak_event(event: dict, sec: str, relays: list[str]) -> dict:
         fh.write(event["content"])
         body_path = fh.name
     try:
+        env = os.environ.copy()
+        env["NOSTR_SECRET_KEY"] = sec
         args = [
             "nak",
-            "--sec",
-            sec,
             "event",
             "-k",
             str(event["kind"]),
@@ -292,7 +292,7 @@ def nak_event(event: dict, sec: str, relays: list[str]) -> dict:
             else:
                 args += ["-t", f"{tag[0]}=" + " ".join(tag[1:])]
         args += relays
-        proc = subprocess.run(args, capture_output=True, text=True)
+        proc = subprocess.run(args, capture_output=True, text=True, env=env)
         eprint(proc.stderr, end="")
         signed = None
         for line in proc.stdout.splitlines():
