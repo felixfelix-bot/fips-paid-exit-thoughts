@@ -68,12 +68,14 @@ failure wins.
 <figure class="wide-scroll">
 <img src="assets/cvm-ring-gate.svg" alt="Seven ordered checks in verify_order_proof, the non-member attack where a ring of attacker plus scraped keys fools a contains-based verifier, and the limits of what the proof claims" width="960" height="452"
      style="width:960px;max-width:100%;height:auto">
-<figcaption>Two rules carry the scheme: the ring must be a <em>subset</em> of the
-pinned set, and the verifier rebuilds the signed message from its own copy of the
-order before checking the signature.</figcaption>
+<figcaption>Three rules carry the scheme: the ring must be a <em>subset</em> of the
+pinned set, the verifier rebuilds the signed message from its own copy of the order
+before checking the signature, and the key image must be derived per <em>order</em>
+rather than per key — which it was not, until the correction below.</figcaption>
 </figure>
 
-Two details are worth stealing even if you never use LSAG:
+Two details are worth stealing even if you never use LSAG (and one warning about a
+third, corrected below):
 
 **Subset, not "contains".** The regression test builds `ring = {attacker key,
 three scraped member keys}`, signs with the attacker, and first asserts that the
@@ -92,6 +94,47 @@ member signed, whether that member is solvent, whether the key is a stolen hot k
 or whether they are still listed today. Anonymity is capped by the pinned set — a
 one-key set is a signature with extra arithmetic, and ADR-0001 D12 requires the UI
 to label that rather than imply privacy.
+
+## CORRECTION (2026-12-13): the key image was linkable, and this note presented it as correct
+
+**What this note claimed.** The section above, and the figure beside it, described
+`I = x_s·H(P_s)` as the design. It is not the design — it is the defect.
+
+The key image was derived from the member's **key** alone, so the same vendor
+signing two orders published the **same 33-byte image** both times. Anyone reading
+the public feed could count "this member signed 40 orders" without ever learning
+*which* member. ADR-0001 D10 chose per-order scoping and warned about exactly this
+trade; the implementation did not do it, and the original test suite asserted the
+linkable behaviour as a requirement — the test was named
+`test_key_image_is_deterministic_and_scoped_per_order` and asserted
+`proof_a["key_image"] == proof_b["key_image"]` for two different orders.
+
+**What changed it.** A parallel implementation, `Amperstrand/dropshop`
+`packages/trust-ring`, is the same lineage and got there first: their `#24` derives
+`I = x_s·H(m, P_s)`, domain-separated by the message. They are also ahead on two
+things this note did not cover at all — expired-member filtering at verification
+time (`#22`), and quote-amount binding *inside* the gate rather than only at the
+message level.
+
+**The fix, and the one place ours has to differ.** Our signed message **commits to
+the key image**, so deriving the image from the full message would be circular.
+Ours derives it from an *order binding* — every message field except the image,
+under its own domain tag — which still differs per order and still commits to
+amount, verifier, pinned set and expiry, so an image cannot be transplanted between
+orders. `cvm-services/contextvm-services` PR #109.
+
+**Evidence, including the part that went wrong.** 25 tests pass. The new test was
+red first, and so was a second one — but that second failure was *the same defect*
+rather than a second one: I spliced order A's image into a proof bound to order B
+and expected a refusal, and it verified, because the two images were **identical**,
+so the splice was a no-op. I would rather write that down than count it as two
+findings. Reverting the domain separation turns 6 tests red, including the
+linkability test by name.
+
+**What this correction does not change.** The gate still has no production caller,
+so nothing live was affected. Cross-order unlinkability holds only on the
+`(order, image)` dedup scope — a verifier that dedups globally would still link,
+which is why the seen-set stays per order deliberately.
 
 ## What worked
 
