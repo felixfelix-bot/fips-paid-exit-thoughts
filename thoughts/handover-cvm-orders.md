@@ -28,7 +28,7 @@ have never been exercised together outside two manual reference runs. Specifical
 |---|---|---|
 | exactly-once settlement | 252 tests, 4-process race | `cvm-orders` HTTP routes |
 | venue menu + basket | 74 deno + 188 bun tests, live relay | `cvm-registry` PWA |
-| ring gate (LSAG) | 25 tests (was 17) | **nothing** — no production caller |
+| ring gate (LSAG) | 25 tests (17 + 8 new) | **nothing** — no production caller. Key image fixed to per-order (`I = x·H(order_binding, P)`) in PR #109, **unmerged**; until it lands the image is linkable across orders |
 | refund leg | unit tests against a real mint | **no HTTP route** |
 | card payment at venue | two manual runs, real sats | a VNC session with a human |
 

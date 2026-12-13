@@ -56,6 +56,32 @@ image per counterparty — rather than globally — means the same taker can pro
 to two different makers without being linked across them. That is a trade:
 global linking catches more replay and leaks more.
 
+Two corrections to get right, and one of them cost us a defect.
+
+First, **`H(P)` alone is the wrong reading of that trade.** If the hash input is
+the public key and nothing else, the image is stable across *every* message the
+same signer ever signs, so "per counterparty" is not achievable at all — the
+image is per signer, full stop. The scoping has to live inside the hash:
+`I = x·H(m, P)`, where `m` is the order (or counterparty) binding. Then the image
+is per-scope by construction, and replay is still caught because a second proof
+over the *same* binding yields the same image.
+
+Second, this is not theory. Our production Python gate shipped the first form. The
+dropshop engine ported the second. Measured on our code at `main`: one key signing
+`order-A:1000sats` and `order-B:9999sats` produces an identical 33-byte key image,
+which means anyone watching the public announcement feed can count orders per
+member and link them into a pseudonym. Amperstrand's engine — `I = x_s·H(m, P_s)`,
+their `mcp-cashu-exchange` issue #24 — does not have this problem, and their
+`docs/PROVENANCE.md` names cross-order linkability as the reason for the refresh.
+So the honest sentence for this section is: **their construction is ahead of ours,
+and the comment in their source is what made us look.** We are porting it.
+
+The general lesson is the one that survives the specific bug: a green suite signed
+the same message over and over cannot detect a linkability defect, because
+linkability is only observable *between two different messages*. Whatever the
+construction, the test set needs two orders by one signer and an assertion that
+the images differ.
+
 ### The one rule that makes it sound
 
 The signer chooses the ring, and that is where the design is easy to get wrong.

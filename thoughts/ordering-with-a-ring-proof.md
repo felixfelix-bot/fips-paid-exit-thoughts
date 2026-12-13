@@ -95,46 +95,49 @@ or whether they are still listed today. Anonymity is capped by the pinned set �
 one-key set is a signature with extra arithmetic, and ADR-0001 D12 requires the UI
 to label that rather than imply privacy.
 
-## CORRECTION (2026-12-13): the key image was linkable, and this note presented it as correct
+**A third limit, and it is a defect, not a design choice.** The key image is what
+makes the scheme *linkable* — and where we derive it wrong, it makes it linkable
+too much. Ours is `I = x_s·H(P_s)`: a function of the signer's key alone, so the
+same vendor emits the **same 33-byte image for every order**. Anyone reading the
+public feed can then count *"this member signed forty orders"* without ever
+learning which member it was — the set stops being an anonymity set and becomes a
+pseudonym. Measured, in `trust/lsag.py` at `main`: signing `order-A:1000sats` and
+`order-B:9999sats` with one key yields an identical `key_image`.
 
-**What this note claimed.** The section above, and the figure beside it, described
-`I = x_s·H(P_s)` as the design. It is not the design — it is the defect.
+The fix is the one Amperstrand's `mcp-cashu-exchange` shipped as its issue #24:
+domain-separate the hash-to-curve by the order, `I = x_s·H(m, P_s)`, and dedup on
+the pair `(order, key image)`. Their `dropshop` engine
+(`packages/trust-ring/src/lsag.ts:183`) does exactly that, and its
+`docs/PROVENANCE.md` names cross-order linkability as the security reason for the
+refresh. **Their engine is ahead of ours here**, and their code comment is what
+turned our own defect from "unexamined" into "reproduced". ADR-0001 D10 already
+chose per-order scoping; the implementation did not follow it. Worth saying plainly
+in a handover: the tests were green, the construction was still wrong, and no test
+we had could see it — because every test signed one message.
 
-The key image was derived from the member's **key** alone, so the same vendor
-signing two orders published the **same 33-byte image** both times. Anyone reading
-the public feed could count "this member signed 40 orders" without ever learning
-*which* member. ADR-0001 D10 chose per-order scoping and warned about exactly this
-trade; the implementation did not do it, and the original test suite asserted the
-linkable behaviour as a requirement — the test was named
+### How it was fixed, and the one place our message layout forces a different shape
+
+`cvm-services/contextvm-services` PR #109, 2026-12-13. Their engine derives the
+image from the **full signed message**, which is the cleaner arrangement. Ours
+cannot: our message **commits to the key image**, so deriving the image from the
+message would be circular. Ours derives it from an *order binding* — every message
+field except the image, under its own domain tag — which still differs per order
+and still commits to amount, verifier, pinned set and expiry, so an image cannot
+be transplanted between orders. If you port between the two implementations, that
+difference is the thing to understand, not the hex.
+
+The original test is corrected rather than deleted: it was named
 `test_key_image_is_deterministic_and_scoped_per_order` and asserted
-`proof_a["key_image"] == proof_b["key_image"]` for two different orders.
+`proof_a["key_image"] == proof_b["key_image"]` for two different orders, i.e. it
+encoded the defect as a requirement. It now asserts they differ, and its docstring
+says what it used to claim and why that was wrong.
 
-**What changed it.** A parallel implementation, `Amperstrand/dropshop`
-`packages/trust-ring`, is the same lineage and got there first: their `#24` derives
-`I = x_s·H(m, P_s)`, domain-separated by the message. They are also ahead on two
-things this note did not cover at all — expired-member filtering at verification
-time (`#22`), and quote-amount binding *inside* the gate rather than only at the
-message level.
-
-**The fix, and the one place ours has to differ.** Our signed message **commits to
-the key image**, so deriving the image from the full message would be circular.
-Ours derives it from an *order binding* — every message field except the image,
-under its own domain tag — which still differs per order and still commits to
-amount, verifier, pinned set and expiry, so an image cannot be transplanted between
-orders. `cvm-services/contextvm-services` PR #109.
-
-**Evidence, including the part that went wrong.** 25 tests pass. The new test was
-red first, and so was a second one — but that second failure was *the same defect*
-rather than a second one: I spliced order A's image into a proof bound to order B
-and expected a refusal, and it verified, because the two images were **identical**,
-so the splice was a no-op. I would rather write that down than count it as two
-findings. Reverting the domain separation turns 6 tests red, including the
-linkability test by name.
-
-**What this correction does not change.** The gate still has no production caller,
-so nothing live was affected. Cross-order unlinkability holds only on the
-`(order, image)` dedup scope — a verifier that dedups globally would still link,
-which is why the seen-set stays per order deliberately.
+Two honest notes on the fix itself. First, two tests went red before the change,
+and the second was **the same defect, not a second one**: I spliced order A's image
+into a proof bound to order B expecting a refusal, and it verified — because the
+two images were identical, so the splice was a no-op. Second, the property holds
+only on the `(order, image)` dedup scope; a verifier that dedups globally would
+still link, which is why the seen-set stays per order deliberately.
 
 ## What worked
 
@@ -237,6 +240,15 @@ it.
   payments and the ring gate still to come).
 - [`felixfelix-bot/fips-paid-exit-thoughts`](https://github.com/felixfelix-bot/fips-paid-exit-thoughts)
   — this site, and the handover document that goes with this post.
+- [`Amperstrand/dropshop`](https://github.com/Amperstrand/dropshop) — **private,
+  by invitation.** The clean-room extraction of the shop-adapter framework: 15
+  adapters under a five-level conformance matrix (read / cache / quote / stage /
+  track), a leak gate that scans full history and fails closed, and the
+  `@dropshop/rail` payment boundary the adapters hand off to. Its `trust-ring`
+  engine is **ahead of ours** on the key-image defect above, and it is the place
+  to read if you want the per-order form done correctly. I reviewed it on
+  2026-12-13: 533 tests pass, and the packages that build without its four private
+  dependencies run 249 green.
 
 **Before you build on these:** none of the four `cvm-services` repositories
 declares a licence. `gh api repos/<owner>/<repo> --jq .license.spdx_id` returns
