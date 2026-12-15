@@ -15,8 +15,10 @@ Existing figure blocks unchanged; unrelated articles/assets untouched.
 Checks: site/build.py built 27 pages; site/check_assets.py checked 27 pages,
 0 defects; git diff --check passed; rendered stale statements absent.
 No hardware, real payment or browser layout tests performed.
-Delivery: commit/push and draft PR pending; no merge or site publication.
-One patch-tool callback timed out; missing edit retried and verified.
+Delivery: article commit `0f32e9b` pushed; draft PR:
+https://github.com/felixfelix-bot/fips-paid-exit-thoughts/pull/22
+No merge or site publication. Patch-tool callback timeouts were retried;
+all intended edits verified.
 
 ---
 
