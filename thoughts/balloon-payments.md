@@ -1,13 +1,14 @@
 ---
 title: Balloon transport and recursive payments
-description: "Inclusive neighbor quotes, optional exits, deployment constraints and four undecided commercial questions."
-status: "Proposal; execution not approved · 2026-12-04"
+description: "Inclusive neighbor quotes, optional exits, deployment constraints, byte-metered billing and remaining commercial questions."
+status: "Implementation authorized; billing policy partly decided · 2026-12-15"
 date: 2026-12-04
 ---
 
 # Balloon transport and recursive payments
 
-The approved economics are recursive inclusive quotes, not an approved prototype.
+Implementation was authorized on 2026-12-04; the approved economics are recursive inclusive quotes.
+Authorization is not evidence of live payments or radio readiness.
 Radio collaboration is covered separately in [One radio bridge, two stacks](shared-radio-bridge.html).
 
 ## Topology is not tethering
@@ -167,8 +168,10 @@ with avoiding wallet responsibilities. Persistence and recovery need tests.
 
 ### The hard parts, stated plainly
 
-- **The unit of sale is undecided.** Bytes may be valid even on short passes; time,
-  airtime or bundles are alternatives. Define failed-delivery and pass-end behavior.
+- **The unit of sale is bytes.** [ADR-157](https://github.com/felixfelix-bot/balloon-fresh/blob/839129f0dcb65d49e2554894580f00cb7ac037be/docs/adr/157-byte-metered-billing.md)
+  adopts TIP-01 `metric = "bytes"` and `step_size`; retransmissions are billed per
+  crossing, without content deduplication. Prices, failed-delivery remedies and
+  pass-end behavior still need policy.
 - **Settlement risk is undecided.** Recursive quotes do not specify credit windows,
   prefunding, atomicity or loss limits. Neighbor payments are legitimate separate
   payments; reusing the same proof at multiple recipients would be double-spending.
@@ -182,22 +185,26 @@ with avoiding wallet responsibilities. Persistence and recovery need tests.
 - **Advertisements must expose scope.** Inclusive transport-plus-exit quotes are
   valid, but mesh-only transport must not be presented as internet egress.
 
-### Four open commercial questions — approved questions, undecided answers
+### Commercial decisions and remaining questions
 
-1. **Billable unit:** bytes, airtime or time? How are retransmits, duplicates and
-   failed delivery counted or refunded?
-2. **Quote scope/expiry:** which services and directions are included, when does the
-   quote expire, and what consent is required before repricing?
+1. **Billable unit — decided:** bytes with TIP-01 `metric`/`step_size`; each
+   crossing is billed, including retransmissions. Failed-delivery remedies remain open.
+2. **Quote scope/expiry:** ADR-157 records offline quote identity bound to destination,
+   direction, total and expiry, explicit acceptance before debit, and fresh consent
+   for changed terms. This is host-side mechanism evidence, not live settlement.
 3. **Payment risk:** who extends credit, for what windows and loss limits, versus
    what atomicity guarantees?
 4. **Reverse-direction traffic/ACK pricing:** who pays, what is included and what
    allowance or separate meter applies?
 
-The user approved these questions, not answers. All four remain undecided.
+ADR-157 settles the byte unit and per-crossing retransmission billing. P3 credit
+windows/loss limits and P4 reverse-direction/ACK payer policy remain undecided,
+as do failed-delivery remedies. A crossed-but-dropped frame is billed under D3;
+whether it needs a refund path remains open.
 
-## Source evidence: pricing remains proposed
+## Source evidence: historical comparison and current billing decision
 
-The read-only source comparison dated 2026-12-04 found no automatic recursive
+The historical read-only source comparison dated 2026-12-04 found no automatic recursive
 `own cost + downstream quote` implementation. Its reproducible pins and paths are:
 
 - `tollgate-rs` at `5b5e045c09a6d7e710b6412c9a34581834db5dd0`:
@@ -214,25 +221,28 @@ are [Rust](https://gitworkshop.dev/npub1hw6amg8p24ne08c9gdq8hhpqx0t0pwanpae9z25c
 [fleet](https://gitworkshop.dev/npub1hw6amg8p24ne08c9gdq8hhpqx0t0pwanpae9z25crn7m9uy7yarse465gr/relay.ngit.dev/tollgate-fleet)
 and [suite](https://gitworkshop.dev/npub1hw6amg8p24ne08c9gdq8hhpqx0t0pwanpae9z25crn7m9uy7yarse465gr/relay.ngit.dev/tollgate-suite-wrt).
 
-## Approval gate and pending payment/spec roadmap
+## Authorized implementation and pending payment/spec roadmap
 
-Prototype execution is **not approved**. Any suggested defaults are recommendations,
-not user decisions. The following questions are approved for discussion only.
+Implementation was **authorized on 2026-12-04**. ADR-157 is accepted on the
+remote default branch (verified 2026-12-15). Its offline experiment record does
+not prove real payments, radio hardware integration or deployment readiness.
+A1/A2 board-port work and crate publication remain deferred; C++ firmware stays.
 
-- [ ] **Decide the billable unit**, including retransmits, duplicates and failed delivery;
-      done when examples reconcile counters, charges and refunds. **Undecided.**
-- [ ] **Decide quote scope, expiry and repricing consent**; done when path/direction
-      changes cannot silently increase the accepted price. **Undecided.**
+- [x] **Choose bytes and per-crossing retransmission billing** using TIP-01
+      `metric`/`step_size` (ADR-157). Prices and failed-delivery remedies remain open.
+- [ ] **Verify quote scope, expiry and repricing consent in integration**; ADR-157
+      records offline acceptance and fresh-consent mechanisms, not live payment proof.
 - [ ] **Decide payment risk, credit windows and loss limits versus atomicity**;
       done when interrupted-hop examples state who can lose how much. **Undecided.**
 - [ ] **Decide reverse-direction traffic and ACK pricing**; done when request/reply
       examples identify every payer without accidental duplicate charges. **Undecided.**
 - [ ] Audit existing OpenTollGate/tollgate specs and open PRs for these provisions;
       only missing coverage should become focused spec PRs. This separate authorized
-      research/spec work is not performed by this blog correction and does not approve code.
+      research/spec work is not performed by this blog correction; implementation approval
+      does not settle the remaining policy questions.
 - [ ] Choose direct, radio-relayed or mesh-only topology independently of tethering;
       verify routing, CGNAT overlap, MTU/fragmentation, uplink terms and abuse responsibility.
-- [ ] After explicit execution approval, test Linux plus ESP32 companion separately
+- [ ] Within the authorized scope, test Linux plus ESP32 companion separately
       from any standalone ESP32 port; prove delivery, reboot recovery and bounded loss.
 - [ ] Verify band legality separately from measured goodput; no arithmetic is a legal result.
 - [ ] Embed all four planned illustrations inline and verify rendered HTML/mobile.
