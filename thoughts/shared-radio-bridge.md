@@ -1,7 +1,7 @@
 ---
 title: One radio bridge, two stacks
-description: "Reticulum-rs already contains the shared modem crate I was going to propose. What it offers, the FLRC extension questions, relay options, and an approval-gated exit evaluation."
-status: "Analysis + plan · 2026-12-03"
+description: "Reticulum-rs already contains the shared modem crate I was going to propose. What it offers, the FLRC extension questions, relay options, and the boundaries of authorized implementation."
+status: "Analysis + authorized scope · 2026-12-15"
 date: 2026-12-03
 ---
 
@@ -213,13 +213,18 @@ executor never wakes tasks on this board, the interrupt executor does.
   reimplementations are unwelcome. The protocol is public domain; the code is not
   freely copyable. fr34aky's bridge documents this and consumes `rns` as a dependency
   rather than forking it. We would do the same.
-- `balloon-fresh` has a root `LICENSE` on `origin/master`; the earlier absence claim
-  was wrong. Verify its terms and third-party file provenance before code reuse.
+- `balloon-fresh` has MIT licenses at the [root](https://github.com/felixfelix-bot/balloon-fresh/blob/839129f0dcb65d49e2554894580f00cb7ac037be/LICENSE)
+  and in [`libraries/bridge-core`](https://github.com/felixfelix-bot/balloon-fresh/blob/839129f0dcb65d49e2554894580f00cb7ac037be/libraries/bridge-core/LICENSE),
+  verified on the remote default branch on 2026-12-15. The earlier absence claim
+  was wrong. Third-party file provenance still needs checking before reuse.
 
 ## Deployment and payments are separate
 
 See [Balloon transport and recursive payments](balloon-payments.html) for topology,
-Linux versus standalone ESP32 deployment, inclusive quotes and undecided payment rules.
+Linux versus standalone ESP32 deployment and inclusive quotes.
+[ADR-157](https://github.com/felixfelix-bot/balloon-fresh/blob/839129f0dcb65d49e2554894580f00cb7ac037be/docs/adr/157-byte-metered-billing.md)
+chooses bytes via TIP-01 `metric`/`step_size` and bills retransmissions per crossing.
+P3 credit bounds, P4 ACK payer policy and failed-delivery remedies remain open.
 An existing direct radio link can be evaluated without a new shared crate.
 
 ## What I would not do
@@ -236,22 +241,24 @@ An existing direct radio link can be evaluated without a new shared crate.
 
 ## The roadmap
 
-This is a candidate collaboration roadmap, not an execution authorization.
-Compatibility must be demonstrated on pinned revisions and real boards.
+Implementation was authorized on 2026-12-04, but A1/A2 board-port work and crate
+publication remain explicitly deferred; existing C++ firmware stays. The candidate
+roadmap below is not authorization to expand that scope. Host experiments do not
+prove real payments or radio hardware compatibility; the latter needs real-board evidence.
 
 
 #### Candidate shared-library work
 
-- [ ] **A0. Verify reuse terms and scope.** Root LICENSE exists; check third-party
+- [ ] **A0. Verify reuse terms and scope.** Root and bridge-core MIT licenses verified; check third-party
       provenance and agree with Aljaz on dependency/publication and host/no_std boundaries.
 
 
-- [ ] **A1. `lora-bridge-core`** at `reference/fips-lr2021/lora-bridge-core/`, modelled
+- [ ] **A1. Deferred — proposed extraction/publication, not a board-port authorization.** `lora-bridge-core` at `reference/fips-lr2021/lora-bridge-core/`, modelled
       on `rnode-modem-core`: `frame` (our `A5 5A | type | len | payload | CRC16-CCITT`),
       `modem` (multi-session, same `Fed` shape), `profiles`, `stats`. **Wire protocol
       stays byte-identical** — this is a refactor of codec and routing, not a protocol
       change, so current firmware keeps working.
-- [ ] **A2. Port the boards onto it**, one at a time: `esp32-bridge/main/main.cpp`
+- [ ] **A2. Deferred — port the boards onto it**, one at a time: `esp32-bridge/main/main.cpp`
       (473 lines), then `rp2040-bridge/src/main.cpp` (535 lines). Gate each on the
       hardware acceptance scripts, not on compilation.
 - [ ] **A3. Host tests green before and after**: `tests/host/run_mock_e2e.sh` (20/20)
@@ -279,8 +286,9 @@ Compatibility must be demonstrated on pinned revisions and real boards.
 
 ## Approval gate and pending decisions
 
-No prototype execution is approved. Defaults above are recommendations, not user decisions.
-- [ ] Approve scope, board targets and reuse versus extraction before implementation.
+Implementation is authorized within the agreed scope, not as a blanket board-port
+or publication approval. A1/A2 and crate publication stay deferred; C++ stays.
+- [ ] Obtain separate approval before resuming A1/A2 board-port or publication work.
 - [ ] Decide wire compatibility and negotiation only after opcode/allocation review.
 - [ ] Approve test evidence: pinned host tests, unchanged LoRa acceptance, loss/reorder/
       duplicate/timeout cases, FLRC configuration and measured airtime.

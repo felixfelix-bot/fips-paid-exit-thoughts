@@ -1,3 +1,25 @@
+# Authorization / billing status recovery — 2026-12-15
+
+Isolated branch: `docs/balloon-billing-status-recovery`.
+Blog base: `9d437f1b39d3e331fd7c2e429674cf92a9046772`.
+Balloon remote default verified via GitHub API at
+`839129f0dcb65d49e2554894580f00cb7ac037be`: ADR-157 selects bytes,
+TIP-01 metric/step_size and per-crossing retransmission billing; root and
+libraries/bridge-core LICENSE texts are MIT.
+
+Corrected only authorization/billing/license status in the two articles.
+P3/P4 and failed-delivery remedies remain open; A1/A2 board-port work and
+crate publication deferred, C++ stays. No hardware or payment claims added.
+Existing figure blocks unchanged; unrelated articles/assets untouched.
+
+Checks: site/build.py built 27 pages; site/check_assets.py checked 27 pages,
+0 defects; git diff --check passed; rendered stale statements absent.
+No hardware, real payment or browser layout tests performed.
+Delivery: commit/push and draft PR pending; no merge or site publication.
+One patch-tool callback timed out; missing edit retried and verified.
+
+---
+
 # D2 / D4 / D5 continuation — status
 
 Recovered worktree pr/balloon-figures-2 (base fa607b2); prior work preserved.
