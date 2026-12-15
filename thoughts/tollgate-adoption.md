@@ -61,6 +61,20 @@ Do not treat these organizations as partners, claim a first deployment, or pitch
 
 No outreach is part of this milestone. An optional interest form remains a design question: decide purpose, consent, data minimization, retention and who handles responses before deploying one. The available SIM conversation summary was truncated; its unread remainder is not evidence for this article.
 
+## Proposed failure tests
+
+Design only; none executed. Agree policy and limits before testing. Capture sanitized receipts, counters and timestamps, never bearer secrets.
+
+| Case | Required outcome | Evidence |
+|---|---|---|
+| Duplicate redemption | No double credit; retries recover original receipt | Concurrent request and allowance logs |
+| Payment accepted, access denied | Recover access or follow explicit refund policy | Payment receipt and failed traffic probe |
+| Exhaustion | Enforce agreed limit within predefined tolerance | Counters and traffic capture |
+| Renewal failure | No unverified extension; preserve purchased allowance | Before/after allowance and reachability |
+| Mint unavailable | No unverified credit; handle existing allowance per policy | Timeout injection and state logs |
+| Metering discrepancy | Reconcile agreed counting boundary and tolerance | Client/operator counters |
+| Refund ownership | Named responsible party; no double refund | Receipt and reconciliation record |
+
 ## Current state
 
 This checklist is the working state of the article, not a claim that the proposed systems have been built. Checked items establish only the evidence level stated.
@@ -74,6 +88,6 @@ This checklist is the working state of the article, not a claim that the propose
 - [ ] **Unverified — map Wi-Fi integration:** record hardware, controller APIs, session enforcement and support responsibilities; close with a reproducible payment-to-access test on an authorized site.
 - [ ] **Blocked — cellular authorization and bootstrap:** identify an authorized operator integration path, provisioning prerequisites and applicable identity rules; document who can change core and roaming policy before proposing a test.
 - [ ] **Unverified — restricted access and charging:** test endpoint and mint reachability, handset behavior, allowance activation, metering, exhaustion and renewal; close only with captures from the stated starting conditions.
-- [ ] **Next — specify failure and settlement tests:** define mint trust, duplicate-payment handling, refunds and recovery; require observed outcomes for payment accepted/access denied and renewal failure.
+- [ ] **Unexecuted — run failure and settlement tests:** define mint trust, duplicate-payment handling, refunds and recovery; require observed outcomes for payment accepted/access denied and renewal failure.
 - [ ] **Next — establish two or three happy dogfood sites before broad outreach:** agree acceptance criteria and support ownership, then retain actual user and operator evidence; no such sites are claimed here.
 - [ ] **Blocked — wider publication, outreach and interest form:** obtain separate approval; settle privacy and consent decisions before collecting contact information. This draft authorizes none of them.
