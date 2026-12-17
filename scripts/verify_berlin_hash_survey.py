@@ -91,6 +91,11 @@ def main():
     check(dates == sorted(dates), "agenda dates are not sorted", errors)
     check(sum(1 for r in agendas if r["feed_entry"] == "True") == 10,
           "feed-linked agendas != 10", errors)
+    check(sum(1 for r in agendas if int(r["keyword_count"]) > 0) == 62,
+          "agendas with keyword hits != 62", errors)
+    hits = list(csv.DictReader((DATA / "keyword_hits.csv").open()))
+    check(len(hits) == 166, f"keyword context lines != 166 ({len(hits)})", errors)
+    check(len(links) == 160, f"hash-adjacent links != 160 ({len(links)})", errors)
     check(len(review) == 87, "review.json does not cover 87 agendas", errors)
     check(sum(1 for r in agendas if r["review_category"] == "included_hash_attack") == 4,
           "included_hash_attack meetings != 4", errors)
