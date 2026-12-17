@@ -19,6 +19,7 @@ SHA-256 produces 256 bits, often written as 64 hexadecimal characters. SHA3-256 
 - [Could an attack beat Grover?](#could-a-future-attack-beat-grover)
 - [How structural attacks work](#how-structural-attacks-work)
 - [Which hashes resist them—and why?](#which-hashes-resist-these-attacks)
+- [Real attack records and what they broke](#real-attack-records-and-what-they-did-and-did-not-break)
 - [How to read an attack announcement](#reading-a-new-attack-announcement)
 
 ## Watch one byte change
@@ -225,6 +226,55 @@ A fixed-prefix search gaining two bits at four times the hashing work is expecte
 
 **Mitigation:** if the problem is generic guessing, choose appropriate security parameters. If a substantial structural weakness is found, more seed entropy may not fix it: migrate to an appropriate alternative algorithm or construction through an authenticated, downgrade-resistant upgrade. For PQ schemes, assess the exact hash property used; a collision break does not automatically imply a break of every signature, MAC or key derivation using that hash.
 
+## Real attack records, and what they did and did not break
+
+These are the concrete results from the BitDevs Berlin archive, surveyed in [the companion article](pq-berlin-hash-survey.md). Read them as **how much of each function an attack reaches**, not as distance to breaking Bitcoin.
+
+| Result | Steps reached | Full | What it was |
+|---|---|---|---|
+| SHA-256 semi-free-start collision | 39 | 64 | Computed in ~3 h, 120 threads[16] |
+| SHA-256 practical collision | 31 | 64 | Computed in 1.2 h, 64 threads[20] |
+| RIPEMD-160 collision | 42 | 80 | Three real pairs, ~2^47.4 theory[18] |
+| RIPEMD-160 semi-free-start | 44 | 80 | First valid attack, theory at 2^76.9[19] |
+
+![How far Berlin-linked attacks reach, as a share of each function's full rounds. Mining needs a full-round preimage.](assets/pq-rounds.svg)
+
+### How the 31-step SHA-256 collision works
+
+SHA-256 processes a message in 64 steps. This attack uses **two message blocks**, not one.
+
+1. **Build a semi-free-start collision first.** A semi-free-start attack lets the attacker choose the starting chaining value. Find two different first blocks whose internal states collide at 31 steps.
+2. **Turn it into a full collision by hashing a second block.** Feed the same second block to both colliding states. Because the states are equal going in, and the block is the same, the outputs are equal too.
+3. **Remove the memory wall.** The earlier EUROCRYPT 2024 attack needed about 2^48 memory, which made it impractical. The 2025 result replaced that matching phase with a memory-efficient method. That, not more rounds, is why 1.2 hours became achievable.
+4. **Satisfy differential conditions.** The authors searched for a differential characteristic, then used message modification to satisfy local conditions cheaply and searched only the remaining ones.
+
+**What this is not:** it does not invert a given digest, it does not reach more than 31 of 64 steps, and it does not apply to Bitcoin's single fixed 80-byte header. The authors state it is “still far from threatening” full SHA-256.
+
+### How the RIPEMD-160 results work
+
+RIPEMD-160 has two parallel 80-step branches that are combined at the end. Attacks there use **signed differences** between two messages and exploit the dual-branch structure.
+
+- The 42-step result found a new differential characteristic structure and used message-modification ordering to cut the cost. Three colliding pairs were actually computed on 560 cores; the headline 2^47.4 is the theoretical complexity.[18]
+- The 44-step result is the first **valid** attack at that length but theory only, at 2^76.9. It added differential clustering and a dedicated message-modification strategy.[19]
+
+One more step here is worth many bits: the same paper prices 43 steps at 2^62.3 and 44 steps at 2^76.9, about fourteen bits apart. That is why “two more bits” and “one more round” are not the same claim.
+
+### Why “semi-free-start” matters
+
+- **Free-start / semi-free-start:** the attacker may choose part or all of the starting chaining value. Weaker assumption, easier attack.
+- **Pseudo-preimage:** a relaxed target rather than an exact digest.
+- **Bitcoin proof of work:** one fixed 80-byte header, full 64-round double SHA-256, output below a target. None of the relaxed settings above transfer to it.
+
+### Implications for Bitcoin
+
+- **Mining is unaffected.** Proof of work needs preimage hardness at all 64 rounds. Every result above is a collision on a weakened variant. No archive item shows a mining speed-up.
+- **Collisions still matter elsewhere.** Addresses and some protocol constructions rely on collision resistance. A practical full collision break of SHA-256 or RIPEMD-160 would be serious, but it has not happened, and the records are at roughly half to two-thirds of the rounds.
+- **The cost curve is the defence.** Each additional round costs orders of magnitude more in the papers' own tables. The margin is measured in rounds.
+- **Hash-based signatures care about the right property.** SLH-DSA's security is built around specific hash properties and standardized parameters. A collision result on a reduced-round function is not automatically a break of those parameters, but it is the kind of evidence that informs them.
+- **AI and quantum are not in the record.** Nothing in the archive is an AI, hardware or quantum hash shortcut. Grover's square-root speed-up would still leave enormous work for a full preimage.
+
+**How to read the next announcement:** name the goal (preimage or collision), the round count, the attack model, whether the cost improved or just the hardware, and whether it was executed or estimated. Those five answers separate real cryptanalytic progress from a bigger cluster and a louder headline.
+
 ## Four traps to avoid
 
 1. **A digest is not a password vault.** Passwords are often guessable. An attacker hashes likely passwords and compares. A unique salt defeats precomputed reuse across accounts, but does not make a weak password high-entropy. Use a purpose-built password-hashing scheme such as Argon2id with appropriate parameters, not a single fast SHA-256 call.
@@ -245,9 +295,13 @@ Checksums such as CRC are excellent for detecting accidental transmission corrup
 
 ## Sources
 
-[9] https://doi.org/10.6028/NIST.FIPS.180-4
-[10] https://doi.org/10.6028/NIST.FIPS.202
-[11] Charles H. Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani, “Strengths and Weaknesses of Quantum Computing,” arXiv:quant-ph/9701001. [arxiv.org/abs/quant-ph/9701001](https://arxiv.org/abs/quant-ph/9701001) — black-box quantum lower bound used for the search-model discussion.
-[12] Christof Zalka, “Grover's quantum searching algorithm is optimal,” arXiv:quant-ph/9711070. [arxiv.org/abs/quant-ph/9711070](https://arxiv.org/abs/quant-ph/9711070) — matching optimality bound for the queries.
+[9] https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+[10] https://csrc.nist.gov/pubs/fips/202/final
+[11] https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
+[12] https://arxiv.org/html/2303.06754v2
 [14] https://www.rfc-editor.org/rfc/rfc6151
 [15] https://shattered.io
+[16] https://eprint.iacr.org/2023/285
+[18] https://eprint.iacr.org/2026/1744
+[19] https://eprint.iacr.org/2025/1531
+[20] https://link.springer.com/chapter/10.1007/978-981-96-0941-3_8
