@@ -1,32 +1,39 @@
 # Grover limits and structural hash cryptanalysis — publication report
 
-Status: content reviewed and committed on `pr/hash-search-limits`; integration
-and live verification are recorded below after publication.
+Status: reviewed, integrated with concurrent `origin/main` work, pushed to
+`origin/main` without force, and verified live on GitHub Pages.
 
 ## What changed
 
-`thoughts/pq-hash-functions.md` keeps all prior material and adds two beginner
-sections after the existing Grover discussion:
+`thoughts/pq-hash-functions.md` preserves all prior and concurrent material.
+Concurrent `origin/main` commit `6a0476a` had already added the beginner sections
+**“Could a future attack beat Grover?”** and **“How structural attacks work”**,
+plus the mixing and practical-confidence material. This change merges that work
+rather than replacing it, then adds the missing precise query-model statement
+and a labelled comparison figure.
 
-1. **What does the square-root bound actually prove?** Defines the black-box
-   oracle, one marked answer among N, bounded error and query complexity. States
-   the bounded-error quantum query complexity as Θ(√N) up to constants, with the
-   Ω(√N) lower bound, Grover's matching upper bound and Zalka's optimality. It
-   separates query count from runtime, notes that k marked answers change the
-   arithmetic, and says explicitly that the result is not a hash-specific proof.
-2. **Structural cryptanalysis: attacks that read the design.** Explains that
-   public round functions, schedules and permutations give attacks outside the
-   black-box model; such attacks do not contradict the generic lower bound.
-   Distinguishes collision from preimage, rejects an implied Shor-style
-   shortcut for full SHA-256/SHA3 while calling that an absence result rather
-   than an impossibility proof, and ties confidence to public scrutiny,
-   reduced-round analysis and security margins.
-
-The trust section now says avalanche/XOR mixing is a sanity check, not a proof,
-and the SHA-3 paragraph says a hidden internal state alone is not a security
-guarantee; capacity and permutation analysis matter. Added a 680×470 labelled
-comparison diagram (`pq-hash-models.svg`, with a 2× PNG for the full-size link)
-and changed the index from fifteen to sixteen diagrams.
+- **Generic Grover optimality:** Case 1 now states that, for one marked answer
+  among N and fixed bounded error, bounded-error quantum query complexity is
+  **Θ(√N)** up to constants. It cites the Ω(√N) lower bound of Bennett,
+  Bernstein, Brassard and Vazirani, Grover's matching upper bound, and Zalka's
+  optimality, with about (π/4)√N queries for near-certain success. It separates
+  oracle-query count from runtime, memory, error correction, circuit depth and
+  parallelism, and notes that k marked answers change the scaling.
+- **Structural cryptanalysis:** the concurrent section explains public-design
+  attacks—differential, meet-in-the-middle, constraint solving and length
+  extension—and why they sit outside the black-box assumptions without
+  contradicting Grover. It keeps collision and preimage distinct, describes
+  MD5/SHA-1 collision breaks, and says no comparable Shor-style inversion
+  shortcut is known for full SHA-256 or SHA-3 while explicitly denying that
+  this is an impossibility proof.
+- **Trust and sponge wording:** the concurrent mixing and confidence sections
+  already say avalanche/XOR is not proof and that scrutiny, reduced rounds and
+  margins carry the confidence. The SHA-3 paragraph adds that a hidden internal
+  state alone is not a security guarantee; capacity, permutation analysis and
+  construction matter.
+- **Figure:** added a 680×470 labelled comparison of generic black-box search
+  and structural cryptanalysis (`pq-hash-models.svg`, with a 2× PNG for the
+  full-size link), and changed the index from fifteen to sixteen diagrams.
 
 ## Sources checked by fetch (17 December 2026)
 
@@ -57,8 +64,9 @@ python3 site/test_model_naming.py     Ran 2 tests: OK
 git diff --check                 no output
 ```
 
-- Built `pq-hash-functions.html` contains both new `<h2>` sections, the new
-  figure and all prior sections.
+- Built `pq-hash-functions.html` contains both explanations: “Could a future
+  attack beat Grover?” with the Θ(√N)/BBBV/Zalka paragraph, and “How structural
+  attacks work”, plus the new figure and all prior/concurrent sections.
 - Headless Chrome at 1280×900: page width 1265/1265, no horizontal overflow;
   new SVG loaded at 1203×832 from 680×470 natural size, no aspect distortion.
 - Headless Chrome at 390×844: page width 390/390; the new figure uses the
@@ -67,9 +75,26 @@ git diff --check                 no output
 - OCR of the rendered desktop and mobile sections confirmed the new prose and
   figure labels; the mobile figure is intentionally horizontally scrollable.
 
-## Commit
+## Integration and live publication
 
-Content commit: `956b49b778fd4111f89b00127253e91541e2d0b6`.
+- Content commit: `956b49b778fd4111f89b00127253e91541e2d0b6`.
+- Concurrent `origin/main` commit `6a0476a` was merged into the feature branch.
+  Its full 137-line addition was preserved; the resolution inserted only the
+  precise query paragraph, the figure and the source additions, and kept its
+  structural/mixing/confidence sections. Merge commit:
+  `e8e4b129d4d2a400f5776e79f757d8191f26764e`.
+- Re-ran the build/asset/index/model tests and `git diff --check` on the merged
+  tree, then fast-forwarded `origin/main` from `6a0476a` to `e8e4b12`; no force
+  push. The feature branch was pushed before the main integration.
+- GitHub Pages showed the new page after about 41 seconds. Live URL:
+  <https://felixfelix-bot.github.io/fips-paid-exit-thoughts/pq-hash-functions.html>
+  returned HTTP 200 and contained both “Could a future attack beat Grover?” and
+  “How structural attacks work”, the Θ(√N) paragraph and the
+  `assets/pq-hash-models.svg` figure.
+- Live SHA-256 of the fetched HTML: `6ea2ba3c4f12d48a235f1c21c31c514d56df41a434f98202a53ee5d7a4c7f96c`.
+- Live `assets/pq-hash-models.svg` (2619 bytes) and `.png` (190845 bytes)
+  returned HTTP 200. Live `index.html` returned HTTP 200 and says “sixteen
+  diagrams”.
 
 ## Earlier report: PQ signature-lifting
 
