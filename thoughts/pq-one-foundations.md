@@ -13,6 +13,8 @@ A balloon broadcasts its position. You want everyone to read it, but you do not 
 
 ## A fingerprint is not a signature
 
+For a closer look inside the algorithms, read the illustrated companion: [Inside a cryptographic hash function](pq-hash-functions.md).
+
 A cryptographic hash turns arbitrary bytes into a fixed-length digest. Anyone can compute it. We want it to be hard to recover an input from its digest (preimage resistance), find another input matching a given one (second-preimage resistance), or find any two different inputs with the same digest (collision resistance). These are different attack games.
 
 ![Three different promises: a public digest, a shared-secret MAC, and a public-key signature.](assets/pq-promises.svg)

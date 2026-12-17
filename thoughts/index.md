@@ -17,7 +17,9 @@ treating them as one.
 
 ## Post-quantum cryptography: a visual learning path
 
-Four beginner lessons, nine diagrams, and experiments tied to the systems we build:
+Four beginner lessons plus a hash-functions companion, twelve diagrams, and experiments tied to the systems we build:
+
+**Companion: [Inside a cryptographic hash function](pq-hash-functions.html)** — SHA-256 and SHA-3 internals, security properties, quantum attacks and common traps. Read alongside lesson one.
 
 1. [What are we trying to keep secret?](pq-one-foundations.html) — hashes, MACs, encryption, elliptic curves and quantum attacks.
 2. [Signatures from hashes, keys from noisy equations](pq-two-signatures.html) — Lamport, Merkle trees, SLH-DSA, ML-KEM and ML-DSA.
