@@ -18,7 +18,7 @@ This explains the research idea, not a feature you can assume Bitcoin nodes acce
 - **Signature:** evidence authorizing a message using secret key material; it does not encrypt the message.
 - **Shor:** a quantum attack that could recover an elliptic-curve private key from its public key.
 - **Private key (scalar):** the integer used to sign; Shor can recover this curve scalar from an exposed public key.
-- **Seed phrase / mnemonic:** words encoding random entropy plus a checksum; usually the human-readable recovery backup.
+- **Seed phrase / mnemonic:** words encoding random entropy; in BIP39 a checksum is appended, and the phrase is usually the human-readable recovery backup.
 - **Seed:** secret starting value for key derivation. In BIP39 it is derived from the mnemonic and an optional passphrase.
 - **BIP32 / BIP39:** widely used Bitcoin standards for hierarchical key derivation and mnemonic seed phrases.
 - **Entropy:** unpredictable randomness measured in bits. Expanding a short seed into a longer value does not create more.
@@ -49,7 +49,7 @@ This explains the research idea, not a feature you can assume Bitcoin nodes acce
 
 The chain is **seed → derivation (path plus hash steps) → private key (a curve scalar) → public key → address/output**:
 
-![A seed generates a signing key and public key; Shor reverses the curve relationship, not automatically the seed derivation.](assets/pq-lift-secret.svg)
+<figure class="wide-scroll"><a class="fig-open" href="assets/pq-lift-secret.png"><img src="assets/pq-lift-secret.svg" alt="A seed generates a signing key and public key; Shor reverses the curve relationship, not automatically the seed derivation."></a><figcaption><span class="hint">Scroll or tap for full size.</span> A seed generates a signing key and public key; Shor reverses the curve relationship, not automatically the seed derivation.</figcaption></figure>
 
 - **Owner:** knows the seed and the required derivation information.
 - **Quantum attacker:** may recover the individual signing key (curve scalar) from the exposed public key.
@@ -103,7 +103,7 @@ That choice can make proving less expensive, but discloses sensitive material. *
 
 - **Predicate:** without a usable check, a quantum search has no target to recognize. Wallet type, path, passphrase rule and output script can all affect it.
 - **Entropy:** a uniformly random 128-bit seed gives about 2^128 classical guesses but roughly 2^64 Grover queries; 256 bits gives about 2^128 quantum queries. These are idealized query counts, not wall-clock attack times.
-- **Checksum:** a mnemonic checksum detects some transcription errors; it does not add secret entropy. A weak human passphrase may be easier to guess than the mnemonic.
+- **BIP39 checksum:** the mnemonic checksum detects some transcription errors; it does not add secret entropy.[15] A weak human passphrase may be easier to guess than the mnemonic.
 - **Derivation:** the candidate must be run through the exact derivation. If the path or wallet metadata is unknown, the attacker may have to search those possibilities too.
 
 ![A candidate seed must be derived and checked against the target UTXO; entropy sets the size of the search space.](assets/pq-lift-search.svg)
@@ -142,7 +142,7 @@ These are eligibility categories, not an exhaustive audit of Bitcoin script type
 A recovery rule cannot say only “a seed that reaches this key.” It must define the allowed derivation path and output type: network/coin type, account, change and address index, plus the script or address format.[14] Missing or ambiguous metadata can make a valid proof impossible to check, or let it authorize the wrong output.
 
 - **Hardened steps** require private parent material and stop an xpub from generating that branch. They can limit what an attacker derives from a leaked xpub, but they do not make a leaked seed or private parent key safe.
-- **Non-hardened steps** allow child public keys to be derived from an xpub. If one child private key later leaks, the parent private key and sibling keys can also be recovered.
+- **Non-hardened steps** allow child public keys to be derived from an xpub. If one non-hardened child private key later leaks, someone who also has the parent xpub can recover the parent private key and thereby sibling keys. The child key alone does not expose the parent; the xpub is the extra ingredient.
 - **Imported keys** may have no seed, path or derivation history at all. A seed phrase elsewhere in the wallet does not supply a witness for them.
 
 ### Before theft, during migration, after theft
@@ -155,7 +155,7 @@ A recovery rule cannot say only “a seed that reaches this key.” It must defi
 
 ## What this does not do
 
-![A recovery proof needs network recognition: unspent coins and already-spent coins are different cases.](assets/pq-lift-rules.svg)
+<figure class="wide-scroll"><a class="fig-open" href="assets/pq-lift-rules.png"><img src="assets/pq-lift-rules.svg" alt="A recovery proof needs network recognition: unspent coins and already-spent coins are different cases."></a><figcaption><span class="hint">Scroll or tap for full size.</span> A recovery proof needs network recognition: unspent coins and already-spent coins are different cases.</figcaption></figure>
 
 - **Not a repair for bare ECC.** If the only secret is the curve scalar that Shor recovers, the attacker knows the same secret as the owner. There is no surviving seed witness to assume into existence.
 - **Not an automatic consensus upgrade.** Keeping the same public key or address does not mean keeping the same verification rules. The network must accept the new proof and close any vulnerable alternative spending route.
@@ -216,10 +216,12 @@ Related: [paper backup length](pq-two-signatures.md#does-my-paper-backup-need-to
 
 ## Sources
 
-[12] Or Sattath and Shai Wyborski, “Protecting Quantum Procrastinators with Signature Lifting: A Case Study in Cryptocurrencies,” Cryptology ePrint Archive, paper 2023/362 (revised 23 July 2024). https://eprint.iacr.org/2023/362 — research preprint; also arXiv:2303.06754.
+[12] Or Sattath and Shai Wyborski, “Protecting Quantum Procrastinators with Signature Lifting: A Case Study in Cryptocurrencies,” Cryptology ePrint Archive, paper 2023/362 (revised 23 July 2024). [eprint.iacr.org/2023/362](https://eprint.iacr.org/2023/362) — research preprint; also [arXiv:2303.06754](https://arxiv.org/abs/2303.06754).
 
-[13] Vincenzo Botta, Michal Pospieszalski, Emanuele Ragnoli and Justus Ranvier, “ZKPoSP: Post-Quantum Zero-Knowledge Proofs for Hierarchical Deterministic Wallets,” Cryptology ePrint Archive, paper 2026/1508 (last revised 7 December 2026). https://eprint.iacr.org/2026/1508 — research preprint reporting a prototype; not a deployed Bitcoin rule.
+[13] Vincenzo Botta, Michal Pospieszalski, Emanuele Ragnoli and Justus Ranvier, “ZKPoSP: Post-Quantum Zero-Knowledge Proofs for Hierarchical Deterministic Wallets,” Cryptology ePrint Archive, paper 2026/1508 (last revised 7 December 2026). [eprint.iacr.org/2026/1508](https://eprint.iacr.org/2026/1508) — research preprint reporting a prototype; not a deployed Bitcoin rule.
 
-[14] Bitcoin BIP32, “Hierarchical Deterministic Wallets.” https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki — deployed wallet derivation standard used for the path and exposure discussion.
+[14] Bitcoin BIP32, “Hierarchical Deterministic Wallets.” [BIP32 specification](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) — deployed wallet derivation standard used for the path and exposure discussion.
 
-Both ePrint papers were read from their public landing pages on 17 December 2026. Their claims are the authors'; this article does not independently verify the proofs or implementations.
+[15] Bitcoin BIP39, “Mnemonic code for generating deterministic keys.” [BIP39 specification](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) — mnemonic entropy and checksum definition used above.
+
+The two ePrint papers were read from their public landing pages, and the BIP32/BIP39 specifications from their public repositories, on 17 December 2026. The papers' claims are the authors'; this article does not independently verify the proofs or implementations.
