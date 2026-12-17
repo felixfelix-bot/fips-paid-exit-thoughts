@@ -80,11 +80,56 @@ For an ideal 256-bit hash with a suitable search domain, this gives the familiar
 
 **Scaling:** adding two independent random secret bits doubles Grover's approximate query requirement, since √(2^(n+2)) = 2 × √(2^n). Larger quantum computers do not automatically change this law. More parallel processors, faster checking circuits and better error correction change practical resources, not the basic single-target exponent. See the [Shor-versus-Grover comparison](pq-one-foundations.md#shor-versus-grover-two-different-attacks).
 
+## Mixing bits is not the same as proving security
+
+**XOR (exclusive OR)** combines two bits: equal bits give 0; different bits give 1. For example, `1010 XOR 1100 = 0110`. XOR alone is reversible if one operand is known: XOR the result with that operand to recover the other. It is not a magic one-way operation.
+
+Other building blocks include:
+
+- **Rotation:** move bits along a fixed-width word, wrapping the end back to the beginning.
+- **AND:** output 1 only where both input bits are 1.
+- **NOT:** flip each bit.
+- **Fixed-width addition:** add numbers and discard overflow. Carries connect neighboring bit positions.
+
+SHA-256 combines these kinds of operations repeatedly, rather than relying on any one of them to be secure.[9] Their interactions spread the influence of input bits and resist simple algebraic shortcuts. Nevertheless, a scrambled-looking output or a successful avalanche test does not prove resistance to a determined attacker.
+
+**What makes a hash cryptographic is its intended resistance to deliberate preimage, second-preimage and collision attacks**, supported by analysis of the precise construction. Its recipe is public. A checksum that handles accidental corruption well may still be easy to manipulate deliberately.
+
 ## Why do we trust these functions?
 
 We do not have a general mathematical proof that SHA-256 or SHA-3 has no unexpectedly efficient attack. Confidence comes from a precise public design, extensive cryptanalysis, understood generic attacks, analysis of reduced-round variants and a security margin between attacked variants and the full construction. Standardization records the algorithm; it is not a promise of eternal invulnerability.
 
 A **random oracle** is an idealized model: every new input gets an independent random output, and repeated inputs get the same answer. Security proofs sometimes reason in that model. A deployed hash is a compact deterministic algorithm, not a literal table of independent random answers. The proof's model and the real function must not be conflated.
+
+## Could a future attack beat Grover?
+
+**For generic black-box search, there is a lower bound. For a particular real hash, there is no blanket guarantee.** These are two different claims.
+
+### Case 1: the attacker treats the function as a sealed box
+
+- The attacker can evaluate candidates, including through quantum queries.
+- It cannot exploit the internal design.
+- There are N possible candidates and one marked answer.
+- The goal is to find that answer with a fixed, substantial probability of success.
+
+In this unstructured-search model, algorithms need on the order of √N queries in the worst case. Grover achieves that scaling. This is a mathematical limit on **generic query complexity**—the number of times the checking function is used—not a lower bound on every conceivable attack against SHA-256.
+
+### Case 2: the attacker exploits the actual construction
+
+A real hash is not an unknowable sealed box. Its round operations and constants are public. A new discovery might exploit relationships among them to solve a problem more cheaply than generic search.
+
+That would not contradict Grover's optimality: the attacker would be using structure excluded from the black-box model. Shor's attack on elliptic-curve cryptography is an example of why structural attacks matter, although it is not an attack on SHA-256 or SHA-3.
+
+**No comparable Shor-style inversion shortcut is known for full SHA-256 or SHA-3. We cannot prove that none will ever be discovered.** Nor does the single-answer search bound settle collision finding, which asks a different question.
+
+### What confidence means in practice
+
+- **Cryptanalysis:** researchers actively look for shortcuts, rather than merely checking that outputs look random.
+- **Reduced-round analysis:** attacks on weakened versions help assess the margin in the full algorithm. A reduced-round result is not automatically a break of the full hash.
+- **Public scrutiny:** independent examination makes hidden weaknesses harder to overlook, but cannot guarantee their absence.
+- **Algorithm replacement:** protocols should support a carefully authenticated transition if their assumptions fail. Allowing an attacker to select a weaker algorithm is not safe flexibility.
+
+**Takeaway:** Grover describes the limits of generic searching. Cryptanalysis asks whether the real design lets an attacker avoid generic searching altogether. Established hashes are trusted because of accumulated evidence, not because mixing operations or Grover's theorem prove them unbreakable.
 
 ## Four traps to avoid
 
