@@ -29,9 +29,10 @@ This explains the research idea, not a feature you can assume Bitcoin nodes acce
 1. [The secret that Shor does not automatically recover](#the-surviving-secret)
 2. [What lifting changes](#what-lifting-changes)
 3. [Two different routes](#two-routes-not-one)
-4. [What is not possible](#what-this-does-not-do)
-5. [Research and open questions](#research-and-open-questions)
-6. [A useful learning experiment](#a-useful-learning-experiment)
+4. [Bitcoin: seed holder versus attacker](#bitcoin-example-the-seed-holder-versus-the-quantum-attacker)
+5. [What is not possible](#what-this-does-not-do)
+6. [Research and open questions](#research-and-open-questions)
+7. [A useful learning experiment](#a-useful-learning-experiment)
 
 ## The surviving secret
 
@@ -82,6 +83,41 @@ Seed lifting uses a one-way step in the derivation of wallet keys. It can apply 
 In Definition 3 of the original paper's v2, the lifted signature includes a proof, the master-secret value `msk`, and the derivation path. The verifier checks the derivation from that master value openly, while the proof protects an earlier preimage in the key-derivation process.[12]
 
 That choice can make proving less expensive, but discloses sensitive material. **Do not export a live master secret to try this.** Protecting the original seed is not the same as protecting every descendant classical signing key. A construction's transition assumptions and exposure consequences must be examined together.
+
+## Bitcoin example: the seed holder versus the quantum attacker
+
+**The use case:** you still control the recovery material for a Bitcoin wallet, but a sufficiently capable quantum attacker has recovered one exposed elliptic-curve private key. Can Bitcoin distinguish you?
+
+- **Under an ordinary signature-only spending condition:** no. Both of you can create an accepted signature with that private key.
+- **Under a suitably designed seed-lifting recovery rule:** potentially. You may know an earlier derivation secret that the attacker cannot recover from the leaf private key.
+- **With no rule change:** possessing that extra secret does not give you an extra spending right that nodes recognize.
+
+A conceptual full-derivation proof would say:
+
+> I know hidden seed material and an allowed derivation path that produce the key controlling this specific UTXO. I authorize this exact transaction, including its destination and amounts.
+
+This statement must match the actual output's spending conditions, not merely a displayed address. For outputs involving scripts, multiple keys or key tweaks, the proof must also establish the relevant connection to the output. A simple single-key sketch does not cover every Bitcoin output type.
+
+**What stays private in this conceptual version:** the seed and other witness material. **What becomes public:** the UTXO being spent, the authorized transaction and the proof. A transaction-bound proof cannot simply be copied and redirected to an attacker's address. Broadcasting the same authorized transaction is not the same as stealing its outputs.
+
+This full-derivation sketch explains the owner's extra knowledge; it is **not the exact original seed-lifting construction**. As explained above, that construction reveals a master-secret intermediate and proves knowledge of an earlier preimage.[12] Different constructions trade proof cost against disclosure. Do not treat them as equivalent wallet recovery procedures.
+
+### Which Bitcoin coins could qualify?
+
+- **Exposed public key, qualifying seed derivation:** the seed route may retain a protected witness even after Shor recovers the leaf key. This is the case motivating your question.
+- **Public-key hash, key still unknown to the attacker:** hidden-public-key lifting is a different possible route. Address reuse or prior disclosures can remove this advantage.
+- **Standalone imported private key with no qualifying earlier secret:** seed lifting cannot manufacture a seed history. Knowing only the same private key the attacker recovered gives no extra distinction.
+- **Multisignature or more complex scripts:** recovery must preserve the intended authorization policy. One participant proving their seed is not automatically permission to bypass the other participants.
+
+These are eligibility categories, not an exhaustive audit of Bitcoin script types or deployed wallets.
+
+### Before theft, during migration, after theft
+
+1. **Before old signatures become breakable:** move funds under an available, agreed PQ spending mechanism or establish an accepted recovery commitment. This is the cleaner migration window; do not assume such a mechanism exists merely because a research paper describes one.
+2. **After the break, with the UTXO still unspent:** a consensus-adopted recovery rule might require a qualifying lifted proof. It must also disable or restrict the old vulnerable spending route for those coins; otherwise the attacker simply uses that route first.
+3. **After a confirmed attacker spend:** the original UTXO is consumed. Proving knowledge of its seed does not recreate it or give you the private key for the attacker's new output. Restitution, rollback or exceptional reassignment would require separate network policy, with consequences for subsequent recipients and transaction history.
+
+**Bitcoin-specific bottom line:** lifting can potentially distinguish knowledge of surviving derivation material from knowledge of a recovered curve key. It does not prove legal ownership, protect a stolen seed, or override Bitcoin's ledger and validation rules. Adoption requires a fully specified consensus proposal and agreement; this article does not claim an activated Bitcoin recovery feature.
 
 ## What this does not do
 
