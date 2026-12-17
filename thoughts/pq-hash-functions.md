@@ -11,6 +11,16 @@ Read this alongside [lesson one](pq-one-foundations.md), before [hash-based sign
 
 SHA-256 produces 256 bits, often written as 64 hexadecimal characters. SHA3-256 also produces 256 bits but uses a different internal design and normally gives a different answer. SHA-256 belongs to SHA-2, not SHA-3.[9][10]
 
+## Quick navigation
+
+- [SHA-256 internals](#inside-sha-256-a-chain-of-compression-steps)
+- [SHA-3 internals](#sha-3-absorb-permute-squeeze)
+- [The three attack goals](#three-different-ways-to-attack-a-hash)
+- [Could an attack beat Grover?](#could-a-future-attack-beat-grover)
+- [How structural attacks work](#how-structural-attacks-work)
+- [Which hashes resist them—and why?](#which-hashes-resist-these-attacks)
+- [How to read an attack announcement](#reading-a-new-attack-announcement)
+
 ## Watch one byte change
 
 These SHA-256 results were computed for the literal UTF-8 strings below, without a trailing newline:
@@ -131,6 +141,86 @@ That would not contradict Grover's optimality: the attacker would be using struc
 
 **Takeaway:** Grover describes the limits of generic searching. Cryptanalysis asks whether the real design lets an attacker avoid generic searching altogether. Established hashes are trusted because of accumulated evidence, not because mixing operations or Grover's theorem prove them unbreakable.
 
+## How structural attacks work
+
+A **structural attack** uses relationships inside an algorithm to avoid some of the work required by blind guessing. There is no single structural attack: different techniques target different security properties.
+
+### Differential attacks: steer two computations toward a meeting
+
+Imagine hashing two carefully related messages side by side:
+
+```text
+Message A → state A1 → state A2 → ... → digest D
+Message B → state B1 → state B2 → ... → digest D
+             ↑           ↑
+       track differences; arrange cancellations
+```
+
+A **state** is the algorithm's working memory. A **difference** might mean an XOR difference or a subtraction between corresponding words. The attacker searches for a useful sequence of differences through the rounds, often called a differential path.
+
+- Choose how two message blocks differ.
+- Identify conditions under which those differences propagate predictably.
+- Adjust message words to satisfy some conditions deliberately.
+- Search for the remaining conditions until the differences cancel at the output.
+
+This can turn a collision search into something cheaper than finding two random matching digests. It is not necessarily a way to invert a particular digest. Practical MD5 and SHA-1 collision attacks illustrate why that distinction matters.[14][15]
+
+### Meet-in-the-middle: replace one huge search with matching partial searches
+
+If the construction permits a suitable split, compute partial internal states from one side and partial states from the other, then seek a match. Store intermediate results so work can be reused rather than repeated for every combination.
+
+The difficult part is finding enough independent choices on the two sides. Real hash message schedules connect rounds together, frustrating simple splits. Hash preimage research uses sophisticated variants, often on reduced-round constructions. A backwards calculation may cover only some internal words—not invert the entire hash. Memory cost and the exact freedom allowed to the attacker are part of the result.
+
+### Constraint solving: turn the rounds into equations
+
+A **SAT solver** searches for bit assignments satisfying logical constraints. Researchers can encode additions, XORs and other round operations, then ask for inputs producing a target or a collision.
+
+The solver exploits consequences of the equations instead of blindly trying every complete message. But encoding SHA-256 does not make full SHA-256 easy to solve. More rounds, nonlinear dependencies and carry conditions can make the search explode. Solver performance on a simplified version is not a full-hash break.
+
+### Length extension: a structural property, not a preimage break
+
+SHA-256's digest exposes its final chaining state. Given the digest and original message length, an attacker can continue the computation to obtain a digest for the original message followed by padding and extra data, without knowing the original message.
+
+This endangers a naive authentication scheme such as `H(secret || message)`. It does **not** recover the secret, invert the original digest or demonstrate a collision. HMAC is designed differently; use it rather than inventing a prefix-keyed hash. SHA-3's sponge does not expose its entire state in the digest and does not have this classic length-extension behavior.
+
+## Which hashes resist these attacks?
+
+**No hash is certified resistant to every possible structural attack forever.** The useful classification is by algorithm, attack goal and known practical results—not “has structure” versus “has none.” All real algorithms have structure.
+
+- **MD5: broken for collision resistance.** Deliberately constructed different inputs can share a digest. It should not be used where collision resistance is required, such as new digital-signature designs. This does not mean every arbitrary MD5 digest can be instantly inverted, or that collision attacks automatically forge HMAC-MD5. New designs should use modern alternatives.[14]
+- **SHA-1: broken for collision resistance.** The SHAttered demonstration produced two different PDF files with the same full SHA-1 digest. This is a real collision, not merely fewer rounds or fewer output bits. Do not select SHA-1 for new collision-resistant applications.[15]
+- **SHA-256 and SHA-512 (SHA-2): no practical full-function collision or preimage break is known in the assessment used here.** Their full-round mixing and message schedules have resisted attacks that succeed on weaker constructions or simplified variants. That is accumulated evidence, not proof of immunity. SHA-256 and SHA-512 still have length-extension behavior, so the surrounding construction matters.[9]
+- **SHA3-256 and SHA3-512 (SHA-3): no practical full-function collision or preimage break is known in the assessment used here.** Their sponge construction and different permutation provide a distinct design from SHA-2. The capacity part of the state is not directly exposed; linear mixing spreads differences and a nonlinear step complicates their propagation. These features support security analysis, but none alone proves the real permutation has no shortcut.[10]
+
+The SHA-2/SHA-3 statements are a qualitative summary, not an exhaustive leaderboard of every theoretical improvement. Output length, attack resources and the exact construction remain relevant. Choosing SHA3-256 instead of SHA-256 also does not remove generic quantum preimage or collision attacks.
+
+### Why do stronger designs resist known techniques?
+
+- **Diffusion:** spread changes across many internal bits, making local manipulations affect more conditions.
+- **Nonlinearity:** avoid relations that collapse into simple linear equations. In SHA-2, carries and Boolean functions matter; SHA-3 has its own nonlinear layer.
+- **Round count and scheduling:** leave less freedom to satisfy all the attack's conditions simultaneously.
+- **Construction analysis:** examine what the chaining or sponge design guarantees under assumptions about its internal components.
+- **Cryptanalytic scrutiny:** test whether the actual components meet those assumptions closely enough.
+
+None is a standalone guarantee. MD5 and SHA-1 also mixed bits and had many rounds. Later research found paths through their particular designs that generic-search estimates did not capture.
+
+## Reading a new attack announcement
+
+Before interpreting “two more bits” or “a faster attack,” ask:
+
+1. Is it a **preimage**, **collision**, or **partial digest match**?
+2. Does it attack **all rounds**, or a reduced-round version?
+3. Are the **normal initial state and padding** fixed, or can the attacker choose them?
+4. Did the **operation count improve**, or did the researchers use faster hardware and more energy?
+5. How much **memory and parallelism** are required?
+6. Was it **executed**, or is it an estimated complexity supported by smaller experiments?
+
+A fixed-prefix search gaining two bits at four times the hashing work is expected brute-force scaling. A differential shortcut reducing comparable work is cryptanalysis. An attack can combine both.
+
+**AI could accelerate the search for differential paths, solver strategies and structural insights.** That is a plausible research risk, not evidence that AI has broken full SHA-256. Every claimed shortcut still needs a precise target, a defensible analysis and reproducible evidence. Grover's black-box bound does not prohibit a genuine structural discovery.
+
+**Mitigation:** if the problem is generic guessing, choose appropriate security parameters. If a substantial structural weakness is found, more seed entropy may not fix it: migrate to an appropriate alternative algorithm or construction through an authenticated, downgrade-resistant upgrade. For PQ schemes, assess the exact hash property used; a collision break does not automatically imply a break of every signature, MAC or key derivation using that hash.
+
 ## Four traps to avoid
 
 1. **A digest is not a password vault.** Passwords are often guessable. An attacker hashes likely passwords and compares. A unique salt defeats precomputed reuse across accounts, but does not make a weak password high-entropy. Use a purpose-built password-hashing scheme such as Argon2id with appropriate parameters, not a single fast SHA-256 call.
@@ -153,3 +243,5 @@ Checksums such as CRC are excellent for detecting accidental transmission corrup
 
 [9] https://csrc.nist.gov/pubs/fips/180-4/upd1/final
 [10] https://csrc.nist.gov/pubs/fips/202/final
+[14] https://www.rfc-editor.org/rfc/rfc6151
+[15] https://shattered.io
