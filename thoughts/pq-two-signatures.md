@@ -51,6 +51,32 @@ This is an intuition, not proof that any noisy equation is secure. Module struct
 
 ML-DSA-44 signatures are 2,420 bytes, with a 1,312-byte public key.[2] These are standardized sizes, not a measured ESP32 implementation footprint. Stack, heap, code, buffers and wireless tasks must be measured separately.
 
+## Does my paper backup need to get longer?
+
+**Not necessarily. A recovery seed is not the same thing as an expanded private key.** A suitably designed wallet can regenerate larger operational keys from compact random starting material:
+
+```text
+PAPER BACKUP                    WALLET / DEVICE
+Random recovery seed   →   specified derivation + key generation
+                                  ↓                 ↓
+                             private key       public key
+                             keep secret       distribute
+```
+
+A kilobyte-sized private key does not necessarily require a kilobyte-sized paper backup. Conversely, expanding a short seed into thousands of bytes does not create entropy: an attacker can search the original seed space. Deterministic recovery must be deliberately supported; algorithm, parameter set, derivation version and key indices must also be recoverable. This is not a claim that existing Cashu wallets already implement PQ seed recovery.
+
+For an idealized search of a uniformly random seed, **128 bits** gives roughly 2^128 classical work but 2^64 quantum queries using Grover. **256 bits** gives roughly 2^256 classical work or 2^128 quantum queries. These are generic query/work estimates, not practical quantum runtimes or a security proof for an entire wallet. Efficient verification of guesses and the cost of each trial matter.
+
+Thus, if you already record **256 bits of random entropy**, a design targeting roughly 128-bit post-quantum resistance to seed search need not automatically lengthen that backup. If your starting point is 128 bits, increasing to 256 bits preserves that approximate search-security target. Higher security targets need their own analysis; a 256-bit seed does not guarantee every PQ algorithm's highest claimed level.
+
+For **BIP39 specifically**, 12 words encode 128 entropy bits plus a checksum; 24 words encode 256 entropy bits plus a checksum. The checksum detects some mistakes but adds no secret entropy. BIP39 then derives a 512-bit seed using the mnemonic and an optional passphrase; that longer output does not manufacture entropy absent from the inputs.[11] A human-chosen sentence is not equivalent to randomly generated words. A passphrase may add protection if strong, but must also be backed up or remembered correctly.
+
+**A longer seed does not fix a classical algorithm.** Shor attacks the public/private-key relationship of elliptic-curve cryptography, bypassing brute-force seed search. We need both a suitable PQ algorithm and sufficient entropy. A proposed ESP32 wallet could use a 256-bit master recovery seed with properly specified, domain-separated derivations, but it should use vetted recovery/key-generation procedures rather than an improvised hash expansion.
+
+**Stateful-signature exception:** restoring an LMS/XMSS seed without safely tracking already-used one-time keys can reuse a signing key. A paper seed alone is not a sufficient recovery design for that signer.[4] Nor does recovering signing keys automatically recover ecash balances: tokens, counters and other protocol state may require separate recovery mechanisms.
+
+**Short answer:** the backup can stay compact even when PQ keys grow. What matters is its random entropy, the chosen algorithm, and everything recovery must preserve—not the printed byte length of the expanded key.
+
 ## Which should we choose?
 
 Hash-based signatures offer a different assumption base from lattices, but often higher bandwidth and signing costs. Lattice signatures offer a practical size/speed trade-off; their assumptions are not the same as those of hashes. Neither is a blanket winner for all applications. A firmware signing server and a solar-powered balloon do very different amounts of signing.
@@ -65,3 +91,4 @@ A hybrid signature policy can require both a classical and a PQ signature on the
 [2] https://csrc.nist.gov/pubs/fips/204/final
 [3] https://csrc.nist.gov/pubs/fips/205/final
 [4] https://www.rfc-editor.org/rfc/rfc8554
+[11] https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
