@@ -7,7 +7,7 @@ date: 2026-12-17
 
 # A learning lab for balloons, TollGate and ESP32
 
-[Start at lesson one](pq-one-foundations.md), or review [blind issuance](pq-three-blind-coins.md). New companion: [Cashu cryptography from zero: decoding the notation](pq-cashu-cryptography.md). These are proposed experiments, not new deployed features. The goal is to learn while answering questions our projects actually face. We have not selected an ESP32 model; original Xtensa devices, S3 and RISC-V variants are not interchangeable benchmark targets.
+[Start at lesson one](pq-one-foundations.md), or review [blind issuance](pq-three-blind-coins.md). New companions: [Cashu cryptography from zero: decoding the notation](pq-cashu-cryptography.md) and [blind post-quantum signatures](pq-blind-signatures.md). These are proposed experiments, not new deployed features. The goal is to learn while answering questions our projects actually face. We have not selected an ESP32 model; original Xtensa devices, S3 and RISC-V variants are not interchangeable benchmark targets.
 
 ## Project 1: a signed balloon packet you can attack
 

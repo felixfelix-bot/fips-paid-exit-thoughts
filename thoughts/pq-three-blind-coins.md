@@ -64,7 +64,7 @@ Lattice rejection sampling makes naive blinding risky: an arbitrary shift change
 
 **Cost boundaries:** separate withdrawal traffic, final coin size, proof generation, verification, key size and peak RAM. A large issuance transcript need not reside entirely in RAM, and it need not be the transmitted coin. Streaming must still be demonstrated. No ESP32 blind-wallet feasibility result is claimed here.
 
-**Exercise:** draw what the mint records at withdrawal and redemption. Circle any identical value. Is it a deliberate double-spend identifier or an accidental withdrawal link? Next: [projects worth building](pq-four-projects.md). New companion: [Cashu cryptography from zero: decoding the notation](pq-cashu-cryptography.md).
+**Exercise:** draw what the mint records at withdrawal and redemption. Circle any identical value. Is it a deliberate double-spend identifier or an accidental withdrawal link? Next: [projects worth building](pq-four-projects.md). New companions: [Cashu cryptography from zero: decoding the notation](pq-cashu-cryptography.md) and [blind post-quantum signatures](pq-blind-signatures.md).
 
 ## Sources
 

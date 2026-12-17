@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="710" viewBox="0 0 640 710">
+<rect width="640" height="710" fill="#3b0764"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="24" y="40" font-size="24" fill="#fbbf24">Generic blind PQ signature pattern</text>
+<text x="24" y="66" font-size="18" fill="#93c5fd">Fischlin-style: commit, ordinary signature, NIZK proof</text>
+<rect x="24" y="86" width="592" height="98" rx="12" fill="#4c1d95" stroke="#86efac" stroke-width="2"/>
+<text x="42" y="114" font-size="18" fill="#86efac">1 · COMMIT · wallet</text>
+<text x="42" y="143" font-size="20" fill="#ffffff">Seal the coin secret in a commitment.</text>
+<text x="42" y="169" font-size="20" fill="#ffffff">Mint sees only a random-looking value.</text>
+<path d="M320 184 v11 m-6 6 l6 6 6 -6" stroke="#f7931a" stroke-width="2" fill="none"/>
+<rect x="24" y="204" width="592" height="98" rx="12" fill="#4c1d95" stroke="#fbbf24" stroke-width="2"/>
+<text x="42" y="232" font-size="18" fill="#fbbf24">2 · SIGN · mint</text>
+<text x="42" y="261" font-size="20" fill="#ffffff">Ordinary PQ signature on the commitment</text>
+<text x="42" y="287" font-size="20" fill="#ffffff">or on a signing target derived from it.</text>
+<path d="M320 302 v11 m-6 6 l6 6 6 -6" stroke="#f7931a" stroke-width="2" fill="none"/>
+<rect x="24" y="322" width="592" height="98" rx="12" fill="#4c1d95" stroke="#93c5fd" stroke-width="2"/>
+<text x="42" y="350" font-size="18" fill="#93c5fd">3 · KEEP HIDDEN · wallet</text>
+<text x="42" y="379" font-size="20" fill="#ffffff">Wallet keeps opening + signature secret.</text>
+<text x="42" y="405" font-size="20" fill="#ffffff">There is no group-algebra mask to subtract.</text>
+<path d="M320 420 v11 m-6 6 l6 6 6 -6" stroke="#f7931a" stroke-width="2" fill="none"/>
+<rect x="24" y="440" width="592" height="114" rx="12" fill="#4c1d95" stroke="#86efac" stroke-width="2"/>
+<text x="42" y="468" font-size="18" fill="#86efac">4 · PROVE AND SPEND · NIZK</text>
+<text x="42" y="497" font-size="20" fill="#ffffff">Prove a valid signature exists on a committed</text>
+<text x="42" y="523" font-size="20" fill="#ffffff">coin, bound to a spend identifier.</text>
+<text x="42" y="549" font-size="20" fill="#ffffff">Mint verifies and records that identifier.</text>
+<path d="M320 554 v11 m-6 6 l6 6 6 -6" stroke="#f7931a" stroke-width="2" fill="none"/>
+<rect x="24" y="574" width="592" height="116" rx="12" fill="#4c1d95" stroke="#fda4af" stroke-width="2"/>
+<text x="42" y="602" font-size="18" fill="#fda4af">5 · CAUTION</text>
+<text x="42" y="631" font-size="20" fill="#ffffff">Sizes and assumptions differ by family.</text>
+<text x="42" y="657" font-size="20" fill="#ffffff">No QROM theorem is assumed here; nothing</text>
+<text x="42" y="683" font-size="20" fill="#ffffff">on this page is audited or deployed.</text>
+</g></svg>

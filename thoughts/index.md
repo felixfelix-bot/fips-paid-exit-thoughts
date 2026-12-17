@@ -17,7 +17,7 @@ treating them as one.
 
 ## Post-quantum cryptography: a visual learning path
 
-Five beginner lessons plus companions on hashes and signature lifting, eighteen diagrams, and experiments tied to the systems we build:
+Six beginner lessons plus companions on hashes and signature lifting, nineteen diagrams, and experiments tied to the systems we build:
 
 **Research companion: [Signature lifting: can a seed outlive a broken signing key?](pq-signature-lifting.html)** — surviving secrets, recovery limits and open migration research.
 
@@ -30,6 +30,7 @@ Five beginner lessons plus companions on hashes and signature lifting, eighteen 
 3. [How can a mint sign something it cannot recognize?](pq-three-blind-coins.html) — versioned Cashu constructions, blindness and PQ options.
 4. [A learning lab for balloons, TollGate and ESP32](pq-four-projects.html) — proposed experiments, budgets and acceptance criteria.
 5. [Cashu cryptography from zero: decoding the notation](pq-cashu-cryptography.html) — groups, scalars, generators, blinding, pairings and field names in reading order.
+6. [Blind post-quantum signatures: no subtraction trick](pq-blind-signatures.html) — the commit/sign/prove pattern, concurrency, QROM caveats and four published families.
 
 ## The notes
 
