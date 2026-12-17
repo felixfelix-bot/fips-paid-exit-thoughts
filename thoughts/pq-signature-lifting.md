@@ -11,14 +11,24 @@ date: 2026-12-17
 
 This explains the research idea, not a feature you can assume Bitcoin nodes accept. Start with [the vocabulary-first introduction](pq-one-foundations.md) if Shor, signatures or public keys are unfamiliar.
 
+**Status:** the two papers discussed below are Cryptology ePrint Archive preprints; the newer one reports a prototype implementation. Neither changes Bitcoin's consensus rules, and no seed-lifting recovery feature is deployed in Bitcoin.
+
 ## Vocabulary first
 
 - **Signature:** evidence authorizing a message using secret key material; it does not encrypt the message.
 - **Shor:** a quantum attack that could recover an elliptic-curve private key from its public key.
-- **Seed:** secret starting material from which a wallet generates keys.
+- **Private key (scalar):** the integer used to sign; Shor can recover this curve scalar from an exposed public key.
+- **Seed phrase / mnemonic:** words encoding random entropy; in BIP39 a checksum is appended, and the phrase is usually the human-readable recovery backup.
+- **Seed:** secret starting value for key derivation. In BIP39 it is derived from the mnemonic and an optional passphrase.
+- **BIP32 / BIP39:** widely used Bitcoin standards for hierarchical key derivation and mnemonic seed phrases.
+- **Entropy:** unpredictable randomness measured in bits. Expanding a short seed into a longer value does not create more.
 - **HD wallet:** a hierarchical deterministic wallet; a tree of keys reproducibly generated from starting secrets.
 - **Derivation path:** the sequence selecting one key in that tree.
+- **Hardened derivation:** derivation that uses private parent material, so a public parent key alone cannot derive the child.
+- **Extended public key (xpub):** a public key plus a chain code from which non-hardened child public keys can be derived.
 - **One-way function:** easy to compute forward, believed hard to reverse. Here we need hardness against quantum attackers too.
+- **Grover:** a quantum search method that can reduce an unstructured N-candidate search to about √N checks, given a way to test each candidate.
+- **ML-DSA:** a standardized post-quantum signature scheme.
 - **Witness:** the secret information that makes a proof's claim true.
 - **Zero-knowledge proof:** demonstrates a claim about a hidden witness without revealing that witness.
 - **UTXO:** an unspent transaction output—a particular coin with spending conditions.
@@ -29,26 +39,29 @@ This explains the research idea, not a feature you can assume Bitcoin nodes acce
 1. [The secret that Shor does not automatically recover](#the-surviving-secret)
 2. [What lifting changes](#what-lifting-changes)
 3. [Two different routes](#two-routes-not-one)
-4. [Bitcoin: seed holder versus attacker](#bitcoin-example-the-seed-holder-versus-the-quantum-attacker)
-5. [What is not possible](#what-this-does-not-do)
-6. [Research and open questions](#research-and-open-questions)
-7. [A useful learning experiment](#a-useful-learning-experiment)
+4. [Why an attacker cannot simply search the seed](#why-an-attacker-cannot-simply-search-the-seed)
+5. [Bitcoin: seed holder versus attacker](#bitcoin-example-the-seed-holder-versus-the-quantum-attacker)
+6. [What is not possible](#what-this-does-not-do)
+7. [Research and open questions](#research-and-open-questions)
+8. [A useful learning experiment](#a-useful-learning-experiment)
 
 ## The surviving secret
 
-A typical seed-derived key follows this route:
+The chain is **seed → derivation (path plus hash steps) → private key (a curve scalar) → public key → address/output**:
 
-![A seed generates a signing key and public key; Shor reverses the curve relationship, not automatically the seed derivation.](assets/pq-lift-secret.svg)
+<figure class="wide-scroll"><a class="fig-open" href="assets/pq-lift-secret.png"><img src="assets/pq-lift-secret.svg" alt="A seed generates a signing key and public key; Shor reverses the curve relationship, not automatically the seed derivation."></a><figcaption><span class="hint">Scroll or tap for full size.</span> A seed generates a signing key and public key; Shor reverses the curve relationship, not automatically the seed derivation.</figcaption></figure>
 
 - **Owner:** knows the seed and the required derivation information.
-- **Quantum attacker:** may recover the individual signing key from the exposed public key.
+- **Quantum attacker:** may recover the individual signing key (curve scalar) from the exposed public key.
 - **Remaining obstacle:** finding seed material that satisfies the prescribed derivation is a different problem from solving the curve relationship.
 
-This is not a guarantee about every wallet. Exposed extended public keys—public keys plus additional derivation metadata—and non-hardened derivation can expose more related secrets than a single leaf key. **Hardened derivation** is a wallet derivation mode that requires private parent material, rather than allowing child public keys to be generated from public parent information. The exact exposure model matters.
+This is not a guarantee about every wallet. Address reuse, exposed extended public keys, non-hardened derivation and missing metadata all change the exposure model. The next sections make those distinctions concrete.
 
 ## What lifting changes
 
 The signature-lifting paper asks whether an existing secret-to-public relationship contains a quantum-resistant one-way step. If so, an appropriate proof-based signature can use that step instead of relying on the now-vulnerable curve relationship. Its construction builds on Picnic, a proof-based signature framework.[12]
+
+Signature lifting is the general technique. **Seed lifting** is one instance: the one-way step is HD key derivation. **Hidden-public-key lifting** is another: the step is a hash of a not-yet-published public key. The routes below separate them.
 
 Conceptually, a lifted signature says:
 
@@ -84,6 +97,19 @@ In Definition 3 of the original paper's v2, the lifted signature includes a proo
 
 That choice can make proving less expensive, but discloses sensitive material. **Do not export a live master secret to try this.** Protecting the original seed is not the same as protecting every descendant classical signing key. A construction's transition assumptions and exposure consequences must be examined together.
 
+## Why an attacker cannot simply search the seed
+
+**Grover's algorithm** speeds up unstructured search, but only when the attacker has a **checking predicate**: a way to test whether a candidate seed produces the target key. For a known Bitcoin output, that test could derive the candidate seed along the suspected path and compare the resulting key or address with the UTXO. This is different from Shor: Shor exploits the curve equation to recover a scalar; Grover tries candidate secrets.
+
+- **Predicate:** without a usable check, a quantum search has no target to recognize. Wallet type, path, passphrase rule and output script can all affect it.
+- **Entropy:** a uniformly random 128-bit seed gives about 2^128 classical guesses but roughly 2^64 Grover queries; 256 bits gives about 2^128 quantum queries. These are idealized query counts, not wall-clock attack times.
+- **BIP39 checksum:** the mnemonic checksum detects some transcription errors; it does not add secret entropy.[15] A weak human passphrase may be easier to guess than the mnemonic.
+- **Derivation:** the candidate must be run through the exact derivation. If the path or wallet metadata is unknown, the attacker may have to search those possibilities too.
+
+![A candidate seed must be derived and checked against the target UTXO; entropy sets the size of the search space.](assets/pq-lift-search.svg)
+
+Seed entropy alone is not a proof of safety, and a strong one-way derivation alone is not a proof either. The paper's security argument assumes specific one-wayness and proof properties; practical resistance depends on the exact wallet and parameters.[12]
+
 ## Bitcoin example: the seed holder versus the quantum attacker
 
 **The use case:** you still control the recovery material for a Bitcoin wallet, but a sufficiently capable quantum attacker has recovered one exposed elliptic-curve private key. Can Bitcoin distinguish you?
@@ -96,7 +122,7 @@ A conceptual full-derivation proof would say:
 
 > I know hidden seed material and an allowed derivation path that produce the key controlling this specific UTXO. I authorize this exact transaction, including its destination and amounts.
 
-This statement must match the actual output's spending conditions, not merely a displayed address. For outputs involving scripts, multiple keys or key tweaks, the proof must also establish the relevant connection to the output. A simple single-key sketch does not cover every Bitcoin output type.
+This statement must match the actual output's spending conditions, not merely a displayed address. In practice the proof must bind the **exact UTXO** (the output being spent) and the **exact transaction** (its inputs, outputs, amounts and fee), so that a valid proof cannot be replayed to a different destination. For outputs involving scripts, multiple keys or key tweaks, it must also establish the relevant connection to the output. A simple single-key sketch does not cover every Bitcoin output type.
 
 **What stays private in this conceptual version:** the seed and other witness material. **What becomes public:** the UTXO being spent, the authorized transaction and the proof. A transaction-bound proof cannot simply be copied and redirected to an attacker's address. Broadcasting the same authorized transaction is not the same as stealing its outputs.
 
@@ -111,6 +137,14 @@ This full-derivation sketch explains the owner's extra knowledge; it is **not th
 
 These are eligibility categories, not an exhaustive audit of Bitcoin script types or deployed wallets.
 
+### Derivation paths are part of the rule
+
+A recovery rule cannot say only “a seed that reaches this key.” It must define the allowed derivation path and output type: network/coin type, account, change and address index, plus the script or address format.[14] Missing or ambiguous metadata can make a valid proof impossible to check, or let it authorize the wrong output.
+
+- **Hardened steps** require private parent material and stop an xpub from generating that branch. They can limit what an attacker derives from a leaked xpub, but they do not make a leaked seed or private parent key safe.
+- **Non-hardened steps** allow child public keys to be derived from an xpub. If one non-hardened child private key later leaks, someone who also has the parent xpub can recover the parent private key and thereby sibling keys. The child key alone does not expose the parent; the xpub is the extra ingredient.
+- **Imported keys** may have no seed, path or derivation history at all. A seed phrase elsewhere in the wallet does not supply a witness for them.
+
 ### Before theft, during migration, after theft
 
 1. **Before old signatures become breakable:** move funds under an available, agreed PQ spending mechanism or establish an accepted recovery commitment. This is the cleaner migration window; do not assume such a mechanism exists merely because a research paper describes one.
@@ -121,7 +155,7 @@ These are eligibility categories, not an exhaustive audit of Bitcoin script type
 
 ## What this does not do
 
-![A recovery proof needs network recognition: unspent coins and already-spent coins are different cases.](assets/pq-lift-rules.svg)
+<figure class="wide-scroll"><a class="fig-open" href="assets/pq-lift-rules.png"><img src="assets/pq-lift-rules.svg" alt="A recovery proof needs network recognition: unspent coins and already-spent coins are different cases."></a><figcaption><span class="hint">Scroll or tap for full size.</span> A recovery proof needs network recognition: unspent coins and already-spent coins are different cases.</figcaption></figure>
 
 - **Not a repair for bare ECC.** If the only secret is the curve scalar that Shor recovers, the attacker knows the same secret as the owner. There is no surviving seed witness to assume into existence.
 - **Not an automatic consensus upgrade.** Keeping the same public key or address does not mean keeping the same verification rules. The network must accept the new proof and close any vulnerable alternative spending route.
@@ -156,7 +190,7 @@ QBIP32 is a proposal for a new derivation scheme, not proof that existing Bitcoi
 These are evaluation questions, not a claim that no researcher has addressed them:
 
 - **Security:** which exact witness survives each combination of exposed public keys, chain codes and compromised child keys? Does security cover many related wallet keys and many observed proofs?
-- **Proof assumptions:** are quantum zero knowledge and quantum-resistant soundness—the inability to prove a false claim—established for the exact instantiated system?
+- **Proof assumptions:** are quantum zero knowledge and quantum-resistant soundness—the inability to prove a false claim—established for the exact instantiated system and parameters?
 - **Privacy:** can derivation information reveal other addresses or endanger other coins? Can sensitive intermediate secrets stay hidden at an acceptable cost?
 - **Compatibility:** which real wallet derivation standards, paths and script types qualify? How are missing metadata and backups handled?
 - **Economics:** proof bytes, verifier work, spam resistance, fees, block capacity and failure-path costs.
@@ -182,5 +216,12 @@ Related: [paper backup length](pq-two-signatures.md#does-my-paper-backup-need-to
 
 ## Sources
 
-[12] https://arxiv.org/html/2303.06754v2
-[13] https://eprint.iacr.org/2026/1508
+[12] Or Sattath and Shai Wyborski, “Protecting Quantum Procrastinators with Signature Lifting: A Case Study in Cryptocurrencies,” Cryptology ePrint Archive, paper 2023/362 (revised 23 July 2024). [eprint.iacr.org/2023/362](https://eprint.iacr.org/2023/362) — research preprint; also [arXiv:2303.06754](https://arxiv.org/abs/2303.06754).
+
+[13] Vincenzo Botta, Michal Pospieszalski, Emanuele Ragnoli and Justus Ranvier, “ZKPoSP: Post-Quantum Zero-Knowledge Proofs for Hierarchical Deterministic Wallets,” Cryptology ePrint Archive, paper 2026/1508 (last revised 7 December 2026). [eprint.iacr.org/2026/1508](https://eprint.iacr.org/2026/1508) — research preprint reporting a prototype; not a deployed Bitcoin rule.
+
+[14] Bitcoin BIP32, “Hierarchical Deterministic Wallets.” [BIP32 specification](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) — deployed wallet derivation standard used for the path and exposure discussion.
+
+[15] Bitcoin BIP39, “Mnemonic code for generating deterministic keys.” [BIP39 specification](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) — mnemonic entropy and checksum definition used above.
+
+The two ePrint papers were read from their public landing pages, and the BIP32/BIP39 specifications from their public repositories, on 17 December 2026. The papers' claims are the authors'; this article does not independently verify the proofs or implementations.

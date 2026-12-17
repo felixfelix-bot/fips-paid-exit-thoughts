@@ -1,24 +1,20 @@
-# D2 / D4 / D5 continuation — status
+# PQ signature-lifting — published
 
-Recovered worktree pr/balloon-figures-2 (base fa607b2); prior work preserved.
+DONE: reviewed the article against `origin/main`, corrected the non-hardened
+xpub/child-key claim, scoped the mnemonic-checksum claim to BIP39, added the
+BIP39 source, fixed source-link mobile overflow, and fixed the rules-figure
+text overflow. Regenerated affected PNGs and used the existing wide-scroll
+figure pattern for mobile legibility. Verified citations, internal links,
+figure geometry, build/assets/index tests, and `git diff --check`.
 
-DONE this milestone: D4 quote arrows corrected to point DOWN and payment
-arrows UP (were wrongly reversed), captions/aria-label updated; D2 "8 KB
-stack" restriction and wallet-on-flight assumption removed (standalone port
-stays unverified); D5 serial framing separated from on-air protocol and the
-established-shared-session-core presentation dropped. Direction/claim test
-written first and observed RED (2/5) against the pre-fix generator, then
-GREEN (5/5) after short patches; assets regenerated via rsvg-convert at 2x.
-REPORT.md updated with executed checks and limits.
+DONE: merged concurrent `origin/main` commit `e8a432c` into the feature branch,
+preserving its 19-line Grover/hash-preimage section. Fast-forwarded
+`origin/main` to merge commit `969084b` without force push. Verified the live
+article, index link, and all six SVG/PNG diagram URLs on GitHub Pages.
 
-NOT claimed: clean layout (check_layout.py is broken and is not evidence),
-article embedding, desktop/mobile HTML verification, vision verdict, any
-standalone-port verification, merge.
+The final documentation-only commit adds this status file and `REPORT.md`;
+it does not change site content.
 
-NEXT: embed the three figures in balloon-payments.md / shared-radio-bridge.md,
-run browser-measured SVG geometry guards plus desktop/mobile checks, fresh
-rendered-image vision verdict, then move the draft PR out of WIP.
-
-Draft PR open (no merge). See REPORT.md for the full evidence and limits.
-
-Embedded D2/D4/D5; corrected caption and mobile inline-code overflow; verified build/assets/browser -> ready for authorized blog merge.
+NEXT: none for publication. Any future change should start from the live
+`main` and rerun build, assets, index-coverage, model-naming and browser
+geometry checks.
