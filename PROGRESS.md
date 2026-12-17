@@ -106,3 +106,60 @@ it does not change site content.
 NEXT: none for publication. Any future change should start from the live
 `main` and rerun build, assets, index-coverage, model-naming and browser
 geometry checks.
+
+# Blind PQ Cashu pages — three lessons added on PR branch
+
+DONE: added three illustrated beginner lessons continuing the PQ series on
+branch `pr/pq-blind-cashu-pages` (not merged to `main`).
+
+- `thoughts/pq-cashu-cryptography.md` — notation-first Cashu cryptography
+  glossary and decoder (group/point, scalar, generator, `Y`, `r`, `K`/`k`,
+  `B`, `C`, `C′`, `rY`, `Y + rG`, `r⁻¹`, pairing, hash-to-curve, random scalar,
+  blinding factor, DLEQ, and key/secret/token/proof/blind-signature/
+  denomination/keyset-id distinctions), historical BDHKE line-by-line words then
+  symbols, current BLS12-381 v3 multiplicative flow, `Proof.secret` as a
+  secp256k1 public key needing a Schnorr signature, spend identifiers and the
+  spent set. Figure: `thoughts/assets/pq-cashu-notation.svg` (+ `.png`).
+- `thoughts/pq-blind-signatures.md` — why PQ signatures lack the BDHKE
+  unblinding subtraction, the Fischlin-style commit/sign/hide/prove pattern in
+  words and flow diagram, one-more unforgeability, concurrency, ROM/QROM
+  caveat, and the four published families with fetched sizes/assumptions:
+  ePrint 2025/2097, ePrint 2025/895 (UOV 3.8–11 KB), PoMFRIT USENIX Security
+  2026 / ePrint 2026/109 (0.45 KB issuance, 6.7 KB, <76 ms) plus the NUT-501
+  UOV `ov-Ip-pkc` + FAEST-EM-128s v3 variant, and BRaccoon ePrint 2026/1084
+  (~862 KB total communication up to 2^32 signing queries). Figure:
+  `thoughts/assets/pq-blind-signature-flow.svg` (+ `.png`).
+- `thoughts/pq-blind-cashu.md` — NUT-501 Keyset V4 (`03`,
+  `HYBRID_BLS12_381_POMFRIT_UOV_128S`, both halves MUST verify) versus PR #504
+  SHRINCS leaves (`0x01`, spending fallback, not blind issuance), sidecar
+  versus true PQ blind issuance, why a PQ receipt/voucher is not ecash,
+  reference implementations (`a1denvalu3/vole-mole` branch `cashu-nut-501`,
+  draft `cashubtc/cdk#3150`), and the ordered build list (voucher baseline,
+  verifier-side ESP32/desktop proof check, replay/measurement harness, do not
+  write a new blind scheme). Figure: `thoughts/assets/pq-nut501-nut504.svg`
+  (+ `.png`).
+
+DONE: linked all three from `thoughts/index.md` and cross-linked each from
+`thoughts/pq-three-blind-coins.md` and `thoughts/pq-four-projects.md`; existing
+pages otherwise unchanged. Index count updated to seven beginner lessons and
+twenty diagrams. Added deterministic generator
+`site/make_pq_blind_cashu_figures.py`.
+
+CHECKS: `python3 site/build.py` (37 pages); `site/check_assets.py` (37 pages,
+0 defects); `site/check_index_coverage.py` (33 posts, 0 unlisted);
+`site/test_model_naming.py` (2 tests OK); `git diff --check` (clean). SVG text
+widths checked against the 640 px canvas; headless Chrome captured all three
+pages at 390x844.
+
+COMMITS: `065bd3f` (notation decoder), `d8c9cc3` (blind PQ signatures),
+`b46849e` (Cashu integration), plus this docs commit. Branch pushed to
+`origin/pr/pq-blind-cashu-pages`; **not merged to main**.
+
+GAPS: NUT-501 and #504 are open drafts (GitHub API marks both `draft: true`);
+NUT-501 is not merged and nothing is audited/deployed. The 21,226 B vs 522 B
+token sizes and timings come from an author-reported PR comment, not an
+independent benchmark. ePrint PDFs returned 403, so those papers were read from
+their fetched abstract pages; PoMFRIT also had the fetched USENIX PDF. Full
+security proofs were not audited; no QROM theorem was assumed. No ESP32
+measurements were made. Playwright is not installed, so only headless Chrome
+screenshots at 390 px were checked, not `check_layout_browser.mjs`.
