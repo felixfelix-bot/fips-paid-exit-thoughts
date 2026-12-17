@@ -51,6 +51,8 @@ Measure serialized coin bytes, issuance traffic, rounds, peak memory and latency
 
 **See also:** [Cashu cryptography from zero](pq-cashu-cryptography.md), [blind post-quantum signatures](pq-blind-signatures.md) and [how blind PQ fits in Cashu](pq-blind-cashu.md) — the live NUT-501 and NUT-504 drafts and what exists to run today.
 
+**Note on the two Cashu drafts, because they are easy to confuse:** NUT-501 changes the mint's blind signature (hybrid Keyset V4). PR #504 adds a SHRINCS hash-based fallback to the coin's *spending condition* and leaves issuance classical. Project 4 below is aimed at the first question — whether private issuance can be measured on-device — not at the second.
+
 ## A useful order
 
 1. Run the signed-packet attack lab; understand keys and replay first.

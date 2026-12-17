@@ -97,6 +97,19 @@ None of these results should be upgraded to “proven in the QROM” from the fe
 
 **Exercise:** for each published family, write one sentence saying what the signer sees at issuance, what the verifier sees at spend, and what assumption the proof still needs. If a sentence contains “QROM”, check where that claim came from. Next: [how blind PQ fits in Cashu](pq-blind-cashu.md).
 
+## A different kind of proposal: a post-quantum fallback for the spend path
+
+Not every post-quantum proposal in Cashu is about blind issuance. The other live draft, PR `cashubtc/nuts#504` ("SHRINCS leaves", leaf version `0x01`), keeps the mint's blind signature exactly as it is and adds a **hash-based spending condition** to the proof's secret.
+
+- **What SHRINCS is:** a hash-based signature scheme built from SHA-256, so its security rests on hash functions rather than on curves or lattices.
+- **What the draft adds:** a proof keeps its normal secp256k1 key path and gains a SHRINCS leaf alongside it, usable once the mint stops accepting secp256k1 spends.
+- **Why it exists:** the coin's `secret` field is itself a secp256k1 public key. If a quantum attacker can break that curve, the spend path is exposed even if issuance was fine.
+- **What it does not do:** it does not change issuance, does not hide the issuance transcript, and does not make the mint's blind signature post-quantum. It is a fallback on *spending conditions*, not a blind signature.[7]
+
+The draft carries its own warnings: a SHRINCS key reused across several proofs is linkable by the mint, and reusing a stateful counter value lets anyone who holds two signatures forge a third. The SHRINCS BIP is still a draft and its security proof is marked TODO.[7]
+
+**Keep the two separate:** NUT-501 changes what the mint signs (hybrid blind issuance). PR #504 changes what the secret can be spent with (a hash-based fallback). A post-quantum fallback on the secret is not evidence that issuance is post-quantum, and a hybrid keyset is not automatically a fallback for every old secret.
+
 ## Sources
 
 [1] https://eprint.iacr.org/2025/2097 — fetched 2026-12-17; abstract, programmable ROM claim, PKC 2027 metadata.
@@ -105,3 +118,4 @@ None of these results should be upgraded to “proven in the QROM” from the fe
 [4] https://www.usenix.org/conference/usenixsecurity26/presentation/baum and https://www.usenix.org/system/files/usenixsecurity26-baum.pdf — fetched 2026-12-17; USENIX Security 26 metadata, 0.45 KB / 6.7 KB / <76 ms figures, random-oracle model text.
 [5] https://eprint.iacr.org/2026/1084 — fetched 2026-12-17; abstract, ~862 KB for up to 2^32 queries, Raccoon/Raccoon* and concurrency claims.
 [6] https://github.com/cashubtc/nuts/pull/501 and https://raw.githubusercontent.com/cashubtc/nuts/refs/pull/501/head/501.md — fetched 2026-12-17; open NUT-501 draft, UOV + FAEST-EM-128s v3 instantiation and byte sizes.
+[7] https://github.com/cashubtc/nuts/pull/504 — opened 2026-12-12 by robwoodgate, open draft; SHRINCS leaves (leaf version 0x01), fallback on spending conditions and its warnings. Discussed in [how blind PQ fits in Cashu](pq-blind-cashu.md).

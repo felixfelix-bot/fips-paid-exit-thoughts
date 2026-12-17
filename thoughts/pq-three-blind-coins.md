@@ -56,6 +56,8 @@ Hash-based blind-signature research instantiates a generic commitment/signature/
 
 Lattice rejection sampling makes naive blinding risky: an arbitrary shift changes distributions and can invalidate bounds or leak information. That is a reason to use a studied construction, not a proof that lattice blindness is impossible. Likewise, lacking an algebraic unblinding operation does not prove hash-based blindness impossible.
 
+**A fifth move that is not blind issuance.** A post-quantum *spending condition* can be added to a coin's secret without touching the mint's blind signature at all — Cashu's PR #504 uses a SHRINCS hash-based signature as such a fallback. It protects how a coin can be spent, not whether issuance is private or post-quantum. The [drafts page](pq-blind-cashu.md) keeps the two apart; do not read a secret-level fallback as evidence that blind issuance is post-quantum.
+
 ## What to check in a paper or draft
 
 **One-more unforgeability:** after q signing interactions, can an attacker produce more than q distinct valid signed messages? Ordinary signature security alone does not answer this. In ecash, denomination binding and accounting add further requirements.

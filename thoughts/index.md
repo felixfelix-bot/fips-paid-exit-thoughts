@@ -23,7 +23,7 @@ Seven beginner lessons plus companions on hashes and signature lifting, twenty d
 
 **Archive survey: [What the BitDevs Berlin archive actually records about hash attacks](pq-berlin-hash-survey.html)** — all 87 agendas, what improved, and why none of it threatens Bitcoin mining.
 
-**Cashu track:** lessons 5–7 below: the notation decoder, the blind post-quantum signature families, and the two live Cashu drafts (NUT-501 hybrid issuance, NUT-504 SHRINCS spend fallback).
+**Cashu track:** lessons 5–7 below: the notation decoder, the blind post-quantum signature families, and the two live Cashu drafts kept deliberately separate — **NUT-501** (hybrid blind issuance, Keyset V4) and **PR #504** (a SHRINCS hash-based fallback on the coin's spending condition, not issuance).
 
 **Companion: [Inside a cryptographic hash function](pq-hash-functions.html)** — SHA-256 and SHA-3 internals, security properties, quantum attacks and common traps. Read alongside lesson one.
 

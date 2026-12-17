@@ -86,6 +86,8 @@ In prose shorthand the whole line is `B = rY`, `C′ = aB`, `C = r⁻¹C′ = aY
 - A spent set is not a record of identity; it is a list of already-spent coin identifiers. Privacy fails if one identifier can be linked back to its issuance transcript, or if metadata correlates the events. A zero-knowledge spend proof keeps the issuance transcript hidden while still revealing a spend identifier the mint can record.
 - A **proof** carries the spendable coin data; a **token** is a container of proofs; a **key** verifies or authorizes; a **secret field** that names a public key is still bearer material — whoever learns its private key can spend the coin.
 
+**Two post-quantum drafts, two different questions.** Cashu has two live proposals and they touch different parts of this page's vocabulary. **NUT-501** changes the mint's blind signature: Keyset V4 makes it hybrid, with a post-quantum half alongside BLS12-381. **PR #504** leaves issuance alone and adds a SHRINCS hash-based fallback to the `secret` spend path. A fallback on the secret is not post-quantum issuance; [the drafts page](pq-blind-cashu.md) separates them.
+
 **Exercise:** cover the right side of the figure. Say out loud what `B`, `C′`, `C`, `r⁻¹` and `e(C, g2)` do in each era. Then check whether your sentence matches the version byte on the keyset. Next: [blind post-quantum signatures](pq-blind-signatures.md), then [how blind PQ fits in Cashu](pq-blind-cashu.md).
 
 ## Sources
