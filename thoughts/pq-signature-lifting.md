@@ -1,0 +1,150 @@
+---
+title: "Signature lifting: can a seed outlive a broken signing key?"
+description: "A beginner's guide to seed lifting, hidden-public-key lifting, their limits, and open migration research."
+status: "Research explainer · not a Bitcoin recovery feature"
+date: 2026-12-17
+---
+
+# Signature lifting: can a seed outlive a broken signing key?
+
+**Short answer:** sometimes a wallet contains a secret that remains hard to recover even after its elliptic-curve signing key is broken. Signature lifting changes how authorization is proved, using that surviving secret. It does not repair elliptic curves or automatically return stolen bitcoins.
+
+This explains the research idea, not a feature you can assume Bitcoin nodes accept. Start with [the vocabulary-first introduction](pq-one-foundations.md) if Shor, signatures or public keys are unfamiliar.
+
+## Vocabulary first
+
+- **Signature:** evidence authorizing a message using secret key material; it does not encrypt the message.
+- **Shor:** a quantum attack that could recover an elliptic-curve private key from its public key.
+- **Seed:** secret starting material from which a wallet generates keys.
+- **HD wallet:** a hierarchical deterministic wallet; a tree of keys reproducibly generated from starting secrets.
+- **Derivation path:** the sequence selecting one key in that tree.
+- **One-way function:** easy to compute forward, believed hard to reverse. Here we need hardness against quantum attackers too.
+- **Witness:** the secret information that makes a proof's claim true.
+- **Zero-knowledge proof:** demonstrates a claim about a hidden witness without revealing that witness.
+- **UTXO:** an unspent transaction output—a particular coin with spending conditions.
+- **Consensus rules:** the transaction-validation rules enforced by the network.
+
+## Reading map
+
+1. [The secret that Shor does not automatically recover](#the-surviving-secret)
+2. [What lifting changes](#what-lifting-changes)
+3. [Two different routes](#two-routes-not-one)
+4. [What is not possible](#what-this-does-not-do)
+5. [Research and open questions](#research-and-open-questions)
+6. [A useful learning experiment](#a-useful-learning-experiment)
+
+## The surviving secret
+
+A typical seed-derived key follows this route:
+
+![A seed generates a signing key and public key; Shor reverses the curve relationship, not automatically the seed derivation.](assets/pq-lift-secret.svg)
+
+- **Owner:** knows the seed and the required derivation information.
+- **Quantum attacker:** may recover the individual signing key from the exposed public key.
+- **Remaining obstacle:** finding seed material that satisfies the prescribed derivation is a different problem from solving the curve relationship.
+
+This is not a guarantee about every wallet. Exposed extended public keys—public keys plus additional derivation metadata—and non-hardened derivation can expose more related secrets than a single leaf key. **Hardened derivation** is a wallet derivation mode that requires private parent material, rather than allowing child public keys to be generated from public parent information. The exact exposure model matters.
+
+## What lifting changes
+
+The signature-lifting paper asks whether an existing secret-to-public relationship contains a quantum-resistant one-way step. If so, an appropriate proof-based signature can use that step instead of relying on the now-vulnerable curve relationship. Its construction builds on Picnic, a proof-based signature framework.[12]
+
+Conceptually, a lifted signature says:
+
+> I know the qualifying hidden material behind this existing public value, and I authorize this exact message.
+
+- The **existing public value** anchors the proof; an attacker cannot choose an unrelated one.
+- The **message** must be bound to the proof; copying a proof must not authorize a new destination.
+- The **hidden material** must remain inaccessible after the assumed quantum break.
+- The **proof system** must itself provide the needed quantum-security guarantees.
+
+Simply making a fresh ML-DSA key and signing it with the old Bitcoin key does not achieve this. After Shor recovers the old key, the attacker can perform that same binding with their own new key.
+
+## Two routes, not one
+
+### Route A: hidden-public-key lifting
+
+Some coin formats initially expose a hash of a public key rather than the public key itself. A **hash** is a fixed-length summary; a **preimage** is an input that produces it.
+
+- Public anchor: the existing public-key hash.
+- Hidden material: the public key that hashes to it.
+- Idea: prove knowledge of that preimage without exposing it through the proof.
+- Limitation: this particular advantage disappears if the attacker already knows that public key. An address being hashed does not prove its key was never exposed elsewhere.[12]
+
+Surprisingly, the witness here can be something called a *public* key: it functions as a secret only while it has not actually been published. The security budget also depends on the hash's length and exact construction, not merely the label “hash-based.”
+
+### Route B: seed lifting
+
+Seed lifting uses a one-way step in the derivation of wallet keys. It can apply even when the leaf public key is exposed, provided the required earlier secret remains protected under the construction's assumptions.[12]
+
+**Important correction to the simple explanation:** seed lifting does not necessarily mean a zero-knowledge proof of the entire BIP39/BIP32 calculation with every intermediate kept hidden.
+
+In Definition 3 of the original paper's v2, the lifted signature includes a proof, the master-secret value `msk`, and the derivation path. The verifier checks the derivation from that master value openly, while the proof protects an earlier preimage in the key-derivation process.[12]
+
+That choice can make proving less expensive, but discloses sensitive material. **Do not export a live master secret to try this.** Protecting the original seed is not the same as protecting every descendant classical signing key. A construction's transition assumptions and exposure consequences must be examined together.
+
+## What this does not do
+
+![A recovery proof needs network recognition: unspent coins and already-spent coins are different cases.](assets/pq-lift-rules.svg)
+
+- **Not a repair for bare ECC.** If the only secret is the curve scalar that Shor recovers, the attacker knows the same secret as the owner. There is no surviving seed witness to assume into existence.
+- **Not an automatic consensus upgrade.** Keeping the same public key or address does not mean keeping the same verification rules. The network must accept the new proof and close any vulnerable alternative spending route.
+- **Not an extra optional lock.** If a coin can still be spent using only a forgeable old signature, the attacker ignores the stronger proof route.
+- **Not retroactive recovery.** An already-confirmed spend consumes the old UTXO. A later seed proof cannot spend it again under normal rules. Undoing that history is a separate governance and recovery-policy decision.
+- **Not proof of personal identity or purchase history.** It proves knowledge of a qualifying secret. A thief who stole the seed may also qualify.
+- **Not universal wallet coverage.** Imported keys, old independently random keys, multisignature arrangements and unusual derivations need their own treatment. A seed phrase somewhere in a wallet does not establish that every imported key came from it.
+- **Not a reason to postpone migration.** Availability, costs, consensus acceptance and usable recovery procedures are not guaranteed.
+
+## Research and open questions
+
+### 1. Original signature lifting and spending protocols
+
+The original work develops both hashed-key and seed-derived cases. Its guarantees depend on stated assumptions, including idealized hash models that permit quantum queries. That is more specific than “hashes survive quantum computers.”[12]
+
+It also studies **lifted FawkesCoin**, a spending protocol using commit–wait–reveal. A commitment fixes a transaction before it is revealed; a waiting period prevents an attacker from simply substituting a freshly chosen transaction after seeing the secret material. Lifted signatures help address miner payment and spam problems, and their on-chain use differs between normal and failure paths.[12]
+
+This is not just adding a delay to existing Bitcoin. Fees, expiry, censorship, failed reveals and what secret information is disclosed all require explicit rules.
+
+### 2. Newer work: separate derivation from signing
+
+The ZKPoSP preprint, ePrint 2026/1508, proposes a reusable derivation proof plus a message-dependent signing proof. The goal is to avoid repeating the full derivation work for every message. It also introduces QBIP32, a new derivation scheme that explicitly maintains a secret witness.[13]
+
+**Version matters:** the landing-page abstract inspected on 17 December 2026 reports a 7 December revision claiming hierarchical unforgeability in the quantum random oracle model, conditional on proof-system assumptions and specified key exposure. Older indexed text described quantum security as conjectured. This article reports the current abstract's claim; it is not an independent audit of that theorem.[13]
+
+The abstract reports implementations and substantial proof sizes: roughly 0.50–0.55 MB for one derivation-proof implementation and 0.35 MB for its signing proof. Those are the authors' reported figures, not measurements performed here and not ESP32 benchmarks.[13] A fast desktop proof does not establish an inexpensive on-chain transaction or a microcontroller-capable prover.
+
+QBIP32 is a proposal for a new derivation scheme, not proof that existing Bitcoin seeds were already generated using it. Separate backward-compatible claims from new-wallet design claims.
+
+### 3. Questions still needing answers for a deployment
+
+These are evaluation questions, not a claim that no researcher has addressed them:
+
+- **Security:** which exact witness survives each combination of exposed public keys, chain codes and compromised child keys? Does security cover many related wallet keys and many observed proofs?
+- **Proof assumptions:** are quantum zero knowledge and quantum-resistant soundness—the inability to prove a false claim—established for the exact instantiated system?
+- **Privacy:** can derivation information reveal other addresses or endanger other coins? Can sensitive intermediate secrets stay hidden at an acceptable cost?
+- **Compatibility:** which real wallet derivation standards, paths and script types qualify? How are missing metadata and backups handled?
+- **Economics:** proof bytes, verifier work, spam resistance, fees, block capacity and failure-path costs.
+- **Activation:** when are vulnerable old spends rejected, what recovery routes remain, and who is excluded by that choice?
+- **Hardware:** prover and verifier RAM, runtime, side-channel behavior and implementation maturity. No ESP32 result is established in this article.
+
+## A useful learning experiment
+
+Use **disposable test secrets**, not a funded wallet:
+
+1. Generate a seed-derived keypair using a specified derivation.
+2. Give the test attacker the leaf private key. This simulates the *result* of a Shor attack; it is not a quantum-computing demonstration.
+3. Show that both parties can make ordinary valid signatures.
+4. Identify exactly which earlier secret the owner retains and the attacker lacks.
+5. Evaluate a published proof implementation against a fixed message and destination. Test a changed destination, wrong derivation and reused proof.
+6. Measure proof bytes, proving time, verification time and peak RAM separately.
+
+A toy hash commitment can teach the idea but does not demonstrate Bitcoin recovery. The meaningful deliverable would be a reproducible security-boundary and feasibility report, followed by expert review—not a claim that coins are safe.
+
+**Takeaway:** signature lifting changes what secret a signature proves you know. Seed lifting is one application. It can preserve a distinction between a seed holder and a curve-key attacker, but only where the mathematics, wallet history and spending rules all preserve that distinction.
+
+Related: [paper backup length](pq-two-signatures.md#does-my-paper-backup-need-to-get-longer), [hash functions](pq-hash-functions.md), [blind coins](pq-three-blind-coins.md), and [ESP32 learning projects](pq-four-projects.md).
+
+## Sources
+
+[12] https://arxiv.org/html/2303.06754v2
+[13] https://eprint.iacr.org/2026/1508
