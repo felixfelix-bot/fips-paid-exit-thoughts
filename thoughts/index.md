@@ -19,7 +19,9 @@ treating them as one.
 
 Four beginner lessons plus companions on hashes and signature lifting, fifteen diagrams, and experiments tied to the systems we build:
 
-**Research companion: [Signature lifting: can a seed outlive a broken signing key?](pq-signature-lifting.html)** — surviving secrets, Grover search, recovery limits and open migration research.
+**Research companion: [Signature lifting: can a seed outlive a broken signing key?](pq-signature-lifting.html)** — surviving secrets, recovery limits and open migration research.
+
+**Archive survey: [What the BitDevs Berlin archive actually records about hash attacks](pq-berlin-hash-survey.html)** — all 87 agendas, what improved, and why none of it threatens Bitcoin mining.
 
 **Companion: [Inside a cryptographic hash function](pq-hash-functions.html)** — SHA-256 and SHA-3 internals, security properties, quantum attacks and common traps. Read alongside lesson one.
 
