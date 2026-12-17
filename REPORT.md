@@ -1,63 +1,65 @@
-# PQ signature-lifting article refresh
+# PQ signature-lifting review and publication
 
-Scope: one beginner-facing article, its index entry, three related SVG/PNG
-figures, and this evidence record. No other articles were edited; no Nostr
-event was published; nothing was merged to `main`.
+Status: reviewed, integrated with the concurrent `main` change, pushed to
+`origin/main`, and verified on GitHub Pages.
 
-## Primary sources read (2026-12-17)
+## Corrections made in review
 
-- Sattath and Wyborski, “Protecting Quantum Procrastinators with Signature
-  Lifting: A Case Study in Cryptocurrencies,” ePrint 2023/362, revised
-  2024-07-23: <https://eprint.iacr.org/2023/362>. Landing-page metadata and
-  abstract read; the arXiv HTML full text (2303.06754v2) was used to check the
-  seed-lifting Definition 3 wording (`msk` plus derivation path).
-- Botta, Pospieszalski, Ragnoli and Ranvier, “ZKPoSP: Post-Quantum
-  Zero-Knowledge Proofs for Hierarchical Deterministic Wallets,” ePrint
-  2026/1508, last revised 2026-12-07:
-  <https://eprint.iacr.org/2026/1508>. Landing-page abstract read. The PDF
-  endpoint returned a Cloudflare challenge, so no full-text claim is made for
-  this paper.
-- BIP32, used only for the derivation-path and hardened/non-hardened exposure
-  discussion: <https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki>.
+- **Non-hardened child-key claim (around line 145):** now says parent and
+  sibling recovery requires the parent xpub **plus** a leaked non-hardened
+  child private key. It explicitly says the child key alone does not expose
+  the parent; the xpub is the extra ingredient.
+- **Checksum claim:** the mnemonic-checksum statement is now scoped to
+  BIP39 instead of being generic. The vocabulary entry also says BIP39
+  appends the checksum. Added BIP39 as source `[15]`.
+- **Source links:** replaced bare long URLs with descriptive Markdown links.
+  This removes a 36 px mobile page overflow caused by the BIP32 URL.
+- **Figure clipping:** the rules figure's last line overflowed its card by
+  12.8 px with DejaVu Sans metrics. Shortened it to “Same address ≠ unchanged
+  consensus rules.” and regenerated the PNG. The search figure now says
+  “BIP39 checksums add no secret entropy.” and its PNG was regenerated.
+- **Mobile legibility:** the two 640 px figures use the repository's existing
+  `wide-scroll` figure pattern, so a 390 px viewport keeps them at 113% of
+  natural size in a contained horizontal scroller (body text ≈25 px) rather
+  than shrinking to 55% (≈12 px). The 460 px search figure fits at 77%.
 
-Both ePrint items are research preprints. The article explicitly separates
-their claims and prototype reporting from deployed Bitcoin consensus rules.
+## Primary-source checks (17 December 2026)
 
-## Content changes
+- **ePrint 2023/362**, Sattath and Wyborski: landing page confirms the
+  23 July 2024 revision. The arXiv v2 PDF was read; Definition 3 outputs
+  `(σ, msk, P)` and verification checks `PK_EC(Der(msk, P)) = pk` plus the
+  Picnic proof. This supports the article's description of an openly checked
+  master value and path alongside an earlier-preimage proof.
+- **ePrint 2026/1508**, Botta, Pospieszalski, Ragnoli and Ranvier: landing
+  page confirms the 7 December 2026 revision. Its abstract supports the
+  reported 0.50–0.55 MB derivation proofs, 0.35 MB signing proof, QBIP32,
+  separate derivation/signing proofs, and hierarchical unforgeability under
+  stated proof-system and key-exposure assumptions. The PDF endpoint returned
+  HTTP 403, so no full-text claim is made for this paper.
+- **BIP32:** the specification states that a parent extended public key plus
+  any non-hardened descendant private key is equivalent to the parent
+  extended private key. This directly supports the corrected line.
+- **BIP39:** the specification defines the appended SHA-256-derived checksum;
+  it is an error check, not extra secret entropy.
+- All five cited URLs returned HTTP 200 during review: both ePrint papers,
+  the arXiv record, and the BIP32/BIP39 specifications.
 
-- Vocabulary comes first: seed phrase/seed, entropy, scalar, BIP32/BIP39,
-  hardened derivation, xpub, Grover and ML-DSA are defined before use.
-- General signature lifting is separated from seed lifting and
-  hidden-public-key lifting.
-- The chain seed → derivation → private scalar → public key → output is stated
-  in text and shown in the first figure.
-- Grover search is explained as a search that needs a checking predicate; seed
-  entropy sets the search space (128-bit ≈ 2^64 quantum queries, 256-bit
-  ≈ 2^128), and a checksum/passphrase is not extra secret entropy.
-- The proof must bind the exact UTXO and exact transaction/destination, not
-  merely a displayed address.
-- A consensus rule must also disable the vulnerable old spending route;
-  confirmed theft cannot be automatically reversed.
-- Imported keys may lack a qualifying witness. Path restrictions, hardened
-  steps, non-hardened xpub exposure and leaked child keys are covered.
-- The proof is described as knowledge of a secret, not personal identity.
-- Open questions cover proof soundness/assumptions, exposures, proof size and
-  cost, compatibility, activation and hardware.
-- The index link remains, now says “fifteen diagrams” and mentions Grover.
+## Figure and link checks
 
-## Figures
+- DejaVu Sans width audit: zero text overflow or out-of-bounds text in all
+  three `pq-lift-*.svg` files after the fixes.
+- PNG headers match SVG dimensions: secret/rules 640×650, search 460×620.
+- Built article contains exactly three figures and three images; all local
+  links and fragment anchors resolve.
+- Headless Chrome geometry at 1280×900: page width 1265/1265, all images
+  loaded, no distortion or clipping.
+- Headless Chrome geometry at 390×844: page width 390/390; secret and rules
+  figures scroll inside their own 354 px figure boxes at 113% scale; search
+  figure fits at 77%.
+- `thoughts/assets/pq-*.svg | wc -l` = 15, matching the index's “fifteen
+  diagrams” and the existing index link.
 
-- Updated labels on `pq-lift-secret.svg` and `pq-lift-rules.svg` (20 → 22 px
-  body text, 17 → 19 px labels, 24 → 26 px titles); regenerated PNGs with
-  `rsvg-convert`.
-- Added `pq-lift-search.svg` at 460×620 with 18 px body text so it is legible
-  when scaled to a phone, plus its PNG.
-- Each illustration is referenced by the article and present in the built
-  HTML. SVG parses as XML; PNG headers match SVG dimensions. The new diagram
-  was checked for text-width overflow with DejaVu Sans metrics.
-- `ls thoughts/assets/pq-*.svg | wc -l` = 15, matching the index count.
-
-## Executed checks
+## Executed checks on merged tree
 
 ```text
 python3 site/build.py
@@ -76,22 +78,30 @@ git diff --check
 (no output)
 ```
 
-Additional checks: all three Markdown image references resolve, all three
-appear as `<img>` in the built article, the Grover heading anchor exists, and
-the new/updated PNGs are non-empty with the expected dimensions.
+## Integration and live publication
+
+- Focused correction commit: `e5954e9`.
+- `origin/main` (`e8a432c`, the concurrent Grover/hash-preimage section) was
+  merged into the feature branch, preserving those 19 lines. Merge commit:
+  `969084b`.
+- `origin/main` was fast-forwarded `e8a432c..969084b`; no force push.
+- Live article:
+  <https://felixfelix-bot.github.io/fips-paid-exit-thoughts/pq-signature-lifting.html>
+  returned HTTP 200 and contained the corrected child-key and BIP39 wording.
+  Observed article SHA-256 prefix: `de56e92c8e4e`.
+- Live index returned HTTP 200 and contains `href="pq-signature-lifting.html"`.
+- All six live diagram URLs (SVG and PNG for secret, search, rules) returned
+  HTTP 200; SVG text includes the corrected figure wording.
+- This report and `PROGRESS.md` are committed as a documentation-only final
+  commit. They do not change the built site content; the article content
+  verified above is from `969084b`.
 
 ## Limitations
 
 - No independent cryptographic audit, proof verification or implementation
-  measurement was performed. The article reports authors' claims only.
-- The 2026 paper was read from its landing-page abstract, not its full PDF.
-- No browser screenshot or desktop/mobile visual verdict was produced. Mobile
-  readability was addressed by figure dimensions, font sizes and text-width
-  measurements, not by observing a device.
-- No claim is made that any wallet or Bitcoin output can be recovered, that a
-  recovery rule is deployed, or that the construction is universally
-  applicable.
-- No Nostr/Brainstorm publication, nsite refresh, credentials use, main-branch
-  merge or deployment was performed.
-
-Parent review is required before publishing.
+  measurement was performed. The article reports the authors' claims.
+- The 2026 paper was checked from its landing-page abstract, not its full PDF.
+- Figure legibility was checked by font metrics and headless-browser geometry,
+  not a human visual or assistive-technology review.
+- No wallet or Bitcoin output recovery, deployed recovery rule, or universal
+  wallet coverage is claimed.
