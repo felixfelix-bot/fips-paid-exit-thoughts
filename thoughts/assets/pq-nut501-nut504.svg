@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="642" viewBox="0 0 640 642">
+<rect width="640" height="642" fill="#3b0764"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="24" y="40" font-size="24" fill="#fbbf24">Two live Cashu drafts — different jobs</text>
+<text x="24" y="66" font-size="18" fill="#93c5fd">NUT-501: blind issuance. NUT-504: spend fallback.</text>
+<rect x="24" y="86" width="592" height="204" rx="12" fill="#4c1d95" stroke="#86efac" stroke-width="2"/>
+<text x="42" y="116" font-size="18" fill="#86efac">NUT-501 · Keyset V4 (version byte 03)</text>
+<text x="42" y="150" font-size="20" fill="#ffffff">Hybrid blind issuance: BLS + PQ halves.</text>
+<text x="42" y="180" font-size="20" fill="#ffffff">Wallet commits B_pq with 32-byte r_pq.</text>
+<text x="42" y="210" font-size="20" fill="#ffffff">Mint returns C_ and 119-byte raw C_pq_.</text>
+<text x="42" y="240" font-size="20" fill="#ffffff">Both halves MUST verify on issue and spend.</text>
+<text x="42" y="272" font-size="18" fill="#86efac">Issuance proof hides B_pq and C_pq_.</text>
+<rect x="24" y="308" width="592" height="172" rx="12" fill="#4c1d95" stroke="#93c5fd" stroke-width="2"/>
+<text x="42" y="338" font-size="18" fill="#93c5fd">NUT-504 · SHRINCS leaf (0x01)</text>
+<text x="42" y="372" font-size="20" fill="#ffffff">Hash-based key protects a spend condition.</text>
+<text x="42" y="402" font-size="20" fill="#ffffff">Post-quantum fallback on the proof secret.</text>
+<text x="42" y="432" font-size="20" fill="#ffffff">NOT blind issuance: the mint's blind</text>
+<text x="42" y="460" font-size="20" fill="#ffffff">signature and keyset are unchanged.</text>
+<rect x="24" y="498" width="592" height="120" rx="12" fill="#4c1d95" stroke="#fda4af" stroke-width="2"/>
+<text x="42" y="526" font-size="18" fill="#fda4af">NOT PQ ECASH BY ITSELF</text>
+<text x="42" y="554" font-size="20" fill="#ffffff">A PQ receipt or PQ-signed voucher authenticates</text>
+<text x="42" y="580" font-size="20" fill="#ffffff">a statement; it is linkable and not blind.</text>
+<text x="42" y="604" font-size="18" fill="#fda4af">Open drafts; unmerged; not audited or deployed.</text>
+</g></svg>

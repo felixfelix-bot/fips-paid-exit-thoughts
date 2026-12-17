@@ -1,207 +1,144 @@
-# Grover limits and structural hash cryptanalysis — publication report
+# Blind PQ Cashu learning pages — report
 
-Status: reviewed, integrated with concurrent `origin/main` work, pushed to
-`origin/main` without force, and verified live on GitHub Pages.
+Status: three new pages on branch `pr/pq-blind-cashu-pages`, each committed and
+pushed; **not merged to main** (parent reviews first). All required checks pass.
 
-## What changed
+## Pages and figures
 
-`thoughts/pq-hash-functions.md` preserves all prior and concurrent material.
-Concurrent `origin/main` commit `6a0476a` had already added the beginner sections
-**“Could a future attack beat Grover?”** and **“How structural attacks work”**,
-plus the mixing and practical-confidence material. This change merges that work
-rather than replacing it, then adds the missing precise query-model statement
-and a labelled comparison figure.
+| Page | Slug | Figure |
+|---|---|---|
+| 5. Cashu cryptography from zero: decoding the notation | `pq-cashu-cryptography.md` | `thoughts/assets/pq-cashu-notation.svg` (+ 1280 px `.png`) |
+| 6. Blind post-quantum signatures: no subtraction trick | `pq-blind-signatures.md` | `thoughts/assets/pq-blind-signature-flow.svg` (+ `.png`) |
+| 7. How blind PQ fits in Cashu: two live drafts | `pq-blind-cashu.md` | `thoughts/assets/pq-nut501-nut504.svg` (+ `.png`) |
 
-- **Generic Grover optimality:** Case 1 now states that, for one marked answer
-  among N and fixed bounded error, bounded-error quantum query complexity is
-  **Θ(√N)** up to constants. It cites the Ω(√N) lower bound of Bennett,
-  Bernstein, Brassard and Vazirani, Grover's matching upper bound, and Zalka's
-  optimality, with about (π/4)√N queries for near-certain success. It separates
-  oracle-query count from runtime, memory, error correction, circuit depth and
-  parallelism, and notes that k marked answers change the scaling.
-- **Structural cryptanalysis:** the concurrent section explains public-design
-  attacks—differential, meet-in-the-middle, constraint solving and length
-  extension—and why they sit outside the black-box assumptions without
-  contradicting Grover. It keeps collision and preimage distinct, describes
-  MD5/SHA-1 collision breaks, and says no comparable Shor-style inversion
-  shortcut is known for full SHA-256 or SHA-3 while explicitly denying that
-  this is an impossibility proof.
-- **Trust and sponge wording:** the concurrent mixing and confidence sections
-  already say avalanche/XOR is not proof and that scrutiny, reduced rounds and
-  margins carry the confidence. The SHA-3 paragraph adds that a hidden internal
-  state alone is not a security guarantee; capacity, permutation analysis and
-  construction matter.
-- **Figure:** added a 680×470 labelled comparison of generic black-box search
-  and structural cryptanalysis (`pq-hash-models.svg`, with a 2× PNG for the
-  full-size link), and changed the index from fifteen to sixteen diagrams.
+All three are linked from `thoughts/index.md` and cross-linked from
+`thoughts/pq-three-blind-coins.md` and `thoughts/pq-four-projects.md`; edits to
+those existing pages only add links. The deterministic generator is
+`site/make_pq_blind_cashu_figures.py`. Figures are 640 px wide with 18–24 px
+labels (+20 px body labels), colour-coded green for wallet/secret, amber for
+mint/public, blue for verify/proof, and pink for warnings.
 
-## Sources checked by fetch (17 December 2026)
+## Content coverage
 
-- BBBV, “Strengths and Weaknesses of Quantum Computing,”
-  [arXiv:quant-ph/9701001](https://arxiv.org/abs/quant-ph/9701001): HTTP 200.
-  Landing page confirms the four authors and the abstract's random-oracle lower
-  bound, described there as tight by Grover.
-- Zalka, “Grover's quantum searching algorithm is optimal,”
-  [arXiv:quant-ph/9711070](https://arxiv.org/abs/quant-ph/9711070): HTTP 200.
-  Abstract confirms the matching optimality bound and the π/4√N near-certain
-  query count.
-- NIST FIPS 180-4 and FIPS 202: the `csrc.nist.gov` landing pages returned 503
-  during this run, so the source entries use the official NIST DOI links
-  [10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4) and
-  [10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202); both returned
-  HTTP 200 `application/pdf` and the PDFs identify the expected standards.
+- **Page 5** is glossary-first and defines every symbol before use: group/point,
+  scalar, generator `G`/`g2`, `Y`, `r`, `K`, `k`/`a`, `B`/`B_`, `C′`/`C_`, `C`,
+  scalar multiplication `rY`, point addition `Y+rG`, inverse `r⁻¹`, pairing
+  `e(C,g2)=e(Y,K)`, `hash_to_curve`, random scalar, blinding factor and DLEQ at
+  first use. It distinguishes key, secret, token, proof, blind signature,
+  denomination and keyset id; walks historical BDHKE words first then symbols
+  (`C′=kB`; `C=C′−rK=kY`); then current BLS12-381 v3 multiplicative blinding
+  (`B=rY`, `C′=aB`, `C=r⁻¹C′=aY`) and the pairing check. It states that
+  `Proof.secret` is a compressed secp256k1 public key whose spending requires a
+  Schnorr signature, and explains why redemption reveals a spend identifier for
+  the spent set.
+- **Page 6** explains why there is no general subtraction trick for PQ
+  signatures, gives the generic Fischlin-style commitment/ordinary
+  signature/NIZK pattern in words plus the flow figure, defines one-more
+  unforgeability and concurrency, explains ROM versus QROM without upgrading
+  any result to QROM, and covers the four published families with fetched
+  numbers and trust assumptions: ePrint 2025/2097, ePrint 2025/895 (UOV
+  3.8–11 KB), PoMFRIT USENIX Security 2026 / ePrint 2026/109 (0.45 KB issuance,
+  6.7 KB blind signature, <76 ms showing) and the NUT-501 variant pairing UOV
+  Round 3 `ov-Ip-pkc` with FAEST-EM-128s v3, and BRaccoon ePrint 2026/1084
+  (approximately 862 KB total communication for up to 2^32 signing queries). It
+  says plainly that nothing is audited or deployed.
+- **Page 7** separates the two live drafts. NUT-501: PR `cashubtc/nuts#501`,
+  open, authored `a1denvalu3`, opened 4 Dec 2026, 11 commits, 23 files,
+  254-line spec, Keyset V4 version byte `03`, required suite
+  `HYBRID_BLS12_381_POMFRIT_UOV_128S`, both classical BLS and PQ halves MUST
+  verify; PQ key 46,591 B, raw `C_pq_` 119 B, proof `2,696 + 6,413·k` B for
+  `k=1..16`, 9,109 B single, 15,522 B two-note, 12-sat token 21,226 B versus
+  522 B V3 (marked author-reported benchmark); three-step commit/sign/prove
+  flow. PR #504: open draft opened 12 Dec 2026, leaf version `0x01`, SHRINCS
+  hash-based spend fallback on the proof secret, explicitly not blind issuance.
+  It contrasts the sidecar/secondary fallback with true PQ blind issuance,
+  explains why a PQ receipt/voucher is not PQ ecash, lists existing reference
+  code (`a1denvalu3/vole-mole` branch `cashu-nut-501`, C++23 + C ABI, BSD-3;
+  draft `cashubtc/cdk#3150`, opened 14 Dec 2026, 5 commits, 123 files on the
+  Nutroot stack), and gives the ordered build list: (1) PQ-signed non-blind
+  voucher baseline, (2) verifier-side NUT-501 proof check, (3) replay/
+  measurement harness around `vole-mole`, (4) do not attempt a new blind scheme.
+  It states drafts/open PRs, no audited deployment, NUT-501 NOT merged.
 
-No citation was invented; the article reports these sources' scope, not an
-independent proof verification.
+## Commits and checks
 
-## Rendered checks
+- `065bd3f` — Cashu notation decoder lesson + figure A + index/cross-links.
+- `d8c9cc3` — blind post-quantum signatures lesson + figure B + index/cross-links.
+- `b46849e` — Cashu integration lesson + figure C + index/cross-links.
+- Final docs commit adds `PROGRESS.md` / `REPORT.md`.
+- Pushed after each commit to `origin/pr/pq-blind-cashu-pages`; no merge to `main`.
 
-```text
-python3 site/build.py            built 33 pages
-python3 site/check_assets.py     checked 33 pages: 0 defect(s)
-python3 site/check_index_coverage.py  checked 29 posts: 0 unlisted
-python3 site/test_model_naming.py     Ran 2 tests: OK
-git diff --check                 no output
-```
-
-- Built `pq-hash-functions.html` contains both explanations: “Could a future
-  attack beat Grover?” with the Θ(√N)/BBBV/Zalka paragraph, and “How structural
-  attacks work”, plus the new figure and all prior/concurrent sections.
-- Headless Chrome at 1280×900: page width 1265/1265, no horizontal overflow;
-  new SVG loaded at 1203×832 from 680×470 natural size, no aspect distortion.
-- Headless Chrome at 390×844: page width 390/390; the new figure uses the
-  existing `wide-scroll` pattern, box 354 px wide, image 720×498, scrollable and
-  at about 106% of natural size instead of being squeezed.
-- OCR of the rendered desktop and mobile sections confirmed the new prose and
-  figure labels; the mobile figure is intentionally horizontally scrollable.
-
-## Integration and live publication
-
-- Content commit: `956b49b778fd4111f89b00127253e91541e2d0b6`.
-- Concurrent `origin/main` commit `6a0476a` was merged into the feature branch.
-  Its full 137-line addition was preserved; the resolution inserted only the
-  precise query paragraph, the figure and the source additions, and kept its
-  structural/mixing/confidence sections. Merge commit:
-  `e8e4b129d4d2a400f5776e79f757d8191f26764e`.
-- Re-ran the build/asset/index/model tests and `git diff --check` on the merged
-  tree, then fast-forwarded `origin/main` from `6a0476a` to `e8e4b12`; no force
-  push. The feature branch was pushed before the main integration.
-- GitHub Pages showed the new page after about 41 seconds. Live URL:
-  <https://felixfelix-bot.github.io/fips-paid-exit-thoughts/pq-hash-functions.html>
-  returned HTTP 200 and contained both “Could a future attack beat Grover?” and
-  “How structural attacks work”, the Θ(√N) paragraph and the
-  `assets/pq-hash-models.svg` figure.
-- Live SHA-256 of the fetched HTML: `6ea2ba3c4f12d48a235f1c21c31c514d56df41a434f98202a53ee5d7a4c7f96c`.
-- Live `assets/pq-hash-models.svg` (2619 bytes) and `.png` (190845 bytes)
-  returned HTTP 200. Live `index.html` returned HTTP 200 and says “sixteen
-  diagrams”.
-
-## Earlier report: PQ signature-lifting
-
-# PQ signature-lifting review and publication
-
-Status: reviewed, integrated with the concurrent `main` change, pushed to
-`origin/main`, and verified on GitHub Pages.
-
-## Corrections made in review
-
-- **Non-hardened child-key claim (around line 145):** now says parent and
-  sibling recovery requires the parent xpub **plus** a leaked non-hardened
-  child private key. It explicitly says the child key alone does not expose
-  the parent; the xpub is the extra ingredient.
-- **Checksum claim:** the mnemonic-checksum statement is now scoped to
-  BIP39 instead of being generic. The vocabulary entry also says BIP39
-  appends the checksum. Added BIP39 as source `[15]`.
-- **Source links:** replaced bare long URLs with descriptive Markdown links.
-  This removes a 36 px mobile page overflow caused by the BIP32 URL.
-- **Figure clipping:** the rules figure's last line overflowed its card by
-  12.8 px with DejaVu Sans metrics. Shortened it to “Same address ≠ unchanged
-  consensus rules.” and regenerated the PNG. The search figure now says
-  “BIP39 checksums add no secret entropy.” and its PNG was regenerated.
-- **Mobile legibility:** the two 640 px figures use the repository's existing
-  `wide-scroll` figure pattern, so a 390 px viewport keeps them at 113% of
-  natural size in a contained horizontal scroller (body text ≈25 px) rather
-  than shrinking to 55% (≈12 px). The 460 px search figure fits at 77%.
-
-## Primary-source checks (17 December 2026)
-
-- **ePrint 2023/362**, Sattath and Wyborski: landing page confirms the
-  23 July 2024 revision. The arXiv v2 PDF was read; Definition 3 outputs
-  `(σ, msk, P)` and verification checks `PK_EC(Der(msk, P)) = pk` plus the
-  Picnic proof. This supports the article's description of an openly checked
-  master value and path alongside an earlier-preimage proof.
-- **ePrint 2026/1508**, Botta, Pospieszalski, Ragnoli and Ranvier: landing
-  page confirms the 7 December 2026 revision. Its abstract supports the
-  reported 0.50–0.55 MB derivation proofs, 0.35 MB signing proof, QBIP32,
-  separate derivation/signing proofs, and hierarchical unforgeability under
-  stated proof-system and key-exposure assumptions. The PDF endpoint returned
-  HTTP 403, so no full-text claim is made for this paper.
-- **BIP32:** the specification states that a parent extended public key plus
-  any non-hardened descendant private key is equivalent to the parent
-  extended private key. This directly supports the corrected line.
-- **BIP39:** the specification defines the appended SHA-256-derived checksum;
-  it is an error check, not extra secret entropy.
-- All five cited URLs returned HTTP 200 during review: both ePrint papers,
-  the arXiv record, and the BIP32/BIP39 specifications.
-
-## Figure and link checks
-
-- DejaVu Sans width audit: zero text overflow or out-of-bounds text in all
-  three `pq-lift-*.svg` files after the fixes.
-- PNG headers match SVG dimensions: secret/rules 640×650, search 460×620.
-- Built article contains exactly three figures and three images; all local
-  links and fragment anchors resolve.
-- Headless Chrome geometry at 1280×900: page width 1265/1265, all images
-  loaded, no distortion or clipping.
-- Headless Chrome geometry at 390×844: page width 390/390; secret and rules
-  figures scroll inside their own 354 px figure boxes at 113% scale; search
-  figure fits at 77%.
-- `thoughts/assets/pq-*.svg | wc -l` = 15, matching the index's “fifteen
-  diagrams” and the existing index link.
-
-## Executed checks on merged tree
+Final checks:
 
 ```text
-python3 site/build.py
-built 33 pages into .../site/public
-
-python3 site/check_assets.py
-checked 33 pages: 0 defect(s)
-
-python3 site/check_index_coverage.py
-checked 29 posts against index.md: 0 unlisted
-
-python3 site/test_model_naming.py
-Ran 2 tests ... OK
-
-git diff --check
-(no output)
+python3 site/build.py                 built 37 pages
+python3 site/check_assets.py          checked 37 pages: 0 defect(s)
+python3 site/check_index_coverage.py  checked 33 posts against index.md: 0 unlisted
+python3 site/test_model_naming.py     Ran 2 tests ... OK
+git diff --check                      clean
 ```
 
-## Integration and live publication
+SVG label widths were checked programmatically against the 616 px text bound,
+and headless Chrome captured each new page at 390x844. `site/check_layout_browser.mjs`
+was not run because the environment has no Playwright module.
 
-- Focused correction commit: `e5954e9`.
-- `origin/main` (`e8a432c`, the concurrent Grover/hash-preimage section) was
-  merged into the feature branch, preserving those 19 lines. Merge commit:
-  `969084b`.
-- `origin/main` was fast-forwarded `e8a432c..969084b`; no force push.
-- Live article:
-  <https://felixfelix-bot.github.io/fips-paid-exit-thoughts/pq-signature-lifting.html>
-  returned HTTP 200 and contained the corrected child-key and BIP39 wording.
-  Observed article SHA-256 prefix: `de56e92c8e4e`.
-- Live index returned HTTP 200 and contains `href="pq-signature-lifting.html"`.
-- All six live diagram URLs (SVG and PNG for secret, search, rules) returned
-  HTTP 200; SVG text includes the corrected figure wording.
-- This report and `PROGRESS.md` are committed as a documentation-only final
-  commit. They do not change the built site content; the article content
-  verified above is from `969084b`.
+## Sources fetched (2026-12-17)
 
-## Limitations
+**Cashu specifications and drafts**
 
-- No independent cryptographic audit, proof verification or implementation
-  measurement was performed. The article reports the authors' claims.
-- The 2026 paper was checked from its landing-page abstract, not its full PDF.
-- Figure legibility was checked by font metrics and headless-browser geometry,
-  not a human visual or assistive-technology review.
-- No wallet or Bitcoin output recovery, deployed recovery rule, or universal
-  wallet coverage is claimed.
+- `https://github.com/cashubtc/nuts/blob/14cda7b1b5af4ad9d9c6e5dc029b7debb59572d3/00.md`
+  (raw fetched; v3 BLS12-381, hash-to-curve, secret bytes, Schnorr signing rule,
+  pairing check).
+- `https://github.com/cashubtc/nuts/blob/14cda7b1b5af4ad9d9c6e5dc029b7debb59572d3/legacy/00.md`
+  and `.../02.md` (raw fetched; historical BDHKE and V3 keyset id `02`).
+- `https://api.github.com/repos/cashubtc/nuts/pulls/501` and
+  `https://github.com/cashubtc/nuts/pull/501` (metadata + body);
+  `https://raw.githubusercontent.com/cashubtc/nuts/refs/pull/501/head/501.md`
+  (254 lines), `.../tests/501-tests.md`, `.../00.md`, `.../02.md`, `.../13.md`;
+  comment `https://github.com/cashubtc/nuts/pull/501#issuecomment-7769588784`
+  (21,226 B / 522 B benchmark).
+- `https://api.github.com/repos/cashubtc/nuts/pulls/504` and
+  `https://github.com/cashubtc/nuts/pull/504`;
+  `https://raw.githubusercontent.com/cashubtc/nuts/refs/pull/504/head/XX.md`.
+- `https://raw.githubusercontent.com/SHRINCS/shrincs-bip/ab78e53e09736576adc53a76a0e6aa0efbc8b6b7/SHRINCS.md`
+  (draft BIP, SHA-256 alone, security proof TODO).
+
+**Research papers and venue**
+
+- `https://eprint.iacr.org/2025/2097` (abstract/HTML; PDF fetch returned 403).
+- `https://eprint.iacr.org/2025/895` (abstract/HTML; PDF returned 403).
+- `https://eprint.iacr.org/2026/109` (abstract/HTML; PDF returned 403).
+- `https://www.usenix.org/conference/usenixsecurity26/presentation/baum` and
+  `https://www.usenix.org/system/files/usenixsecurity26-baum.pdf` (USENIX
+  Security 26 metadata/abstract; PDF text checked for RO/QROM wording).
+- `https://eprint.iacr.org/2026/1084` (abstract/HTML; PDF returned 403).
+
+**Reference implementations**
+
+- `https://github.com/a1denvalu3/vole-mole` (API metadata: BSD-3-Clause),
+  `https://github.com/a1denvalu3/vole-mole/tree/cashu-nut-501` and branch API
+  (head `b2671e7586972c5ff1b36f8dd0a65107c24f80d3`).
+- `https://api.github.com/repos/cashubtc/cdk/pulls/3150` and
+  `https://github.com/cashubtc/cdk/pull/3150` (draft metadata, 14 Dec 2026,
+  5 commits, 123 files, Nutroot stack, limitations).
+
+## Gaps and caveats
+
+- NUT-501 and PR #504 are open drafts (GitHub API reports `draft: true` for
+  both); NUT-501 is not merged, and no audited deployment exists.
+- The 21,226 B V4 / 522 B V3 token comparison and 96.0 ms / 21.4 ms timings are
+  author-reported in a PR comment on one machine with an in-process mint and
+  SQLite; they were not independently reproduced here.
+- ePrint PDF endpoints returned HTTP 403 on 2026-12-17. Papers 2025/2097,
+  2025/895 and 2026/1084 were read from fetched abstract/HTML pages only; full
+  proofs and security models beyond those abstracts were not audited. PoMFRIT
+  also had the fetched USENIX PDF. No fetched source was upgraded to a QROM
+  claim.
+- No code audit was performed of `vole-mole` or CDK PR #3150; test counts and
+  status come from PR text/metadata, not execution of those repositories.
+- PR #504's spec is titled `NUT-XX: SHRINCS leaves`; "NUT-504" is shorthand
+  from the PR number. The SHRINCS BIP is still a draft with security proof TODO.
+- No ESP32 measurements were made; the ordered build list is a proposal.
+- The repo's Playwright geometry check was unavailable because Playwright is
+  not installed; figure text bounds and headless Chrome screenshots at 390 px
+  were checked instead.
