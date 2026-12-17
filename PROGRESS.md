@@ -1,3 +1,27 @@
+# Hash search limits — publication amendment
+
+DONE: extended `thoughts/pq-hash-functions.md` without removing the existing
+Grover section. Added beginner definitions of the black-box/oracle model, one
+marked answer among N, bounded-error query complexity, the Θ(√N) bound up to
+constants (BBBV lower bound + Grover upper bound, Zalka optimality), and the
+limits: query count is not runtime, and the bound is not a hash-specific
+security proof. Added a structural-cryptanalysis section explaining public
+design attacks, why they are outside the black-box assumptions and do not
+contradict the bound, collision versus preimage, the absence of a known
+Shor-style shortcut for full SHA-256/SHA3 (not an impossibility proof),
+reduced-round evidence/security margins, avalanche/XOR limits, and why hidden
+sponge state is not by itself a guarantee. Added a labelled comparison figure
+(`pq-hash-models.svg`/`.png`) and updated the index diagram count to sixteen.
+
+CHECKS: `site/build.py`; `check_assets.py`; `check_index_coverage.py`;
+`test_model_naming.py`; `git diff --check`; rendered HTML and Chrome geometry
+at 1280 and 390 px. Content commit: `956b49b`.
+
+NEXT: fetch and integrate current `origin/main`, re-run checks, push `main`
+without force, then verify the live page and figure URLs.
+
+## Earlier task: PQ signature-lifting
+
 # PQ signature-lifting — published
 
 DONE: reviewed the article against `origin/main`, corrected the non-hardened

@@ -1,3 +1,78 @@
+# Grover limits and structural hash cryptanalysis — publication report
+
+Status: content reviewed and committed on `pr/hash-search-limits`; integration
+and live verification are recorded below after publication.
+
+## What changed
+
+`thoughts/pq-hash-functions.md` keeps all prior material and adds two beginner
+sections after the existing Grover discussion:
+
+1. **What does the square-root bound actually prove?** Defines the black-box
+   oracle, one marked answer among N, bounded error and query complexity. States
+   the bounded-error quantum query complexity as Θ(√N) up to constants, with the
+   Ω(√N) lower bound, Grover's matching upper bound and Zalka's optimality. It
+   separates query count from runtime, notes that k marked answers change the
+   arithmetic, and says explicitly that the result is not a hash-specific proof.
+2. **Structural cryptanalysis: attacks that read the design.** Explains that
+   public round functions, schedules and permutations give attacks outside the
+   black-box model; such attacks do not contradict the generic lower bound.
+   Distinguishes collision from preimage, rejects an implied Shor-style
+   shortcut for full SHA-256/SHA3 while calling that an absence result rather
+   than an impossibility proof, and ties confidence to public scrutiny,
+   reduced-round analysis and security margins.
+
+The trust section now says avalanche/XOR mixing is a sanity check, not a proof,
+and the SHA-3 paragraph says a hidden internal state alone is not a security
+guarantee; capacity and permutation analysis matter. Added a 680×470 labelled
+comparison diagram (`pq-hash-models.svg`, with a 2× PNG for the full-size link)
+and changed the index from fifteen to sixteen diagrams.
+
+## Sources checked by fetch (17 December 2026)
+
+- BBBV, “Strengths and Weaknesses of Quantum Computing,”
+  [arXiv:quant-ph/9701001](https://arxiv.org/abs/quant-ph/9701001): HTTP 200.
+  Landing page confirms the four authors and the abstract's random-oracle lower
+  bound, described there as tight by Grover.
+- Zalka, “Grover's quantum searching algorithm is optimal,”
+  [arXiv:quant-ph/9711070](https://arxiv.org/abs/quant-ph/9711070): HTTP 200.
+  Abstract confirms the matching optimality bound and the π/4√N near-certain
+  query count.
+- NIST FIPS 180-4 and FIPS 202: the `csrc.nist.gov` landing pages returned 503
+  during this run, so the source entries use the official NIST DOI links
+  [10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4) and
+  [10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202); both returned
+  HTTP 200 `application/pdf` and the PDFs identify the expected standards.
+
+No citation was invented; the article reports these sources' scope, not an
+independent proof verification.
+
+## Rendered checks
+
+```text
+python3 site/build.py            built 33 pages
+python3 site/check_assets.py     checked 33 pages: 0 defect(s)
+python3 site/check_index_coverage.py  checked 29 posts: 0 unlisted
+python3 site/test_model_naming.py     Ran 2 tests: OK
+git diff --check                 no output
+```
+
+- Built `pq-hash-functions.html` contains both new `<h2>` sections, the new
+  figure and all prior sections.
+- Headless Chrome at 1280×900: page width 1265/1265, no horizontal overflow;
+  new SVG loaded at 1203×832 from 680×470 natural size, no aspect distortion.
+- Headless Chrome at 390×844: page width 390/390; the new figure uses the
+  existing `wide-scroll` pattern, box 354 px wide, image 720×498, scrollable and
+  at about 106% of natural size instead of being squeezed.
+- OCR of the rendered desktop and mobile sections confirmed the new prose and
+  figure labels; the mobile figure is intentionally horizontally scrollable.
+
+## Commit
+
+Content commit: `956b49b778fd4111f89b00127253e91541e2d0b6`.
+
+## Earlier report: PQ signature-lifting
+
 # PQ signature-lifting review and publication
 
 Status: reviewed, integrated with the concurrent `main` change, pushed to
