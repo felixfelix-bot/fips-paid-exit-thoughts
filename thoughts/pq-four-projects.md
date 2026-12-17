@@ -49,6 +49,8 @@ Measure serialized coin bytes, issuance traffic, rounds, peak memory and latency
 
 **Success criterion:** a reproducible feasibility report, including failure. Do not reduce security parameters to make a demonstration fit and then call it a secure solution. Do not use real value until the construction and implementation have appropriate independent review.
 
+**See also:** the [Cashu primer](pq-cashu-primer.md), [blind post-quantum signatures](pq-blind-signature-options.md) and [where blind PQC fits in Cashu](pq-blind-pqc-in-cashu.md) — the live NUT-501 proposal and what exists to run today.
+
 ## A useful order
 
 1. Run the signed-packet attack lab; understand keys and replay first.
