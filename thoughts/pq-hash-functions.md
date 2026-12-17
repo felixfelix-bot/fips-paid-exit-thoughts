@@ -43,7 +43,7 @@ SHA-3 uses the Keccak sponge construction. Conceptually, split a large internal 
 
 ![Sponge construction: input enters the rate portion, the permutation mixes the full state, and output is squeezed from the rate portion.](assets/pq-hash-sponge.svg)
 
-The permutation itself is invertible. That does not make the hash invertible: an attacker sees only the output portion, not the complete internal state. The capacity and construction determine the security bounds. This illustrates why “every internal operation must be one-way” is the wrong intuition.
+The permutation itself is invertible. That does not make the hash invertible: an attacker sees only the output portion, not the complete internal state. But a hidden internal state is not, by itself, a security guarantee either. The capacity size, the permutation's analyzed properties and the construction determine the security bounds. This illustrates why “every internal operation must be one-way” is the wrong intuition.
 
 SHAKE128 and SHAKE256 are extendable-output functions in the same standard: the caller chooses how many output bytes to request.[10] Asking for an enormous output does not create unlimited security; the capacity and algorithm still impose bounds. Conversely, truncating a digest too far makes attacks cheaper.
 
@@ -80,9 +80,36 @@ For an ideal 256-bit hash with a suitable search domain, this gives the familiar
 
 **Scaling:** adding two independent random secret bits doubles Grover's approximate query requirement, since √(2^(n+2)) = 2 × √(2^n). Larger quantum computers do not automatically change this law. More parallel processors, faster checking circuits and better error correction change practical resources, not the basic single-target exponent. See the [Shor-versus-Grover comparison](pq-one-foundations.md#shor-versus-grover-two-different-attacks).
 
+## What does the square-root bound actually prove?
+
+**The model.** Imagine a checker—an **oracle**—that takes a candidate input and answers “yes” only for the one marked answer among N possibilities. In the **black-box model**, an algorithm may call this checker but learns nothing else about the answer or the checker's implementation. **Bounded error** means the algorithm may fail with some fixed probability below one half; **query complexity** counts checker calls, not seconds or logic gates.
+
+For one marked answer among N, the bounded-error quantum query complexity of this search task is **Θ(√N)** up to constants. The lower bound is Ω(√N) [11], Grover's algorithm supplies the matching O(√N) upper bound, and Zalka showed the constant is optimal for any desired success probability [12]. For near-certain success, the cost is about (π/4)√N queries.
+
+**What it does not prove.** This is a theorem about a restricted model and one resource. It is not a guarantee that a deployed hash takes √N seconds to invert. Each oracle call is itself a reversible circuit for the hash, and state preparation, error correction, memory, circuit depth, parallel machines and classical checking all cost real resources. If there are k marked answers, the generic cost scales roughly as √(N/k), changing the arithmetic again.
+
+It is also **not a hash-specific security proof**. The bound says no black-box algorithm can beat √N queries; it does not inspect SHA-256's compression function or Keccak's permutation. An attack that uses the public design is not a black-box search, so the generic lower bound does not rule it out. That distinction is the bridge to the next section.
+
+<figure class="wide-scroll"><a class="fig-open" href="assets/pq-hash-models.png"><img src="assets/pq-hash-models.svg" alt="Two models compared: generic black-box search has a Θ(√N) bounded-error query bound; structural cryptanalysis uses the public algorithm and therefore sits outside the black-box assumptions. Neither is a full runtime or security proof."></a><figcaption><span class="hint">Scroll or tap for full size.</span> Two models compared: generic black-box search has a Θ(√N) bounded-error query bound; structural cryptanalysis uses the public algorithm and therefore sits outside the black-box assumptions. Neither is a full runtime or security proof.</figcaption></figure>
+
+## Structural cryptanalysis: attacks that read the design
+
+SHA-256 and SHA-3 are public algorithms. An attacker knows the round functions, constants, message schedule and sponge permutation. **Structural cryptanalysis** uses those details instead of treating the hash as an unopened box. Work in this area includes differential, linear, rotational, algebraic and meet-in-the-middle attacks, chosen-message collision search and analysis of reduced-round versions. A result on a reduced-round variant is evidence about the design's margin; it is not automatically a break of the full standard.
+
+This does not contradict Grover's bound. The bound constrains an algorithm that receives only yes/no answers from a generic checker. A structural attack uses additional public information—the algorithm's equations—and often targets a different problem. It can beat the generic cost for its target without violating a theorem about the black-box model. It evades the model's assumptions, not the laws of quantum mechanics.
+
+The attack goal matters:
+
+- A **collision** attack finds any pair x ≠ y with H(x) = H(y). The attacker has great freedom, and generic collision search is cheaper than generic preimage search. Known structural collision breaks of older hashes such as MD5 and SHA-1 do not imply that the same technique inverts SHA-256.
+- A **preimage** attack must hit a specified digest. A collision shortcut does not automatically provide a preimage, and a preimage result does not automatically give a collision. Grover's generic preimage estimate is about this second problem.
+
+For full SHA-256 and SHA3-256, the current public record contains no known Shor-style shortcut that inverts the hash efficiently, and no known attack comparable to Shor's break of elliptic-curve keys. That is a statement about what has been published and scrutinized, **not a mathematical impossibility proof**. Cryptanalysis improves, and any future structural claim must be judged on its reduced-round evidence, assumptions and resource costs.
+
 ## Why do we trust these functions?
 
 We do not have a general mathematical proof that SHA-256 or SHA-3 has no unexpectedly efficient attack. Confidence comes from a precise public design, extensive cryptanalysis, understood generic attacks, analysis of reduced-round variants and a security margin between attacked variants and the full construction. Standardization records the algorithm; it is not a promise of eternal invulnerability.
+
+**Avalanche is a sanity check, not a proof.** Good bit mixing, heavy use of XOR and a random-looking digest do not establish preimage or collision resistance. A weak construction can pass those tests. Confidence comes from the wider process: public design rationale, repeated attempts at structural cryptanalysis, reduced-round results that stop short of the full construction, and a deliberate margin between the two.
 
 A **random oracle** is an idealized model: every new input gets an independent random output, and repeated inputs get the same answer. Security proofs sometimes reason in that model. A deployed hash is a compact deterministic algorithm, not a literal table of independent random answers. The proof's model and the real function must not be conflated.
 
@@ -106,5 +133,7 @@ Checksums such as CRC are excellent for detecting accidental transmission corrup
 
 ## Sources
 
-[9] https://csrc.nist.gov/pubs/fips/180-4/upd1/final
-[10] https://csrc.nist.gov/pubs/fips/202/final
+[9] https://doi.org/10.6028/NIST.FIPS.180-4
+[10] https://doi.org/10.6028/NIST.FIPS.202
+[11] Charles H. Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani, “Strengths and Weaknesses of Quantum Computing,” arXiv:quant-ph/9701001. [arxiv.org/abs/quant-ph/9701001](https://arxiv.org/abs/quant-ph/9701001) — black-box quantum lower bound used for the search-model discussion.
+[12] Christof Zalka, “Grover's quantum searching algorithm is optimal,” arXiv:quant-ph/9711070. [arxiv.org/abs/quant-ph/9711070](https://arxiv.org/abs/quant-ph/9711070) — matching optimality bound for the queries.
