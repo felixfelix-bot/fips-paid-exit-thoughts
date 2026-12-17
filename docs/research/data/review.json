@@ -1,0 +1,350 @@
+{
+  "0": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "1": {
+    "category": "excluded_mining_hashrate",
+    "reason": "Bitcoin Cash hashrate volatility; no hash-function cryptanalysis."
+  },
+  "2": {
+    "category": "excluded_hash_implementation",
+    "reason": "Implementation/hashrate items (OpenSSL hash replacement, hashrate derivatives); engineering, not an attack."
+  },
+  "3": {
+    "category": "excluded_false_positive",
+    "reason": "\u201cBirthday\u201d refers to Bitcoin birthday statistics and SIGHASH naming; not a birthday attack."
+  },
+  "4": {
+    "category": "excluded_merkle_commitment",
+    "reason": "Merkle-tree quiz/terminology; no collision or preimage result."
+  },
+  "5": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Quantum-capable-adversary bounties; signature/quantum economics, not a hash break."
+  },
+  "6": {
+    "category": "excluded_merkle_commitment",
+    "reason": "Taproot hash-function requirements and differential power analysis; no SHA/RIPEMD cryptanalysis."
+  },
+  "7": {
+    "category": "excluded_hash_implementation",
+    "reason": "SHA-256 terminal animation; educational implementation aid."
+  },
+  "8": {
+    "category": "excluded_mining_hashrate",
+    "reason": "Post-halving hashrate statistics; mining data."
+  },
+  "9": {
+    "category": "excluded_hash_implementation",
+    "reason": "SIGHASH_ANYPREVOUT and gettxoutsetinfo hash_type; protocol/implementation."
+  },
+  "10": {
+    "category": "excluded_mining_hashrate",
+    "reason": "Mining hashrate/power analysis; no hash cryptanalysis."
+  },
+  "11": {
+    "category": "excluded_mining_hashrate",
+    "reason": "Mining-pool hashrate news."
+  },
+  "12": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "13": {
+    "category": "excluded_lightning_preimage_engineering",
+    "reason": "LND invoice preimage extraction CVE and hashrate index; Lightning engineering."
+  },
+  "14": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "15": {
+    "category": "excluded_mining_hashrate",
+    "reason": "Hashrate flows and MuHash3072 UTXO commitment implementation."
+  },
+  "16": {
+    "category": "excluded_lightning_preimage_engineering",
+    "reason": "AMP child-preimage derivation; Lightning payment engineering."
+  },
+  "17": {
+    "category": "excluded_mining_hashrate",
+    "reason": "SHA-256 ASIC overclocking and MuHash hash_type; mining/implementation."
+  },
+  "18": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "19": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "20": {
+    "category": "excluded_mining_hashrate",
+    "reason": "Mining hashrate news."
+  },
+  "21": {
+    "category": "excluded_mining_hashrate",
+    "reason": "China hashrate drop plus quantum-proofing proposal; mining/quantum, not hash cryptanalysis."
+  },
+  "22": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "23": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "24": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "25": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "26": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "27": {
+    "category": "excluded_lightning_preimage_engineering",
+    "reason": "RIPEMD-160 implementation port and PSBT hash-preimage fields; wallet engineering."
+  },
+  "28": {
+    "category": "excluded_hash_implementation",
+    "reason": "TXHASH proposal and ARMv8 SHA-2 intrinsics; protocol/implementation."
+  },
+  "29": {
+    "category": "excluded_mining_hashrate",
+    "reason": "ASIC hashrate/efficiency review."
+  },
+  "30": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Quantum discussion and invoice-description hash support; PQ/protocol, not a hash attack."
+  },
+  "31": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "32": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "33": {
+    "category": "excluded_hash_implementation",
+    "reason": "SIGHASH_SINGLE bug exposure; transaction-signature engineering."
+  },
+  "34": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "35": {
+    "category": "excluded_mining_hashrate",
+    "reason": "Oracle conditional payments and a hashrate-pool item; no hash-function attack."
+  },
+  "36": {
+    "category": "excluded_merkle_commitment",
+    "reason": "PNG MD5 hashquine art and MATT Merkle covenants; no new hash cryptanalysis."
+  },
+  "37": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "38": {
+    "category": "excluded_lightning_preimage_engineering",
+    "reason": "\u201cPreimage Stealer\u201d Lightning tooling and MATT; payment/commitment engineering."
+  },
+  "39": {
+    "category": "excluded_mining_hashrate",
+    "reason": "Weather-driven hashrate drop news."
+  },
+  "40": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "41": {
+    "category": "included_hash_attack",
+    "reason": "Two genuine RIPEMD-160/SHA-256 collision papers, plus unrelated mining items."
+  },
+  "42": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "43": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "44": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "45": {
+    "category": "excluded_lightning_preimage_engineering",
+    "reason": "BOLT-11 payment-hash commitment flaw; Lightning protocol, not SHA/RIPEMD."
+  },
+  "46": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "47": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "48": {
+    "category": "excluded_lightning_preimage_engineering",
+    "reason": "Electrum payment_preimage validation CVE and network hashrate; engineering."
+  },
+  "49": {
+    "category": "excluded_mining_hashrate",
+    "reason": "MDK hashboard and hash_serialized2 fix; mining/implementation."
+  },
+  "50": {
+    "category": "excluded_hash_implementation",
+    "reason": "Blake3-in-BitVM transaction demo; hash implementation, not cryptanalysis."
+  },
+  "51": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "52": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Quantum Cats, TXHASH stacking and hashrate review; PQ/protocol/mining."
+  },
+  "53": {
+    "category": "included_adjacent_pow_preimage",
+    "reason": "Partial-preimage economics against PoW mining; not a SHA-256 compression-function break."
+  },
+  "54": {
+    "category": "included_secondary_claim",
+    "reason": "Tweet announcing a practical 31-step SHA-256 collision; no paper URL in the tweet. Also contains an unrelated quantum-mining paper."
+  },
+  "55": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Post-quantum linkable ring signatures; signature scheme, not a hash attack."
+  },
+  "56": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "57": {
+    "category": "excluded_merkle_commitment",
+    "reason": "Merkle-tree covenants, P2QRH and script hashing; commitments/PQ."
+  },
+  "58": {
+    "category": "excluded_merkle_commitment",
+    "reason": "Electrum Merkle proofs, PAKE wallets and mining shares; commitments/engineering."
+  },
+  "59": {
+    "category": "excluded_merkle_commitment",
+    "reason": "Core Merkle leaf-node weakness; consensus/commitment engineering."
+  },
+  "60": {
+    "category": "excluded_mining_hashrate",
+    "reason": "Game theory of quantum mining; mining economics, not a hash-function attack."
+  },
+  "61": {
+    "category": "included_adjacent_collision_construction",
+    "reason": "ColliderScript uses generic 160-bit hash collisions to build covenants; not a new collision attack."
+  },
+  "62": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "63": {
+    "category": "included_hash_attack",
+    "reason": "Practical 31-step SHA-256 collision paper, plus PQ-policy items."
+  },
+  "64": {
+    "category": "excluded_hash_implementation",
+    "reason": "MuHash3072 modular-inverse implementation; UTXO commitment engineering."
+  },
+  "65": {
+    "category": "excluded_false_positive",
+    "reason": "UTXOracle price-estimation project; \u201coracle\u201d only, no hash result."
+  },
+  "66": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Hashed-key PQ recovery, BIP-360 and hashpool; PQ/mining, not hash cryptanalysis."
+  },
+  "67": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "68": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Bitcoin quantum status/migration and a sighash PSBT fix; PQ/protocol."
+  },
+  "69": {
+    "category": "excluded_hash_implementation",
+    "reason": "TXHASH fee/sponsor proposal; transaction introspection, not hashing cryptanalysis."
+  },
+  "70": {
+    "category": "excluded_merkle_commitment",
+    "reason": "Post-quantum Taproot commitment analysis, PQ migration and Monero hashrate; no SHA/RIPEMD attack."
+  },
+  "71": {
+    "category": "excluded_merkle_commitment",
+    "reason": "Merkle-branch visualization and sighash midstate cache; commitment/implementation."
+  },
+  "72": {
+    "category": "excluded_lightning_preimage_engineering",
+    "reason": "Eclair preimage-extraction exploit; Lightning payment engineering."
+  },
+  "73": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "PQ signature aggregation, ambiguous Merkle roots and mining news; PQ/consensus/mining."
+  },
+  "74": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Hash-based signature survey and hashrate dynamics; signature/mining, not a hash attack."
+  },
+  "75": {
+    "category": "included_hash_attack",
+    "reason": "New semi-free-start RIPEMD-160 collision attacks, plus SHA-256 ASIC thermodynamics."
+  },
+  "76": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Taproot quantum spend paths, Falcon proposal and SHRINCS; PQ signatures."
+  },
+  "77": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Lattice HD wallets, WOTS-Tree, Binohash and BIP-360 Merkle root; PQ/signature/commitment."
+  },
+  "78": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Quantum ECC resource estimates, SHRIMPS and pluggable SHA-256 compression; PQ/implementation."
+  },
+  "79": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Quantum-safe Bitcoin proposals and Merkle/PoW kernel flags; PQ/consensus."
+  },
+  "80": {
+    "category": "excluded_merkle_commitment",
+    "reason": "Guix hash matching, PQ transport, Merkle internal-node preimages; engineering/commitment."
+  },
+  "81": {
+    "category": "no_hash_keyword",
+    "reason": "No hash/preimage/collision term in the agenda text."
+  },
+  "82": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "Entropy visualizer, quantum miners and PQ witness commitment; education/mining/PQ."
+  },
+  "83": {
+    "category": "included_hash_attack",
+    "reason": "Improved 42-step RIPEMD-160 collision paper, plus PQ-policy items."
+  },
+  "84": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "PRAWNS threshold hash-based signatures, tagged-hash convention and preimage handling; signatures/protocol."
+  },
+  "85": {
+    "category": "excluded_merkle_commitment",
+    "reason": "FlatMerkle commitments, hash-preimage descriptors and PQ Lightning; commitments/engineering."
+  },
+  "86": {
+    "category": "excluded_pq_or_hash_signature",
+    "reason": "PQ/hash-based signatures, SPHINCS security formula, hashrate hijack and a hash puzzle; no SHA/RIPEMD break."
+  }
+}

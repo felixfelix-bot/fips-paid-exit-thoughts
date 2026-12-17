@@ -1,0 +1,4380 @@
+[
+  {
+    "seminar": 0,
+    "date": "2019-10-16",
+    "source_file": "2019-10-16-socratic-seminar-0.md",
+    "source_bytes": 440,
+    "source_sha256": "0ac004daa2e6125fda2fae7e62377eac497dddb6338a340fce507c90e63227d4",
+    "title": "Socratic Seminar #0",
+    "site_url": "https://bitdevs.berlin/2019/10/16/socratic-seminar-0.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 4721,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 1,
+    "date": "2019-11-21",
+    "source_file": "2019-11-21-socratic-seminar-1.md",
+    "source_bytes": 8372,
+    "source_sha256": "b2149358fd8a3d85167329736f500c51a89979cc35f9a6842d4b17c81325a80c",
+    "title": "Socratic Seminar #1",
+    "site_url": "https://bitdevs.berlin/2019/11/21/socratic-seminar-1.html",
+    "keyword_terms": "hashrate;hashrate-volatility-increase",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 1,
+        "date": "2019-11-21",
+        "line": 61,
+        "terms": "hashrate;hashrate-volatility-increase",
+        "context": "- [Bitcoin Cash Hashrate Volatiility](https://blog.bitmex.com/bitcoin-cashs-october-2019-hashrate-volatility-increase/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 1,
+        "date": "2019-11-21",
+        "section": "InfoSec",
+        "link_title": "Bitcoin Cash Hashrate Volatiility",
+        "url": "https://blog.bitmex.com/bitcoin-cashs-october-2019-hashrate-volatility-increase/",
+        "line": 61,
+        "terms": "hashrate;hashrate-volatility-increase"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 15036,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "Bitcoin Cash hashrate volatility; no hash-function cryptanalysis."
+  },
+  {
+    "seminar": 2,
+    "date": "2019-12-12",
+    "source_file": "2019-12-12-socratic-seminar-2.md",
+    "source_bytes": 7145,
+    "source_sha256": "53882458e935e922e82cfb8a8d0b1607f6651f4680817c41c0071fc904875854",
+    "title": "Socratic Seminar #2",
+    "site_url": "https://bitdevs.berlin/2019/12/12/socratic-seminar-2.html",
+    "keyword_terms": "hash;hashrate",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 2,
+        "date": "2019-12-12",
+        "line": 64,
+        "terms": "hash",
+        "context": "- see also [Replace OpenSSL hash functions with built-in implementations](https://github.com/bitcoin/bitcoin/pull/4100)"
+      },
+      {
+        "seminar": 2,
+        "date": "2019-12-12",
+        "line": 95,
+        "terms": "hashrate",
+        "context": "- [on-chain hashrate derivatives using timelocks](https://twitter.com/somsenruben/status/1194993848180568064)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 2,
+        "date": "2019-12-12",
+        "section": "Bitcoin Core",
+        "link_title": "Replace OpenSSL hash functions with built-in implementations",
+        "url": "https://github.com/bitcoin/bitcoin/pull/4100",
+        "line": 64,
+        "terms": "hash"
+      },
+      {
+        "seminar": 2,
+        "date": "2019-12-12",
+        "section": "Miscellaneous",
+        "link_title": "on-chain hashrate derivatives using timelocks",
+        "url": "https://twitter.com/somsenruben/status/1194993848180568064",
+        "line": 95,
+        "terms": "hashrate"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 13503,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_hash_implementation",
+    "review_reason": "Implementation/hashrate items (OpenSSL hash replacement, hashrate derivatives); engineering, not an attack."
+  },
+  {
+    "seminar": 3,
+    "date": "2020-01-07",
+    "source_file": "2020-01-07-socratic-seminar-3.md",
+    "source_bytes": 8630,
+    "source_sha256": "cd2f7febb0c3adabe2d2e5ebef332b924bfa3f2fd65c0c63a46f16f7d3006a24",
+    "title": "Socratic Seminar #3",
+    "site_url": "https://bitdevs.berlin/2020/01/07/socratic-seminar-3.html",
+    "keyword_terms": "birthday;hash_noinput",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 3,
+        "date": "2020-01-07",
+        "line": 16,
+        "terms": "birthday",
+        "context": "- [Bitcoin 11th birthday statistics](https://bitcoinmagazine.com/articles/happy-birthday-bitcoin-heres-a-look-at-bitcoins-11th-year-by-the-numbers)"
+      },
+      {
+        "seminar": 3,
+        "date": "2020-01-07",
+        "line": 140,
+        "terms": "hash_noinput",
+        "context": "- d) SIGHASH_NOINPUT"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 3,
+        "date": "2020-01-07",
+        "section": "Network data/statistics",
+        "link_title": "Bitcoin 11th birthday statistics",
+        "url": "https://bitcoinmagazine.com/articles/happy-birthday-bitcoin-heres-a-look-at-bitcoins-11th-year-by-the-numbers",
+        "line": 16,
+        "terms": "birthday"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 15943,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_false_positive",
+    "review_reason": "\u201cBirthday\u201d refers to Bitcoin birthday statistics and SIGHASH naming; not a birthday attack."
+  },
+  {
+    "seminar": 4,
+    "date": "2020-02-11",
+    "source_file": "2020-02-11-socratic-seminar-4.md",
+    "source_bytes": 8152,
+    "source_sha256": "208e5de3d550dc250c60dcf4c8b4ad2eaa0f9e7fbadfafcc59596c996d733c54",
+    "title": "Socratic Seminar #4",
+    "site_url": "https://bitdevs.berlin/2020/02/11/socratic-seminar-4.html",
+    "keyword_terms": "merkle",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 4,
+        "date": "2020-02-11",
+        "line": 114,
+        "terms": "merkle",
+        "context": "- d) Another name for the root of the Merkle tree"
+      }
+    ],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 14878,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "Merkle-tree quiz/terminology; no collision or preimage result."
+  },
+  {
+    "seminar": 5,
+    "date": "2020-03-10",
+    "source_file": "2020-03-10-socratic-seminar-5.md",
+    "source_bytes": 6473,
+    "source_sha256": "c52ae2b794e362d82f94694dd7520a3d2c3f2e15bf50eb4bbf5bd975478f96b8",
+    "title": "Socratic Seminar #5",
+    "site_url": "https://bitdevs.berlin/2020/03/10/socratic-seminar-5.html",
+    "keyword_terms": "quantum",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 5,
+        "date": "2020-03-10",
+        "line": 46,
+        "terms": "quantum",
+        "context": "- [Bitcoin Crypto\u2013Bounties for Quantum Capable Adversaries](https://eprint.iacr.org/2020/186.pdf)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 5,
+        "date": "2020-03-10",
+        "section": "Research",
+        "link_title": "Bitcoin Crypto\u2013Bounties for Quantum Capable Adversaries",
+        "url": "https://eprint.iacr.org/2020/186.pdf",
+        "line": 46,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12477,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Quantum-capable-adversary bounties; signature/quantum economics, not a hash break."
+  },
+  {
+    "seminar": 6,
+    "date": "2020-04-14",
+    "source_file": "2020-04-14-socratic-seminar-6.md",
+    "source_bytes": 9253,
+    "source_sha256": "b0c0d4f3791ce7664eedbc90eb0da60911a666bbd69e630c19aa8d3462bf79a9",
+    "title": "Socratic Seminar #6",
+    "site_url": "https://bitdevs.berlin/2020/04/14/socratic-seminar-6.html",
+    "keyword_terms": "differential;hash",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 6,
+        "date": "2020-04-14",
+        "line": 15,
+        "terms": "hash",
+        "context": "- [Hash function requirements for Taproot](https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-March/017670.html)"
+      },
+      {
+        "seminar": 6,
+        "date": "2020-04-14",
+        "line": 16,
+        "terms": "differential",
+        "context": "- [Mitigating Differential Power Analysis in BIP-340](https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-March/017709.html)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 6,
+        "date": "2020-04-14",
+        "section": "bitcoin-dev",
+        "link_title": "Hash function requirements for Taproot",
+        "url": "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-March/017670.html",
+        "line": 15,
+        "terms": "hash"
+      },
+      {
+        "seminar": 6,
+        "date": "2020-04-14",
+        "section": "bitcoin-dev",
+        "link_title": "Mitigating Differential Power Analysis in BIP-340",
+        "url": "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-March/017709.html",
+        "line": 16,
+        "terms": "differential"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 15707,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "Taproot hash-function requirements and differential power analysis; no SHA/RIPEMD cryptanalysis."
+  },
+  {
+    "seminar": 7,
+    "date": "2020-05-12",
+    "source_file": "2020-05-12-socratic-seminar-7.md",
+    "source_bytes": 6559,
+    "source_sha256": "d7f747b8f44a927e1987e9b0e1a2cbf01c0f0004bf0d2b7ececd9fceca1284e0",
+    "title": "Socratic Seminar #7",
+    "site_url": "https://bitdevs.berlin/2020/05/12/socratic-seminar-7.html",
+    "keyword_terms": "hashrate;oracle;sha-256;sha256",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 7,
+        "date": "2020-05-12",
+        "line": 35,
+        "terms": "sha-256;sha256",
+        "context": "- [SHA-256 animation in your terminal](https://github.com/in3rsha/sha256-animation)"
+      },
+      {
+        "seminar": 7,
+        "date": "2020-05-12",
+        "line": 104,
+        "terms": "oracle",
+        "context": "- b) query nChain\u2122 oracle once per day"
+      },
+      {
+        "seminar": 7,
+        "date": "2020-05-12",
+        "line": 114,
+        "terms": "hashrate",
+        "context": "6. What hashrate secured the Bitcoin network last halving in July 2016 in comparison to todays 120 EH/s?"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 7,
+        "date": "2020-05-12",
+        "section": "Miscellaneous",
+        "link_title": "SHA-256 animation in your terminal",
+        "url": "https://github.com/in3rsha/sha256-animation",
+        "line": 35,
+        "terms": "sha-256;sha256"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12784,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_hash_implementation",
+    "review_reason": "SHA-256 terminal animation; educational implementation aid."
+  },
+  {
+    "seminar": 8,
+    "date": "2020-06-09",
+    "source_file": "2020-06-09-socratic-seminar-8.md",
+    "source_bytes": 5084,
+    "source_sha256": "2437df6ddfc274c520195af541ae54876143e3ee84f688b82b95f42c147e4279",
+    "title": "Socratic Seminar #8",
+    "site_url": "https://bitdevs.berlin/2020/06/09/socratic-seminar-8.html",
+    "keyword_terms": "hashrate",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 8,
+        "date": "2020-06-09",
+        "line": 38,
+        "terms": "hashrate",
+        "context": "- [Hashrate statistics after the halving on May 13th](https://fork.lol/pow/hashrate)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 8,
+        "date": "2020-06-09",
+        "section": "Miscellaneous",
+        "link_title": "Hashrate statistics after the halving on May 13th",
+        "url": "https://fork.lol/pow/hashrate",
+        "line": 38,
+        "terms": "hashrate"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10747,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "Post-halving hashrate statistics; mining data."
+  },
+  {
+    "seminar": 9,
+    "date": "2020-07-14",
+    "source_file": "2020-07-14-socratic-seminar-9.md",
+    "source_bytes": 5656,
+    "source_sha256": "a4f1766b35cef7f6d465dcf346bfd449beca5a10283d3e39635fe737004d86f4",
+    "title": "Socratic Seminar #9",
+    "site_url": "https://bitdevs.berlin/2020/07/14/socratic-seminar-9.html",
+    "keyword_terms": "hash_anyprevout;hash_type",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 9,
+        "date": "2020-07-14",
+        "line": 44,
+        "terms": "hash_anyprevout",
+        "context": "- [BIP 118 and SIGHASH_ANYPREVOUT](https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-July/018038.html)"
+      },
+      {
+        "seminar": 9,
+        "date": "2020-07-14",
+        "line": 72,
+        "terms": "hash_type",
+        "context": "- [Add gettxoutsetinfo hash_type option #19328](https://github.com/bitcoin/bitcoin/pull/19328)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 9,
+        "date": "2020-07-14",
+        "section": "bitcoin-dev",
+        "link_title": "BIP 118 and SIGHASH_ANYPREVOUT",
+        "url": "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-July/018038.html",
+        "line": 44,
+        "terms": "hash_anyprevout"
+      },
+      {
+        "seminar": 9,
+        "date": "2020-07-14",
+        "section": "Bitcoin Core",
+        "link_title": "Add gettxoutsetinfo hash_type option #19328",
+        "url": "https://github.com/bitcoin/bitcoin/pull/19328",
+        "line": 72,
+        "terms": "hash_type"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11530,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_hash_implementation",
+    "review_reason": "SIGHASH_ANYPREVOUT and gettxoutsetinfo hash_type; protocol/implementation."
+  },
+  {
+    "seminar": 10,
+    "date": "2020-08-11",
+    "source_file": "2020-08-11-socratic-seminar-10.md",
+    "source_bytes": 5726,
+    "source_sha256": "6955d41e8065559ee4e3609904da27186066674536044ed2be8981e19378945b",
+    "title": "Socratic Seminar #10",
+    "site_url": "https://bitdevs.berlin/2020/08/11/socratic-seminar-10.html",
+    "keyword_terms": "hashpower;hashpower-part-i;hashrate;hashrate-and-power-analysis-bitooda-research-ebc25f5650bf",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 10,
+        "date": "2020-08-11",
+        "line": 25,
+        "terms": "hashrate;hashrate-and-power-analysis-bitooda-research-ebc25f5650bf",
+        "context": "- [Bitcoin Mining Hashrate and Power Analysis](https://medium.com/@BitOoda/bitcoin-mining-hashrate-and-power-analysis-bitooda-research-ebc25f5650bf)"
+      },
+      {
+        "seminar": 10,
+        "date": "2020-08-11",
+        "line": 30,
+        "terms": "hashpower;hashpower-part-i",
+        "context": "- [The Alchemy of Hashpower](https://www.aniccaresearch.tech/blog/the-alchemy-of-hashpower-part-i)"
+      },
+      {
+        "seminar": 10,
+        "date": "2020-08-11",
+        "line": 37,
+        "terms": "hashrate",
+        "context": "- [New Statistical Model for Bitcoin\u2019s Hashrate](https://blog.kraken.com/post/5719/kraken-intelligence-introduces-new-statistical-model-for-bitcoins-hashrate/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 10,
+        "date": "2020-08-11",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Bitcoin Mining Hashrate and Power Analysis",
+        "url": "https://medium.com/@BitOoda/bitcoin-mining-hashrate-and-power-analysis-bitooda-research-ebc25f5650bf",
+        "line": 25,
+        "terms": "hashrate;hashrate-and-power-analysis-bitooda-research-ebc25f5650bf"
+      },
+      {
+        "seminar": 10,
+        "date": "2020-08-11",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "The Alchemy of Hashpower",
+        "url": "https://www.aniccaresearch.tech/blog/the-alchemy-of-hashpower-part-i",
+        "line": 30,
+        "terms": "hashpower;hashpower-part-i"
+      },
+      {
+        "seminar": 10,
+        "date": "2020-08-11",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "New Statistical Model for Bitcoin\u2019s Hashrate",
+        "url": "https://blog.kraken.com/post/5719/kraken-intelligence-introduces-new-statistical-model-for-bitcoins-hashrate/",
+        "line": 37,
+        "terms": "hashrate"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11380,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "Mining hashrate/power analysis; no hash cryptanalysis."
+  },
+  {
+    "seminar": 11,
+    "date": "2020-09-08",
+    "source_file": "2020-09-08-socratic-seminar-11.md",
+    "source_bytes": 8141,
+    "source_sha256": "18df0048c47561c2896066410f9fc9703e3515e7e1d27208081356cee371a6f2",
+    "title": "Socratic Seminar #11",
+    "site_url": "https://bitdevs.berlin/2020/09/08/socratic-seminar-11.html",
+    "keyword_terms": "hash-rate-rainstorms-china;hashrate",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 11,
+        "date": "2020-09-08",
+        "line": 34,
+        "terms": "hash-rate-rainstorms-china;hashrate",
+        "context": "- [Top Bitcoin Mining Pools See 15% Hashrate Drop Amid Continuous Rainstorms in China](https://www.coindesk.com/bitcoin-mining-hash-rate-rainstorms-china)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 11,
+        "date": "2020-09-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Top Bitcoin Mining Pools See 15% Hashrate Drop Amid Continuous Rainstorms in China",
+        "url": "https://www.coindesk.com/bitcoin-mining-hash-rate-rainstorms-china",
+        "line": 34,
+        "terms": "hash-rate-rainstorms-china;hashrate"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 14223,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "Mining-pool hashrate news."
+  },
+  {
+    "seminar": 12,
+    "date": "2020-10-13",
+    "source_file": "2020-10-13-socratic-seminar-12.md",
+    "source_bytes": 7057,
+    "source_sha256": "ab2d4d756b78843e25307b0ee3be016135b82e560319511bf94e9c1c97a0840e",
+    "title": "Socratic Seminar #12",
+    "site_url": "https://bitdevs.berlin/2020/10/13/socratic-seminar-12.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 13157,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 13,
+    "date": "2020-11-10",
+    "source_file": "2020-11-10-socratic-seminar-13.md",
+    "source_bytes": 6012,
+    "source_sha256": "1f9f226ffc67493bfdee631fed7cf8d8918dec430f6061d85590abedecaeeb7d",
+    "title": "Socratic Seminar #13",
+    "site_url": "https://bitdevs.berlin/2020/11/10/socratic-seminar-13.html",
+    "keyword_terms": "hashrate;hashrateindex;oracle;preimage",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 13,
+        "date": "2020-11-10",
+        "line": 23,
+        "terms": "preimage",
+        "context": "- [CVE-2020-26896: LND Invoice Preimage Extraction](https://lists.linuxfoundation.org/pipermail/lightning-dev/2020-October/002857.html)"
+      },
+      {
+        "seminar": 13,
+        "date": "2020-11-10",
+        "line": 29,
+        "terms": "hashrate;hashrateindex",
+        "context": "- [Hashrate Index](https://hashrateindex.com/)"
+      },
+      {
+        "seminar": 13,
+        "date": "2020-11-10",
+        "line": 51,
+        "terms": "oracle",
+        "context": "- [DLC: Oracle Public Key Distribution](https://suredbits.com/dlc-key-management-pt-3-oracle-public-key-distribution/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 13,
+        "date": "2020-11-10",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "CVE-2020-26896: LND Invoice Preimage Extraction",
+        "url": "https://lists.linuxfoundation.org/pipermail/lightning-dev/2020-October/002857.html",
+        "line": 23,
+        "terms": "preimage"
+      },
+      {
+        "seminar": 13,
+        "date": "2020-11-10",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Hashrate Index",
+        "url": "https://hashrateindex.com/",
+        "line": 29,
+        "terms": "hashrate;hashrateindex"
+      },
+      {
+        "seminar": 13,
+        "date": "2020-11-10",
+        "section": "Miscellaneous",
+        "link_title": "DLC: Oracle Public Key Distribution",
+        "url": "https://suredbits.com/dlc-key-management-pt-3-oracle-public-key-distribution/",
+        "line": 51,
+        "terms": "oracle"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11722,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_lightning_preimage_engineering",
+    "review_reason": "LND invoice preimage extraction CVE and hashrate index; Lightning engineering."
+  },
+  {
+    "seminar": 14,
+    "date": "2020-12-08",
+    "source_file": "2020-12-08-socratic-seminar-14.md",
+    "source_bytes": 5575,
+    "source_sha256": "5c30f5f5e85e176c075b8375f23a129e9d208b663ab5ec72da4a7a78569417cf",
+    "title": "Socratic Seminar #14",
+    "site_url": "https://bitdevs.berlin/2020/12/08/socratic-seminar-14.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 11020,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 15,
+    "date": "2021-01-12",
+    "source_file": "2021-01-12-socratic-seminar-15.md",
+    "source_bytes": 5399,
+    "source_sha256": "9074068a755433e8203f859329142220346d13c5c765e4f1156aa619dd82aa09",
+    "title": "Socratic Seminar #15",
+    "site_url": "https://bitdevs.berlin/2021/01/12/socratic-seminar-15.html",
+    "keyword_terms": "hash3072;hashrate;hashrate-flows",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 15,
+        "date": "2021-01-12",
+        "line": 43,
+        "terms": "hashrate;hashrate-flows",
+        "context": "- [Hashrate flows: 2020 from the crypto miner\u2019s perspective](https://f2pool.io/mining/insights/20201231-hashrate-flows/)"
+      },
+      {
+        "seminar": 15,
+        "date": "2021-01-12",
+        "line": 73,
+        "terms": "hash3072",
+        "context": "- [Add MuHash3072 implementation #19055](https://github.com/bitcoin/bitcoin/pull/19055)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 15,
+        "date": "2021-01-12",
+        "section": "Miscellaneous",
+        "link_title": "Hashrate flows: 2020 from the crypto miner\u2019s perspective",
+        "url": "https://f2pool.io/mining/insights/20201231-hashrate-flows/",
+        "line": 43,
+        "terms": "hashrate;hashrate-flows"
+      },
+      {
+        "seminar": 15,
+        "date": "2021-01-12",
+        "section": "Bitcoin Core",
+        "link_title": "Add MuHash3072 implementation #19055",
+        "url": "https://github.com/bitcoin/bitcoin/pull/19055",
+        "line": 73,
+        "terms": "hash3072"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11047,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "Hashrate flows and MuHash3072 UTXO commitment implementation."
+  },
+  {
+    "seminar": 16,
+    "date": "2021-02-09",
+    "source_file": "2021-02-09-socratic-seminar-16.md",
+    "source_bytes": 6058,
+    "source_sha256": "0a37b42e4e7dd178363addaac37cf9460ce8ad8d66528d3d3fb65f1d0ad4c4c5",
+    "title": "Socratic Seminar #16",
+    "site_url": "https://bitdevs.berlin/2021/02/09/socratic-seminar-16.html",
+    "keyword_terms": "hash;preimage",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 16,
+        "date": "2021-02-09",
+        "line": 81,
+        "terms": "hash;preimage",
+        "context": "- [amp: introduce child preimage and hash derivation by cfromknecht \u00b7 Pull Request #4162 \u00b7 lightningnetwork/lnd](https://github.com/lightningnetwork/lnd/pull/4162)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 16,
+        "date": "2021-02-09",
+        "section": "lnd",
+        "link_title": "amp: introduce child preimage and hash derivation by cfromknecht \u00b7 Pull Request #4162 \u00b7 lightningnetwork/lnd",
+        "url": "https://github.com/lightningnetwork/lnd/pull/4162",
+        "line": 81,
+        "terms": "hash;preimage"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11795,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_lightning_preimage_engineering",
+    "review_reason": "AMP child-preimage derivation; Lightning payment engineering."
+  },
+  {
+    "seminar": 17,
+    "date": "2021-03-09",
+    "source_file": "2021-03-09-socratic-seminar-17.md",
+    "source_bytes": 7114,
+    "source_sha256": "f8ce11fe00de80d92c4a9f60553dd4e8f9ac0be729dc3004a67bbed50b20582c",
+    "title": "Socratic Seminar #17",
+    "site_url": "https://bitdevs.berlin/2021/03/09/socratic-seminar-17.html",
+    "keyword_terms": "hash;hash_type;oracle;sha-256",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 17,
+        "date": "2021-03-09",
+        "line": 29,
+        "terms": "sha-256",
+        "context": "- [Autotuning vs. Overclocking for Bitcoin Miners (SHA-256 ASICs)](https://braiins.com/blog/autotuning-vs-overclocking-for-bitcoin-miners-sha-256-asics )"
+      },
+      {
+        "seminar": 17,
+        "date": "2021-03-09",
+        "line": 44,
+        "terms": "oracle",
+        "context": "- [Release of Suredbits Oracle Explorer and Krystal Bull](https://suredbits.com/release-of-suredbits-oracle-explorer-and-krystal-bull/)"
+      },
+      {
+        "seminar": 17,
+        "date": "2021-03-09",
+        "line": 88,
+        "terms": "hash;hash_type",
+        "context": "- [Add hash_type MUHASH for gettxoutsetinfo #19145](https://github.com/bitcoin/bitcoin/pull/19145)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 17,
+        "date": "2021-03-09",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Autotuning vs. Overclocking for Bitcoin Miners (SHA-256 ASICs)",
+        "url": "https://braiins.com/blog/autotuning-vs-overclocking-for-bitcoin-miners-sha-256-asics",
+        "line": 29,
+        "terms": "sha-256"
+      },
+      {
+        "seminar": 17,
+        "date": "2021-03-09",
+        "section": "Miscellaneous",
+        "link_title": "Release of Suredbits Oracle Explorer and Krystal Bull",
+        "url": "https://suredbits.com/release-of-suredbits-oracle-explorer-and-krystal-bull/",
+        "line": 44,
+        "terms": "oracle"
+      },
+      {
+        "seminar": 17,
+        "date": "2021-03-09",
+        "section": "Bitcoin Core",
+        "link_title": "Add hash_type MUHASH for gettxoutsetinfo #19145",
+        "url": "https://github.com/bitcoin/bitcoin/pull/19145",
+        "line": 88,
+        "terms": "hash;hash_type"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 13192,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "SHA-256 ASIC overclocking and MuHash hash_type; mining/implementation."
+  },
+  {
+    "seminar": 18,
+    "date": "2021-04-13",
+    "source_file": "2021-04-13-socratic-seminar-18.md",
+    "source_bytes": 5636,
+    "source_sha256": "aeb6d4430974bd80616f948f0dac8c6a3485c9c080f78b0493091912f1e125f6",
+    "title": "Socratic Seminar #18",
+    "site_url": "https://bitdevs.berlin/2021/04/13/socratic-seminar-18.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 11381,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 19,
+    "date": "2021-05-11",
+    "source_file": "2021-05-11-socratic-seminar-19.md",
+    "source_bytes": 3860,
+    "source_sha256": "7dfbe006f2b57f6ce69675aad85a937a9faf0feafbd0cd9692f765b81ec5fd19",
+    "title": "Socratic Seminar #19",
+    "site_url": "https://bitdevs.berlin/2021/05/11/socratic-seminar-19.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 9222,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 20,
+    "date": "2021-06-08",
+    "source_file": "2021-06-08-socratic-seminar-20.md",
+    "source_bytes": 6689,
+    "source_sha256": "d63b63ce96f9f914c40811802162a30db08bfb47dd9d870c12c66c1ac9c571e5",
+    "title": "Socratic Seminar #20",
+    "site_url": "https://bitdevs.berlin/2021/06/08/socratic-seminar-20.html",
+    "keyword_terms": "hash",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 20,
+        "date": "2021-06-08",
+        "line": 28,
+        "terms": "hash",
+        "context": "- [Bitcoin hash rate drops as Sichuan miners face short-term power cap](https://www.reuters.com/technology/iran-bans-cryptocurrency-mining-4-months-amid-power-cuts-2021-05-26/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 20,
+        "date": "2021-06-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Bitcoin hash rate drops as Sichuan miners face short-term power cap",
+        "url": "https://www.reuters.com/technology/iran-bans-cryptocurrency-mining-4-months-amid-power-cuts-2021-05-26/",
+        "line": 28,
+        "terms": "hash"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12526,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "Mining hashrate news."
+  },
+  {
+    "seminar": 21,
+    "date": "2021-07-13",
+    "source_file": "2021-07-13-socratic-seminar-21.md",
+    "source_bytes": 6000,
+    "source_sha256": "c29a3d6c591d39644c3b2bfba2f79b376d2c967f08c01f820d292864619802a3",
+    "title": "Socratic Seminar #21",
+    "site_url": "https://bitdevs.berlin/2021/07/13/socratic-seminar-21.html",
+    "keyword_terms": "hashrate;hashrate-declines-50-percent-china-mining-crackdown;quantum",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 21,
+        "date": "2021-07-13",
+        "line": 14,
+        "terms": "hashrate;hashrate-declines-50-percent-china-mining-crackdown",
+        "context": "- [Bitcoin hashrate drops by nearly 50% following China's mining crackdown](https://www.theblockcrypto.com/post/109315/bitcoin-hashrate-declines-50-percent-china-mining-crackdown)"
+      },
+      {
+        "seminar": 21,
+        "date": "2021-07-13",
+        "line": 22,
+        "terms": "quantum",
+        "context": "- [Quantum Proofing Bitcoin with a CAT](https://rubin.io/blog/2021/07/06/quantum-bitcoin/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 21,
+        "date": "2021-07-13",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Bitcoin hashrate drops by nearly 50% following China's mining crackdown",
+        "url": "https://www.theblockcrypto.com/post/109315/bitcoin-hashrate-declines-50-percent-china-mining-crackdown",
+        "line": 14,
+        "terms": "hashrate;hashrate-declines-50-percent-china-mining-crackdown"
+      },
+      {
+        "seminar": 21,
+        "date": "2021-07-13",
+        "section": "Miscellaneous",
+        "link_title": "Quantum Proofing Bitcoin with a CAT",
+        "url": "https://rubin.io/blog/2021/07/06/quantum-bitcoin/",
+        "line": 22,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11711,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "China hashrate drop plus quantum-proofing proposal; mining/quantum, not hash cryptanalysis."
+  },
+  {
+    "seminar": 22,
+    "date": "2021-08-10",
+    "source_file": "2021-08-10-socratic-seminar-22.md",
+    "source_bytes": 4419,
+    "source_sha256": "74691aadf0fdf5a20846a363042d1b3faea56da8a74d4e59edf499551783baa2",
+    "title": "Socratic Seminar #22",
+    "site_url": "https://bitdevs.berlin/2021/08/10/socratic-seminar-22.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 9933,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 23,
+    "date": "2021-09-14",
+    "source_file": "2021-09-14-socratic-seminar-23.md",
+    "source_bytes": 6542,
+    "source_sha256": "5ccdffa3fdc72a5c69b64b943531cd86c5e4faca490fb22677766d20e527b93a",
+    "title": "Socratic Seminar #23",
+    "site_url": "https://bitdevs.berlin/2021/09/14/socratic-seminar-23.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 12488,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 24,
+    "date": "2021-10-12",
+    "source_file": "2021-10-12-socratic-seminar-24.md",
+    "source_bytes": 5768,
+    "source_sha256": "b1dc59ebda2a4952d121f36b3d7fc6bb4d400d8c3d7101c8c553a7b7bbd7c012",
+    "title": "Socratic Seminar #24",
+    "site_url": "https://bitdevs.berlin/2021/10/12/socratic-seminar-24.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 11449,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 25,
+    "date": "2021-11-09",
+    "source_file": "2021-11-09-socratic-seminar-25.md",
+    "source_bytes": 6427,
+    "source_sha256": "2be6b3b59c49208250447331d14e00ea166723daddf254ed2eaea359e20c5cce",
+    "title": "Socratic Seminar #25",
+    "site_url": "https://bitdevs.berlin/2021/11/09/socratic-seminar-25.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 12272,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 26,
+    "date": "2021-12-14",
+    "source_file": "2021-12-14-socratic-seminar-26.md",
+    "source_bytes": 5643,
+    "source_sha256": "39bf728a27cfc084c48735d8cd1e8be5ecbab08e28eb2ebedbee048f8e868c7b",
+    "title": "Socratic Seminar #26",
+    "site_url": "https://bitdevs.berlin/2021/12/14/socratic-seminar-26.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 11335,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 27,
+    "date": "2022-01-11",
+    "source_file": "2022-01-11-socratic-seminar-27.md",
+    "source_bytes": 6214,
+    "source_sha256": "f4c3f2d324d97bd10b854ca40de4233268383481298cbc9c5ad819aaa7a2bab6",
+    "title": "Socratic Seminar #27",
+    "site_url": "https://bitdevs.berlin/2022/01/11/socratic-seminar-27.html",
+    "keyword_terms": "hash;hashlib",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 27,
+        "date": "2022-01-11",
+        "line": 74,
+        "terms": "hashlib",
+        "context": "- [test: replace hashlib.ripemd160 with an own implementation #23716](https://github.com/bitcoin/bitcoin/pull/23716)"
+      },
+      {
+        "seminar": 27,
+        "date": "2022-01-11",
+        "line": 75,
+        "terms": "hash",
+        "context": "- [PSBT: hash preimages fields by darosior #23718](https://github.com/bitcoin/bitcoin/pull/23718)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 27,
+        "date": "2022-01-11",
+        "section": "Bitcoin Core",
+        "link_title": "test: replace hashlib.ripemd160 with an own implementation #23716",
+        "url": "https://github.com/bitcoin/bitcoin/pull/23716",
+        "line": 74,
+        "terms": "hashlib"
+      },
+      {
+        "seminar": 27,
+        "date": "2022-01-11",
+        "section": "Bitcoin Core",
+        "link_title": "PSBT: hash preimages fields by darosior #23718",
+        "url": "https://github.com/bitcoin/bitcoin/pull/23718",
+        "line": 75,
+        "terms": "hash"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11943,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_lightning_preimage_engineering",
+    "review_reason": "RIPEMD-160 implementation port and PSBT hash-preimage fields; wallet engineering."
+  },
+  {
+    "seminar": 28,
+    "date": "2022-02-08",
+    "source_file": "2022-02-08-socratic-seminar-28.md",
+    "source_bytes": 5843,
+    "source_sha256": "60f090110434803e5679e2c125cf0c3dcd105de24afae2021a1fd8988151e680",
+    "title": "Socratic Seminar #28",
+    "site_url": "https://bitdevs.berlin/2022/02/08/socratic-seminar-28.html",
+    "keyword_terms": "hash;sha2",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 28,
+        "date": "2022-02-08",
+        "line": 58,
+        "terms": "hash",
+        "context": "- [TXHASH + CHECKSIGFROMSTACKVERIFY in lieu of CTV and ANYPREVOUT](https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-January/019813.html)"
+      },
+      {
+        "seminar": 28,
+        "date": "2022-02-08",
+        "line": 76,
+        "terms": "sha2",
+        "context": "- [ARMv8 SHA2 Intrinsics](https://github.com/bitcoin/bitcoin/pull/24115)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 28,
+        "date": "2022-02-08",
+        "section": "bitcoin-dev",
+        "link_title": "TXHASH + CHECKSIGFROMSTACKVERIFY in lieu of CTV and ANYPREVOUT",
+        "url": "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-January/019813.html",
+        "line": 58,
+        "terms": "hash"
+      },
+      {
+        "seminar": 28,
+        "date": "2022-02-08",
+        "section": "Bitcoin Core",
+        "link_title": "ARMv8 SHA2 Intrinsics",
+        "url": "https://github.com/bitcoin/bitcoin/pull/24115",
+        "line": 76,
+        "terms": "sha2"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11652,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_hash_implementation",
+    "review_reason": "TXHASH proposal and ARMv8 SHA-2 intrinsics; protocol/implementation."
+  },
+  {
+    "seminar": 29,
+    "date": "2022-03-08",
+    "source_file": "2022-03-08-socratic-seminar-29.md",
+    "source_bytes": 4930,
+    "source_sha256": "d318700f42e0ec2acc8d23fd79634ab9304a3afb3d96ae886827ad03b77c9138",
+    "title": "Socratic Seminar #29",
+    "site_url": "https://bitdevs.berlin/2022/03/08/socratic-seminar-29.html",
+    "keyword_terms": "hashrate;hashsec-at-25-w",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 29,
+        "date": "2022-03-08",
+        "line": 10,
+        "terms": "hashrate",
+        "context": "- [Antminer S9 hashrate, efficiency and noise at different power levels with BraiinsOS+](https://twitter.com/techengineer21/status/1492555599426383874)"
+      },
+      {
+        "seminar": 29,
+        "date": "2022-03-08",
+        "line": 11,
+        "terms": "hashsec-at-25-w",
+        "context": "- [Intels BZM1 ASIC minder](https://www.anandtech.com/show/17218/intels-next-gen-bitcoin-asic-called-bzm2-built-on-7nm-137-gigahashsec-at-25-w)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 29,
+        "date": "2022-03-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Antminer S9 hashrate, efficiency and noise at different power levels with BraiinsOS+",
+        "url": "https://twitter.com/techengineer21/status/1492555599426383874",
+        "line": 10,
+        "terms": "hashrate"
+      },
+      {
+        "seminar": 29,
+        "date": "2022-03-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Intels BZM1 ASIC minder",
+        "url": "https://www.anandtech.com/show/17218/intels-next-gen-bitcoin-asic-called-bzm2-built-on-7nm-137-gigahashsec-at-25-w",
+        "line": 11,
+        "terms": "hashsec-at-25-w"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10683,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "ASIC hashrate/efficiency review."
+  },
+  {
+    "seminar": 30,
+    "date": "2022-04-12",
+    "source_file": "2022-04-12-socratic-seminar-30.md",
+    "source_bytes": 7449,
+    "source_sha256": "90a09b0e478c40c506d65cf1d2ed7c05f39fef6384174b834fff79ac187d666a",
+    "title": "Socratic Seminar #30",
+    "site_url": "https://bitdevs.berlin/2022/04/12/socratic-seminar-30.html",
+    "keyword_terms": "hash;quantum",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 30,
+        "date": "2022-04-12",
+        "line": 51,
+        "terms": "quantum",
+        "context": "- [Simple step one for quantum](https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-April/020209.html)"
+      },
+      {
+        "seminar": 30,
+        "date": "2022-04-12",
+        "line": 96,
+        "terms": "hash",
+        "context": "- [invoice description hash support #5121](https://github.com/ElementsProject/lightning/pull/5121)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 30,
+        "date": "2022-04-12",
+        "section": "bitcoin-dev",
+        "link_title": "Simple step one for quantum",
+        "url": "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-April/020209.html",
+        "line": 51,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 30,
+        "date": "2022-04-12",
+        "section": "c-lightning",
+        "link_title": "invoice description hash support #5121",
+        "url": "https://github.com/ElementsProject/lightning/pull/5121",
+        "line": 96,
+        "terms": "hash"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 13394,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Quantum discussion and invoice-description hash support; PQ/protocol, not a hash attack."
+  },
+  {
+    "seminar": 31,
+    "date": "2022-05-10",
+    "source_file": "2022-05-10-socratic-seminar-31.md",
+    "source_bytes": 4969,
+    "source_sha256": "586dded77a751c96f81373ab7103a69f3025bc6228010d9093686ede96de95e6",
+    "title": "Socratic Seminar #31",
+    "site_url": "https://bitdevs.berlin/2022/05/10/socratic-seminar-31.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 10569,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 32,
+    "date": "2022-06-14",
+    "source_file": "2022-06-14-socratic-seminar-32.md",
+    "source_bytes": 4291,
+    "source_sha256": "2ee812466c66b53fd5b19ea1af283f306f0bfd39c57f2e013ff77b8acd023815",
+    "title": "Socratic Seminar #32",
+    "site_url": "https://bitdevs.berlin/2022/06/14/socratic-seminar-32.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 9654,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 33,
+    "date": "2022-07-12",
+    "source_file": "2022-07-12-socratic-seminar-33.md",
+    "source_bytes": 5315,
+    "source_sha256": "8373f5e4c125e787324c5168424f273940e08edc20833cdbb0ebfe2779354605",
+    "title": "Socratic Seminar #33",
+    "site_url": "https://bitdevs.berlin/2022/07/12/socratic-seminar-33.html",
+    "keyword_terms": "hash_single",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 33,
+        "date": "2022-07-12",
+        "line": 82,
+        "terms": "hash_single",
+        "context": "- [Expose SIGHASH_SINGLE bug in encode_signing_data_to #1024](https://github.com/rust-bitcoin/rust-bitcoin/pull/1024)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 33,
+        "date": "2022-07-12",
+        "section": "rust-bitcoin & rust-lightning",
+        "link_title": "Expose SIGHASH_SINGLE bug in encode_signing_data_to #1024",
+        "url": "https://github.com/rust-bitcoin/rust-bitcoin/pull/1024",
+        "line": 82,
+        "terms": "hash_single"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11025,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_hash_implementation",
+    "review_reason": "SIGHASH_SINGLE bug exposure; transaction-signature engineering."
+  },
+  {
+    "seminar": 34,
+    "date": "2022-08-09",
+    "source_file": "2022-08-09-socratic-seminar-34.md",
+    "source_bytes": 4318,
+    "source_sha256": "d18c6c36b4dda16f2ac7c017f79e81de940439267e02066f70334426a85da1b2",
+    "title": "Socratic Seminar #34",
+    "site_url": "https://bitdevs.berlin/2022/08/09/socratic-seminar-34.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 9818,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 35,
+    "date": "2022-09-13",
+    "source_file": "2022-09-13-socratic-seminar-35.md",
+    "source_bytes": 5756,
+    "source_sha256": "691e0267f11212424e4ee440460203776092da309bbc148c24af0d5c4372de5c",
+    "title": "Socratic Seminar #35",
+    "site_url": "https://bitdevs.berlin/2022/09/13/socratic-seminar-35.html",
+    "keyword_terms": "hashrate;oracle",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 35,
+        "date": "2022-09-13",
+        "line": 12,
+        "terms": "oracle",
+        "context": "- [Cryptographic Oracle-Based Conditional Payments](https://eprint.iacr.org/2022/499.pdf)"
+      },
+      {
+        "seminar": 35,
+        "date": "2022-09-13",
+        "line": 35,
+        "terms": "hashrate",
+        "context": "- [10% BTC hashrate pool: Poolin Liquidity issues](https://help.poolin.me/hc/en-us/articles/10207618877977-Announcement-on-settlement-adjustment-and-ZERO-fee-promo)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 35,
+        "date": "2022-09-13",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Cryptographic Oracle-Based Conditional Payments",
+        "url": "https://eprint.iacr.org/2022/499.pdf",
+        "line": 12,
+        "terms": "oracle"
+      },
+      {
+        "seminar": 35,
+        "date": "2022-09-13",
+        "section": "Miscellaneous",
+        "link_title": "10% BTC hashrate pool: Poolin Liquidity issues",
+        "url": "https://help.poolin.me/hc/en-us/articles/10207618877977-Announcement-on-settlement-adjustment-and-ZERO-fee-promo",
+        "line": 35,
+        "terms": "hashrate"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11536,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "Oracle conditional payments and a hashrate-pool item; no hash-function attack."
+  },
+  {
+    "seminar": 36,
+    "date": "2022-10-11",
+    "source_file": "2022-10-11-socratic-seminar-36.md",
+    "source_bytes": 7330,
+    "source_sha256": "9f6aa9b088daf0985b3ea344c9e41d08a28230d1c91ac2a457b9380b1a4b0d73",
+    "title": "Socratic Seminar #36",
+    "site_url": "https://bitdevs.berlin/2022/10/11/socratic-seminar-36.html",
+    "keyword_terms": "hashquine",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 36,
+        "date": "2022-10-11",
+        "line": 19,
+        "terms": "hashquine",
+        "context": "- [PNG md5 hashquine](https://twitter.com/David3141593/status/1573218394358386688)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 36,
+        "date": "2022-10-11",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "PNG md5 hashquine",
+        "url": "https://twitter.com/David3141593/status/1573218394358386688",
+        "line": 19,
+        "terms": "hashquine"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 13681,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "PNG MD5 hashquine art and MATT Merkle covenants; no new hash cryptanalysis."
+  },
+  {
+    "seminar": 37,
+    "date": "2022-11-08",
+    "source_file": "2022-11-08-socratic-seminar-37.md",
+    "source_bytes": 6126,
+    "source_sha256": "a509ae42237a4e6e304ee3f589997994fd0087a565963c17ae8732b62cf35665",
+    "title": "Socratic Seminar #37",
+    "site_url": "https://bitdevs.berlin/2022/11/08/socratic-seminar-37.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 12012,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 38,
+    "date": "2022-12-13",
+    "source_file": "2022-12-13-socratic-seminar-38.md",
+    "source_bytes": 5820,
+    "source_sha256": "d0857e27b286b106ed5f35cb9cb676b4e7629282a014743639ac8d542b4f06ef",
+    "title": "Socratic Seminar #38",
+    "site_url": "https://bitdevs.berlin/2022/12/13/socratic-seminar-38.html",
+    "keyword_terms": "merkle;preimage",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 38,
+        "date": "2022-12-13",
+        "line": 10,
+        "terms": "merkle",
+        "context": "- [MATT: General smart contracts in bitcoin via covenants](https://merkle.fun/)"
+      },
+      {
+        "seminar": 38,
+        "date": "2022-12-13",
+        "line": 33,
+        "terms": "preimage",
+        "context": "- [Preimage Stealer](https://github.com/dark-ln/preimage-stealer)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 38,
+        "date": "2022-12-13",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "MATT: General smart contracts in bitcoin via covenants",
+        "url": "https://merkle.fun/",
+        "line": 10,
+        "terms": "merkle"
+      },
+      {
+        "seminar": 38,
+        "date": "2022-12-13",
+        "section": "Miscellaneous",
+        "link_title": "Preimage Stealer",
+        "url": "https://github.com/dark-ln/preimage-stealer",
+        "line": 33,
+        "terms": "preimage"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11746,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_lightning_preimage_engineering",
+    "review_reason": "\u201cPreimage Stealer\u201d Lightning tooling and MATT; payment/commitment engineering."
+  },
+  {
+    "seminar": 39,
+    "date": "2023-01-10",
+    "source_file": "2023-01-10-socratic-seminar-39.md",
+    "source_bytes": 4754,
+    "source_sha256": "483440c3a616339ecba8177255ac29e19fcaccc0ba119cd8ded952311b132bd8",
+    "title": "Socratic Seminar #39",
+    "site_url": "https://bitdevs.berlin/2023/01/10/socratic-seminar-39.html",
+    "keyword_terms": "hashrate;hashrate-drops-nearly-40-034118180",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 39,
+        "date": "2023-01-10",
+        "line": 29,
+        "terms": "hashrate;hashrate-drops-nearly-40-034118180",
+        "context": "- [Bitcoin hashrate drops nearly 40% as deadly U.S. storm unplugs miners](https://finance.yahoo.com/news/bitcoin-hashrate-drops-nearly-40-034118180.html)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 39,
+        "date": "2023-01-10",
+        "section": "Miscellaneous",
+        "link_title": "Bitcoin hashrate drops nearly 40% as deadly U.S. storm unplugs miners",
+        "url": "https://finance.yahoo.com/news/bitcoin-hashrate-drops-nearly-40-034118180.html",
+        "line": 29,
+        "terms": "hashrate;hashrate-drops-nearly-40-034118180"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10199,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "Weather-driven hashrate drop news."
+  },
+  {
+    "seminar": 40,
+    "date": "2023-02-14",
+    "source_file": "2023-02-14-socratic-seminar-40.md",
+    "source_bytes": 5278,
+    "source_sha256": "258848ce3ec3d6c084f5605cfbbe5195eda8e19f946cf73e6b5d2e1dbe9cf062",
+    "title": "Socratic Seminar #40",
+    "site_url": "https://bitdevs.berlin/2023/02/14/socratic-seminar-40.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 10922,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 41,
+    "date": "2023-03-14",
+    "source_file": "2023-03-14-socratic-seminar-41.md",
+    "source_bytes": 6474,
+    "source_sha256": "30311f539fbe5ef51b92fecfd27e31e4512892fcb8e8ee98b8a452eb3498ebe1",
+    "title": "Socratic Seminar #41",
+    "site_url": "https://bitdevs.berlin/2023/03/14/socratic-seminar-41.html",
+    "keyword_terms": "collision;hashhunt;hashrateindex;ripemd;sha-256",
+    "keyword_count": 4,
+    "hits": [
+      {
+        "seminar": 41,
+        "date": "2023-03-14",
+        "line": 21,
+        "terms": "collision;ripemd;sha-256",
+        "context": "- [New Records in Collision Attacks on RIPEMD-160 and SHA-256](https://eprint.iacr.org/2023/285.pdf)"
+      },
+      {
+        "seminar": 41,
+        "date": "2023-03-14",
+        "line": 22,
+        "terms": "collision;ripemd",
+        "context": "- [Analysis of RIPEMD-160: New Collision Attacks and Finding Characteristics with MILP](https://eprint.iacr.org/2023/277.pdf)"
+      },
+      {
+        "seminar": 41,
+        "date": "2023-03-14",
+        "line": 33,
+        "terms": "hashrateindex",
+        "context": "- [Bitcoin Mining historical Revenue per kWh](https://hashrateindex.com/blog/energy-arbitrage-analyzing-bitcoin-minings-historical-revenue-per-kwh/)"
+      },
+      {
+        "seminar": 41,
+        "date": "2023-03-14",
+        "line": 49,
+        "terms": "hashhunt",
+        "context": "- [Hashhunt: Human Powered Bitcoin Mining](https://wp.josh.com/2023/02/17/human-powered-bitcoin-mining/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 41,
+        "date": "2023-03-14",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "New Records in Collision Attacks on RIPEMD-160 and SHA-256",
+        "url": "https://eprint.iacr.org/2023/285.pdf",
+        "line": 21,
+        "terms": "collision;ripemd;sha-256"
+      },
+      {
+        "seminar": 41,
+        "date": "2023-03-14",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Analysis of RIPEMD-160: New Collision Attacks and Finding Characteristics with MILP",
+        "url": "https://eprint.iacr.org/2023/277.pdf",
+        "line": 22,
+        "terms": "collision;ripemd"
+      },
+      {
+        "seminar": 41,
+        "date": "2023-03-14",
+        "section": "Network Data",
+        "link_title": "Bitcoin Mining historical Revenue per kWh",
+        "url": "https://hashrateindex.com/blog/energy-arbitrage-analyzing-bitcoin-minings-historical-revenue-per-kwh/",
+        "line": 33,
+        "terms": "hashrateindex"
+      },
+      {
+        "seminar": 41,
+        "date": "2023-03-14",
+        "section": "Miscellaneous",
+        "link_title": "Hashhunt: Human Powered Bitcoin Mining",
+        "url": "https://wp.josh.com/2023/02/17/human-powered-bitcoin-mining/",
+        "line": 49,
+        "terms": "hashhunt"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12391,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "included_hash_attack",
+    "review_reason": "Two genuine RIPEMD-160/SHA-256 collision papers, plus unrelated mining items."
+  },
+  {
+    "seminar": 42,
+    "date": "2023-04-11",
+    "source_file": "2023-04-11-socratic-seminar-42.md",
+    "source_bytes": 4699,
+    "source_sha256": "05e601801c344e3a63474cac4a4042aa033cf757601c0760f6ac0036ff386db2",
+    "title": "Socratic Seminar #42",
+    "site_url": "https://bitdevs.berlin/2023/04/11/socratic-seminar-42.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 10312,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 43,
+    "date": "2023-05-10",
+    "source_file": "2023-05-10-socratic-seminar-43.md",
+    "source_bytes": 4556,
+    "source_sha256": "e339c4ba5422cb8d27cfb3cff279fdb9ecb21371575a3c3353301dc96c56fa54",
+    "title": "Socratic Seminar #43",
+    "site_url": "https://bitdevs.berlin/2023/05/10/socratic-seminar-43.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 9991,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 44,
+    "date": "2023-06-14",
+    "source_file": "2023-06-14-socratic-seminar-44.md",
+    "source_bytes": 5306,
+    "source_sha256": "35c58d8fb1975c0e043756b6c9516f08dfa4734ba60297eff9a4d67350bb86c2",
+    "title": "Socratic Seminar #44",
+    "site_url": "https://bitdevs.berlin/2023/06/14/socratic-seminar-44.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 10884,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 45,
+    "date": "2023-07-12",
+    "source_file": "2023-07-12-socratic-seminar-45.md",
+    "source_bytes": 3895,
+    "source_sha256": "075653918c49329a684584bf766d219528be704befa2f6fe5c4bed16cf253b40",
+    "title": "Socratic Seminar #45",
+    "site_url": "https://bitdevs.berlin/2023/07/12/socratic-seminar-45.html",
+    "keyword_terms": "hash",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 45,
+        "date": "2023-07-12",
+        "line": 46,
+        "terms": "hash",
+        "context": "- [Security: BOLT-11 \"payment hash\" does not commit to payment!](https://lists.linuxfoundation.org/pipermail/lightning-dev/2023-June/003983.html)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 45,
+        "date": "2023-07-12",
+        "section": "lighting-dev",
+        "link_title": "Security: BOLT-11 \"payment hash\" does not commit to payment!",
+        "url": "https://lists.linuxfoundation.org/pipermail/lightning-dev/2023-June/003983.html",
+        "line": 46,
+        "terms": "hash"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 9389,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_lightning_preimage_engineering",
+    "review_reason": "BOLT-11 payment-hash commitment flaw; Lightning protocol, not SHA/RIPEMD."
+  },
+  {
+    "seminar": 46,
+    "date": "2023-08-09",
+    "source_file": "2023-08-09-socratic-seminar-46.md",
+    "source_bytes": 4863,
+    "source_sha256": "cd2d2184499f0eadfff12c773db8fe681c8bd9e9b4ee0a5d56d5ed90ccd07bc9",
+    "title": "Socratic Seminar #46",
+    "site_url": "https://bitdevs.berlin/2023/08/09/socratic-seminar-46.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 10437,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 47,
+    "date": "2023-09-13",
+    "source_file": "2023-09-13-socratic-seminar-47.md",
+    "source_bytes": 4947,
+    "source_sha256": "80438d1e45b6bcfeb840674890f07e5673bf1605d31ccc42409d1e8ffbb6492a",
+    "title": "Socratic Seminar #47",
+    "site_url": "https://bitdevs.berlin/2023/09/13/socratic-seminar-47.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 10445,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 48,
+    "date": "2023-10-11",
+    "source_file": "2023-10-11-socratic-seminar-48.md",
+    "source_bytes": 5620,
+    "source_sha256": "4799e91553391a3cbc3c5e0b024a341567813016ad9722350f945ad4dbb84741",
+    "title": "Socratic Seminar #48",
+    "site_url": "https://bitdevs.berlin/2023/10/11/socratic-seminar-48.html",
+    "keyword_terms": "hash;hashrate;hashverify;oracle;preimage",
+    "keyword_count": 4,
+    "hits": [
+      {
+        "seminar": 48,
+        "date": "2023-10-11",
+        "line": 15,
+        "terms": "preimage",
+        "context": "- [Electrum CVE: sending with Lightning: payment_preimage validation is skipped on Android](https://github.com/spesmilo/electrum/security/advisories/GHSA-9gpc-prj9-89x7)"
+      },
+      {
+        "seminar": 48,
+        "date": "2023-10-11",
+        "line": 38,
+        "terms": "oracle",
+        "context": "- [Bitcoin price estimation from on-chain data](https://utxo.live/oracle/)"
+      },
+      {
+        "seminar": 48,
+        "date": "2023-10-11",
+        "line": 41,
+        "terms": "hashrate",
+        "context": "- [Hunting the Real Bitcoin Network Hashrate](https://blog.lopp.net/hunting-the-real-bitcoin-network-hashrate/)"
+      },
+      {
+        "seminar": 48,
+        "date": "2023-10-11",
+        "line": 56,
+        "terms": "hash;hashverify",
+        "context": "- [Draft BIP: OP_TXHASH and OP_CHECKTXHASHVERIFY](https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-September/021975.html)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 48,
+        "date": "2023-10-11",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Electrum CVE: sending with Lightning: payment_preimage validation is skipped on Android",
+        "url": "https://github.com/spesmilo/electrum/security/advisories/GHSA-9gpc-prj9-89x7",
+        "line": 15,
+        "terms": "preimage"
+      },
+      {
+        "seminar": 48,
+        "date": "2023-10-11",
+        "section": "Network Data",
+        "link_title": "Bitcoin price estimation from on-chain data",
+        "url": "https://utxo.live/oracle/",
+        "line": 38,
+        "terms": "oracle"
+      },
+      {
+        "seminar": 48,
+        "date": "2023-10-11",
+        "section": "Network Data",
+        "link_title": "Hunting the Real Bitcoin Network Hashrate",
+        "url": "https://blog.lopp.net/hunting-the-real-bitcoin-network-hashrate/",
+        "line": 41,
+        "terms": "hashrate"
+      },
+      {
+        "seminar": 48,
+        "date": "2023-10-11",
+        "section": "bitcoin-dev",
+        "link_title": "Draft BIP: OP_TXHASH and OP_CHECKTXHASHVERIFY",
+        "url": "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-September/021975.html",
+        "line": 56,
+        "terms": "hash;hashverify"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11408,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_lightning_preimage_engineering",
+    "review_reason": "Electrum payment_preimage validation CVE and network hashrate; engineering."
+  },
+  {
+    "seminar": 49,
+    "date": "2023-11-08",
+    "source_file": "2023-11-08-socratic-seminar-49.md",
+    "source_bytes": 4699,
+    "source_sha256": "a6133b027c6cec1376fc8bb8ec65a13a41e5fc02d958f8f43b3a6df90d8f4a57",
+    "title": "Socratic Seminar #49",
+    "site_url": "https://bitdevs.berlin/2023/11/08/socratic-seminar-49.html",
+    "keyword_terms": "hash_serialized2;hashboard",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 49,
+        "date": "2023-11-08",
+        "line": 29,
+        "terms": "hashboard",
+        "context": "- [Meet the MDK Hashboard](https://www.mining.build/meet-the-mdk-hashboard/)"
+      },
+      {
+        "seminar": 49,
+        "date": "2023-11-08",
+        "line": 66,
+        "terms": "hash_serialized2",
+        "context": "- [coinstats, assumeutxo: fix hash_serialized2 calculation #28685](https://github.com/bitcoin/bitcoin/pull/28685)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 49,
+        "date": "2023-11-08",
+        "section": "Miscellaneous",
+        "link_title": "Meet the MDK Hashboard",
+        "url": "https://www.mining.build/meet-the-mdk-hashboard/",
+        "line": 29,
+        "terms": "hashboard"
+      },
+      {
+        "seminar": 49,
+        "date": "2023-11-08",
+        "section": "Bitcoin Core",
+        "link_title": "coinstats, assumeutxo: fix hash_serialized2 calculation #28685",
+        "url": "https://github.com/bitcoin/bitcoin/pull/28685",
+        "line": 66,
+        "terms": "hash_serialized2"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10277,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "MDK hashboard and hash_serialized2 fix; mining/implementation."
+  },
+  {
+    "seminar": 50,
+    "date": "2023-12-13",
+    "source_file": "2023-12-13-socratic-seminar-50.md",
+    "source_bytes": 5956,
+    "source_sha256": "d1c54b1f262959fda5e99c10f551a52bc4bdd82e4f428d0b4355fe0e1a2c3920",
+    "title": "Socratic Seminar #50",
+    "site_url": "https://bitdevs.berlin/2023/12/13/socratic-seminar-50.html",
+    "keyword_terms": "blake3",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 50,
+        "date": "2023-12-13",
+        "line": 19,
+        "terms": "blake3",
+        "context": "- [Blake3 BitVM Transaction](https://twitter.com/robin_linus/status/1721969594686926935)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 50,
+        "date": "2023-12-13",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Blake3 BitVM Transaction",
+        "url": "https://twitter.com/robin_linus/status/1721969594686926935",
+        "line": 19,
+        "terms": "blake3"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11774,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_hash_implementation",
+    "review_reason": "Blake3-in-BitVM transaction demo; hash implementation, not cryptanalysis."
+  },
+  {
+    "seminar": 51,
+    "date": "2024-01-10",
+    "source_file": "2024-01-10-socratic-seminar-51.md",
+    "source_bytes": 5190,
+    "source_sha256": "ea97a4bc2edf3755ce16cf1864496abe7e1f49b63da2b4b283245bbbe6d44e7f",
+    "title": "Socratic Seminar #51",
+    "site_url": "https://bitdevs.berlin/2024/01/10/socratic-seminar-51.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 10806,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 52,
+    "date": "2024-02-14",
+    "source_file": "2024-02-14-socratic-seminar-52.md",
+    "source_bytes": 7283,
+    "source_sha256": "980d42db3f0db09b8fccfcb397e3f09f41e4aefd894278ac7e38ab5d2734f50c",
+    "title": "Socratic Seminar #52",
+    "site_url": "https://bitdevs.berlin/2024/02/14/socratic-seminar-52.html",
+    "keyword_terms": "hash-tx-stacking;hashrate;hashrate-index-2023-bitcoin-mining-year-in-review;hashrateindex;quantum",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 52,
+        "date": "2024-02-14",
+        "line": 31,
+        "terms": "quantum",
+        "context": "- [Quantum Cats BIP Land](https://www.quantumcats.xyz/bip-land)"
+      },
+      {
+        "seminar": 52,
+        "date": "2024-02-14",
+        "line": 37,
+        "terms": "hash-tx-stacking",
+        "context": "- [Transaction Stacking for Covenant Fee Minimization](https://rusty.ozlabs.org/2024/01/08/txhash-tx-stacking.html)"
+      },
+      {
+        "seminar": 52,
+        "date": "2024-02-14",
+        "line": 45,
+        "terms": "hashrate;hashrate-index-2023-bitcoin-mining-year-in-review;hashrateindex",
+        "context": "- [Hashrate Index 2023 Bitcoin Mining Year in Review](https://hashrateindex.com/blog/hashrate-index-2023-bitcoin-mining-year-in-review/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 52,
+        "date": "2024-02-14",
+        "section": "Miscellaneous",
+        "link_title": "Quantum Cats BIP Land",
+        "url": "https://www.quantumcats.xyz/bip-land",
+        "line": 31,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 52,
+        "date": "2024-02-14",
+        "section": "Miscellaneous",
+        "link_title": "Transaction Stacking for Covenant Fee Minimization",
+        "url": "https://rusty.ozlabs.org/2024/01/08/txhash-tx-stacking.html",
+        "line": 37,
+        "terms": "hash-tx-stacking"
+      },
+      {
+        "seminar": 52,
+        "date": "2024-02-14",
+        "section": "Network Data",
+        "link_title": "Hashrate Index 2023 Bitcoin Mining Year in Review",
+        "url": "https://hashrateindex.com/blog/hashrate-index-2023-bitcoin-mining-year-in-review/",
+        "line": 45,
+        "terms": "hashrate;hashrate-index-2023-bitcoin-mining-year-in-review;hashrateindex"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 13174,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Quantum Cats, TXHASH stacking and hashrate review; PQ/protocol/mining."
+  },
+  {
+    "seminar": 53,
+    "date": "2024-03-13",
+    "source_file": "2024-03-13-socratic-seminar-53.md",
+    "source_bytes": 6606,
+    "source_sha256": "534633c288270fcc47d3eb6e3764da8742b2ab11ff1e06d807d4a1b2f4abc60a",
+    "title": "Socratic Seminar #53",
+    "site_url": "https://bitdevs.berlin/2024/03/13/socratic-seminar-53.html",
+    "keyword_terms": "pre-image",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 53,
+        "date": "2024-03-13",
+        "line": 27,
+        "terms": "pre-image",
+        "context": "- [Partial Pre-Image Attack on Proof-of-Work based Blockchains](https://www.sciencedirect.com/science/article/pii/S2096720924000071)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 53,
+        "date": "2024-03-13",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Partial Pre-Image Attack on Proof-of-Work based Blockchains",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2096720924000071",
+        "line": 27,
+        "terms": "pre-image"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12521,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "included_adjacent_pow_preimage",
+    "review_reason": "Partial-preimage economics against PoW mining; not a SHA-256 compression-function break."
+  },
+  {
+    "seminar": 54,
+    "date": "2024-04-10",
+    "source_file": "2024-04-10-socratic-seminar-54.md",
+    "source_bytes": 5445,
+    "source_sha256": "78a97a63172b373f86de70fa0cc3e2d907dec5358eb7f65a3be9a0b270e91bee",
+    "title": "Socratic Seminar #54",
+    "site_url": "https://bitdevs.berlin/2024/04/10/socratic-seminar-54.html",
+    "keyword_terms": "collision;hashrate;quantum;sha-256",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 54,
+        "date": "2024-04-10",
+        "line": 13,
+        "terms": "hashrate",
+        "context": "- [Vulnerability Disclosure: Wasting ViaBTC's 60 EH/s hashrate by sending a P2P message](https://b10c.me/blog/012-viabtc-spv-vulnerability-disclosure/)"
+      },
+      {
+        "seminar": 54,
+        "date": "2024-04-10",
+        "line": 19,
+        "terms": "quantum",
+        "context": "- [51% Attack via Difficulty Increase with a Small Quantum Miner](https://arxiv.org/abs/2403.08023)"
+      },
+      {
+        "seminar": 54,
+        "date": "2024-04-10",
+        "line": 20,
+        "terms": "collision;sha-256",
+        "context": "- [First practical SHA-256 collision for 31 steps](https://twitter.com/jedisct1/status/1772647350554464448)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 54,
+        "date": "2024-04-10",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Vulnerability Disclosure: Wasting ViaBTC's 60 EH/s hashrate by sending a P2P message",
+        "url": "https://b10c.me/blog/012-viabtc-spv-vulnerability-disclosure/",
+        "line": 13,
+        "terms": "hashrate"
+      },
+      {
+        "seminar": 54,
+        "date": "2024-04-10",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "51% Attack via Difficulty Increase with a Small Quantum Miner",
+        "url": "https://arxiv.org/abs/2403.08023",
+        "line": 19,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 54,
+        "date": "2024-04-10",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "First practical SHA-256 collision for 31 steps",
+        "url": "https://twitter.com/jedisct1/status/1772647350554464448",
+        "line": 20,
+        "terms": "collision;sha-256"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11074,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "included_secondary_claim",
+    "review_reason": "Tweet announcing a practical 31-step SHA-256 collision; no paper URL in the tweet. Also contains an unrelated quantum-mining paper."
+  },
+  {
+    "seminar": 55,
+    "date": "2024-05-08",
+    "source_file": "2024-05-08-socratic-seminar-55.md",
+    "source_bytes": 4772,
+    "source_sha256": "a1446fad6012014c096496359d21bb23c5c902f8cd6a59387e82beff01f59c92",
+    "title": "Socratic Seminar #55",
+    "site_url": "https://bitdevs.berlin/2024/05/08/socratic-seminar-55.html",
+    "keyword_terms": "quantum",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 55,
+        "date": "2024-05-08",
+        "line": 16,
+        "terms": "quantum",
+        "context": "- [Efficient Linkable Ring Signatures: New Framework and Post-Quantum Instantiations](https://eprint.iacr.org/2024/553)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 55,
+        "date": "2024-05-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Efficient Linkable Ring Signatures: New Framework and Post-Quantum Instantiations",
+        "url": "https://eprint.iacr.org/2024/553",
+        "line": 16,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10382,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Post-quantum linkable ring signatures; signature scheme, not a hash attack."
+  },
+  {
+    "seminar": 56,
+    "date": "2024-06-09",
+    "source_file": "2024-06-09-socratic-seminar-56.md",
+    "source_bytes": 5648,
+    "source_sha256": "b009e888fe63f9c42c9ce3231bfc696192102196f9e420f8d0adeea478a9c563",
+    "title": "Socratic Seminar #56",
+    "site_url": "https://bitdevs.berlin/2024/06/09/socratic-seminar-56.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 11280,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 57,
+    "date": "2024-07-10",
+    "source_file": "2024-07-10-socratic-seminar-57.md",
+    "source_bytes": 5118,
+    "source_sha256": "9111b15c1dcbd7c1759ad02fef177ac7fcaba0ea4e2ff1c85ce93899c356faf4",
+    "title": "Socratic Seminar #57",
+    "site_url": "https://bitdevs.berlin/2024/07/10/socratic-seminar-57.html",
+    "keyword_terms": "hashing;merkle;quantum",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 57,
+        "date": "2024-07-10",
+        "line": 50,
+        "terms": "merkle",
+        "context": "- [2. Merkle Trees](https://delvingbitcoin.org/t/op-cat-use-cases-series-2-merkle-trees/988)"
+      },
+      {
+        "seminar": 57,
+        "date": "2024-07-10",
+        "line": 53,
+        "terms": "quantum",
+        "context": "- [Proposing a P2QRH BIP towards a quantum resistant soft fork](https://delvingbitcoin.org/t/proposing-a-p2qrh-bip-towards-a-quantum-resistant-soft-fork/956)"
+      },
+      {
+        "seminar": 57,
+        "date": "2024-07-10",
+        "line": 92,
+        "terms": "hashing",
+        "context": "- [Enforce script size limit when hashing scripts #2794](https://github.com/rust-bitcoin/rust-bitcoin/pull/2794)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 57,
+        "date": "2024-07-10",
+        "section": "Delving Bitcoin",
+        "link_title": "2. Merkle Trees",
+        "url": "https://delvingbitcoin.org/t/op-cat-use-cases-series-2-merkle-trees/988",
+        "line": 50,
+        "terms": "merkle"
+      },
+      {
+        "seminar": 57,
+        "date": "2024-07-10",
+        "section": "Delving Bitcoin",
+        "link_title": "Proposing a P2QRH BIP towards a quantum resistant soft fork",
+        "url": "https://delvingbitcoin.org/t/proposing-a-p2qrh-bip-towards-a-quantum-resistant-soft-fork/956",
+        "line": 53,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 57,
+        "date": "2024-07-10",
+        "section": "rust-bitcoin",
+        "link_title": "Enforce script size limit when hashing scripts #2794",
+        "url": "https://github.com/rust-bitcoin/rust-bitcoin/pull/2794",
+        "line": 92,
+        "terms": "hashing"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10805,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "Merkle-tree covenants, P2QRH and script hashing; commitments/PQ."
+  },
+  {
+    "seminar": 58,
+    "date": "2024-08-14",
+    "source_file": "2024-08-14-socratic-seminar-58.md",
+    "source_bytes": 8110,
+    "source_sha256": "edf47d1e5bfa928b530aed8fd17947f033fdc4065f2f7fa1650c86369766b819",
+    "title": "Socratic Seminar #58",
+    "site_url": "https://bitdevs.berlin/2024/08/14/socratic-seminar-58.html",
+    "keyword_terms": "merkle",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 58,
+        "date": "2024-08-14",
+        "line": 107,
+        "terms": "merkle",
+        "context": "- [feat(electrum)!: Update bdk_electrum to use merkle proofs #1489](https://github.com/bitcoindevkit/bdk/pull/1489)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 58,
+        "date": "2024-08-14",
+        "section": "BDK & LDK",
+        "link_title": "feat(electrum)!: Update bdk_electrum to use merkle proofs #1489",
+        "url": "https://github.com/bitcoindevkit/bdk/pull/1489",
+        "line": 107,
+        "terms": "merkle"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 14403,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "Electrum Merkle proofs, PAKE wallets and mining shares; commitments/engineering."
+  },
+  {
+    "seminar": 59,
+    "date": "2024-09-11",
+    "source_file": "2024-09-11-socratic-seminar-59.md",
+    "source_bytes": 5484,
+    "source_sha256": "8c9299a51e7ec67981998820e3787265de88d2358d66fde1e0328bc95cb2f462",
+    "title": "Socratic Seminar #59",
+    "site_url": "https://bitdevs.berlin/2024/09/11/socratic-seminar-59.html",
+    "keyword_terms": "merkle",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 59,
+        "date": "2024-09-11",
+        "line": 87,
+        "terms": "merkle",
+        "context": "- [tx-sync: Protect against Core's Merkle leaf node weakness #3215](https://github.com/lightningdevkit/rust-lightning/pull/3215)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 59,
+        "date": "2024-09-11",
+        "section": "BDK & LDK",
+        "link_title": "tx-sync: Protect against Core's Merkle leaf node weakness #3215",
+        "url": "https://github.com/lightningdevkit/rust-lightning/pull/3215",
+        "line": 87,
+        "terms": "merkle"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11124,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "Core Merkle leaf-node weakness; consensus/commitment engineering."
+  },
+  {
+    "seminar": 60,
+    "date": "2024-10-09",
+    "source_file": "2024-10-09-socratic-seminar-60.md",
+    "source_bytes": 8335,
+    "source_sha256": "11c51b46ebe9d4c48b91537e970a69b406015739a51b27e59e2adbe24a7e9366",
+    "title": "Socratic Seminar #60",
+    "site_url": "https://bitdevs.berlin/2024/10/09/socratic-seminar-60.html",
+    "keyword_terms": "quantum",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 60,
+        "date": "2024-10-09",
+        "line": 13,
+        "terms": "quantum",
+        "context": "- [How Much Should I Double Spend My Bitcoin? Game theory of Quantum Mining](http://people.se.cmich.edu/liao1q/papers/gamesec%20quantummininggame.pdf)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 60,
+        "date": "2024-10-09",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "How Much Should I Double Spend My Bitcoin? Game theory of Quantum Mining",
+        "url": "http://people.se.cmich.edu/liao1q/papers/gamesec%20quantummininggame.pdf",
+        "line": 13,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 14591,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_mining_hashrate",
+    "review_reason": "Game theory of quantum mining; mining economics, not a hash-function attack."
+  },
+  {
+    "seminar": 61,
+    "date": "2024-11-13",
+    "source_file": "2024-11-13-socratic-seminar-61.md",
+    "source_bytes": 5401,
+    "source_sha256": "944accda5fbbeb9fa7772bfcfe5bcb91567e1f1593247fcb0940ace79a43f834",
+    "title": "Socratic Seminar #61",
+    "site_url": "https://bitdevs.berlin/2024/11/13/socratic-seminar-61.html",
+    "keyword_terms": "hash",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 61,
+        "date": "2024-11-13",
+        "line": 48,
+        "terms": "hash",
+        "context": "- [ColliderScript: Covenants in Bitcoin via 160-bit hash collisions](https://mailing-list.bitcoindevs.xyz/bitcoindev/CAEM=y+W2jyFoJAq9XrE9whQ7EZG4HRST01TucWHJtBhQiRTSNQ@mail.gmail.com/T/#u)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 61,
+        "date": "2024-11-13",
+        "section": "bitcoin-dev",
+        "link_title": "ColliderScript: Covenants in Bitcoin via 160-bit hash collisions",
+        "url": "https://mailing-list.bitcoindevs.xyz/bitcoindev/CAEM=y+W2jyFoJAq9XrE9whQ7EZG4HRST01TucWHJtBhQiRTSNQ@mail.gmail.com/T/#u",
+        "line": 48,
+        "terms": "hash"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11248,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "included_adjacent_collision_construction",
+    "review_reason": "ColliderScript uses generic 160-bit hash collisions to build covenants; not a new collision attack."
+  },
+  {
+    "seminar": 62,
+    "date": "2024-12-11",
+    "source_file": "2024-12-11-socratic-seminar-62.md",
+    "source_bytes": 4885,
+    "source_sha256": "4d06b1793f169feb31c5c50ceb99b35887e9f76615c122e54248141e194085b7",
+    "title": "Socratic Seminar #62",
+    "site_url": "https://bitdevs.berlin/2024/12/11/socratic-seminar-62.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 10357,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 63,
+    "date": "2025-01-08",
+    "source_file": "2025-01-08-socratic-seminar-63.md",
+    "source_bytes": 4877,
+    "source_sha256": "86eb5834da83ec88a2eefd90a91743c8e57933eb417f3c82f3561a3fab765d1c",
+    "title": "Socratic Seminar #63",
+    "site_url": "https://bitdevs.berlin/2025/01/08/socratic-seminar-63.html",
+    "keyword_terms": "collision;quantum;sha-256",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 63,
+        "date": "2025-01-08",
+        "line": 17,
+        "terms": "collision;sha-256",
+        "context": "- [The First Practical Collision for 31-Step SHA-256](https://link.springer.com/chapter/10.1007/978-981-96-0941-3_8)"
+      },
+      {
+        "seminar": 63,
+        "date": "2025-01-08",
+        "line": 19,
+        "terms": "quantum",
+        "context": "- [Transition to Post-Quantum Cryptography Standards](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf)"
+      },
+      {
+        "seminar": 63,
+        "date": "2025-01-08",
+        "line": 20,
+        "terms": "quantum",
+        "context": "- [Protecting Quantum Procrastinators with Lifted Signatures: a Case Study in Cryptocurrencies](https://eprint.iacr.org/2023/362.pdf)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 63,
+        "date": "2025-01-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "The First Practical Collision for 31-Step SHA-256",
+        "url": "https://link.springer.com/chapter/10.1007/978-981-96-0941-3_8",
+        "line": 17,
+        "terms": "collision;sha-256"
+      },
+      {
+        "seminar": 63,
+        "date": "2025-01-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Transition to Post-Quantum Cryptography Standards",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf",
+        "line": 19,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 63,
+        "date": "2025-01-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Protecting Quantum Procrastinators with Lifted Signatures: a Case Study in Cryptocurrencies",
+        "url": "https://eprint.iacr.org/2023/362.pdf",
+        "line": 20,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10429,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "included_hash_attack",
+    "review_reason": "Practical 31-step SHA-256 collision paper, plus PQ-policy items."
+  },
+  {
+    "seminar": 64,
+    "date": "2025-02-12",
+    "source_file": "2025-02-12-socratic-seminar-64.md",
+    "source_bytes": 8119,
+    "source_sha256": "0b414a25f81ad064325e5a5aa094f26abc9921cda645b15a323860cbcb61c416",
+    "title": "Socratic Seminar #64",
+    "site_url": "https://bitdevs.berlin/2025/02/12/socratic-seminar-64.html",
+    "keyword_terms": "hash3072",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 64,
+        "date": "2025-02-12",
+        "line": 91,
+        "terms": "hash3072",
+        "context": "- [Safegcd-based modular inverses in MuHash3072 #21590](https://github.com/bitcoin/bitcoin/pull/21590)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 64,
+        "date": "2025-02-12",
+        "section": "Bitcoin Core",
+        "link_title": "Safegcd-based modular inverses in MuHash3072 #21590",
+        "url": "https://github.com/bitcoin/bitcoin/pull/21590",
+        "line": 91,
+        "terms": "hash3072"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 14138,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_hash_implementation",
+    "review_reason": "MuHash3072 modular-inverse implementation; UTXO commitment engineering."
+  },
+  {
+    "seminar": 65,
+    "date": "2025-03-12",
+    "source_file": "2025-03-12-socratic-seminar-65.md",
+    "source_bytes": 5107,
+    "source_sha256": "7bafe082ffb6966f64cb5b874042e6434093c6a3129978f1b71f04a87a0e130b",
+    "title": "Socratic Seminar #65",
+    "site_url": "https://bitdevs.berlin/2025/03/12/socratic-seminar-65.html",
+    "keyword_terms": "oracle",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 65,
+        "date": "2025-03-12",
+        "line": 35,
+        "terms": "oracle",
+        "context": "- [UTXOracle](https://utxo.live/oracle/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 65,
+        "date": "2025-03-12",
+        "section": "Miscellaneous",
+        "link_title": "UTXOracle",
+        "url": "https://utxo.live/oracle/",
+        "line": 35,
+        "terms": "oracle"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10708,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_false_positive",
+    "review_reason": "UTXOracle price-estimation project; \u201coracle\u201d only, no hash result."
+  },
+  {
+    "seminar": 66,
+    "date": "2025-04-09",
+    "source_file": "2025-04-09-socratic-seminar-66.md",
+    "source_bytes": 7336,
+    "source_sha256": "2d74a0f11dcc5b0beb300630756a0fb50b8ee0fb2ac10ed970ddd2555b7aa47a",
+    "title": "Socratic Seminar #66",
+    "site_url": "https://bitdevs.berlin/2025/04/09/socratic-seminar-66.html",
+    "keyword_terms": "hash;hashed;hashpool;quantum",
+    "keyword_count": 4,
+    "hits": [
+      {
+        "seminar": 66,
+        "date": "2025-04-09",
+        "line": 39,
+        "terms": "hashpool",
+        "context": "- [Hashpool v0.1 tagged](https://github.com/vnprc/hashpool)"
+      },
+      {
+        "seminar": 66,
+        "date": "2025-04-09",
+        "line": 61,
+        "terms": "quantum",
+        "context": "- [Against Allowing Quantum Recovery of Bitcoin](https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_cF=UKVa7CitXReMq8nA_4RadCF==kU4YG+0GYN97P6hQ@mail.gmail.com/)"
+      },
+      {
+        "seminar": 66,
+        "date": "2025-04-09",
+        "line": 62,
+        "terms": "hashed;quantum",
+        "context": "- [Hashed keys are actually fully quantum secure](https://mailing-list.bitcoindevs.xyz/bitcoindev/CALkkCJY=dv6cZ_HoUNQybF4-byGOjME3Jt2DRr20yZqMmdJUnQ@mail.gmail.com/)"
+      },
+      {
+        "seminar": 66,
+        "date": "2025-04-09",
+        "line": 80,
+        "terms": "hash;quantum",
+        "context": "- [BIP-360: QuBit - Pay to Quantum Resistant Hash (Revisit)](https://github.com/bitcoin/bips/pull/1670)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 66,
+        "date": "2025-04-09",
+        "section": "Miscellaneous",
+        "link_title": "Hashpool v0.1 tagged",
+        "url": "https://github.com/vnprc/hashpool",
+        "line": 39,
+        "terms": "hashpool"
+      },
+      {
+        "seminar": 66,
+        "date": "2025-04-09",
+        "section": "bitcoin-dev",
+        "link_title": "Against Allowing Quantum Recovery of Bitcoin",
+        "url": "https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_cF=UKVa7CitXReMq8nA_4RadCF==kU4YG+0GYN97P6hQ@mail.gmail.com/",
+        "line": 61,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 66,
+        "date": "2025-04-09",
+        "section": "bitcoin-dev",
+        "link_title": "Hashed keys are actually fully quantum secure",
+        "url": "https://mailing-list.bitcoindevs.xyz/bitcoindev/CALkkCJY=dv6cZ_HoUNQybF4-byGOjME3Jt2DRr20yZqMmdJUnQ@mail.gmail.com/",
+        "line": 62,
+        "terms": "hashed;quantum"
+      },
+      {
+        "seminar": 66,
+        "date": "2025-04-09",
+        "section": "BIPs, BOLTs and Proposals",
+        "link_title": "BIP-360: QuBit - Pay to Quantum Resistant Hash (Revisit)",
+        "url": "https://github.com/bitcoin/bips/pull/1670",
+        "line": 80,
+        "terms": "hash;quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 13386,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Hashed-key PQ recovery, BIP-360 and hashpool; PQ/mining, not hash cryptanalysis."
+  },
+  {
+    "seminar": 67,
+    "date": "2025-05-14",
+    "source_file": "2025-05-14-socratic-seminar-67.md",
+    "source_bytes": 4531,
+    "source_sha256": "36f2721b50167c5ca2e14ef1c10bb8c25edee8646f1259ad36300a470754e0c8",
+    "title": "Socratic Seminar #67",
+    "site_url": "https://bitdevs.berlin/2025/05/14/socratic-seminar-67.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 10215,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 68,
+    "date": "2025-06-11",
+    "source_file": "2025-06-11-socratic-seminar-68.md",
+    "source_bytes": 6452,
+    "source_sha256": "fee8ad0fbe41a9e9bb660b06e89a1b4397aa227a803b9a02426c56b771c747e9",
+    "title": "Socratic Seminar #68",
+    "site_url": "https://bitdevs.berlin/2025/06/11/socratic-seminar-68.html",
+    "keyword_terms": "hash;quantum",
+    "keyword_count": 4,
+    "hits": [
+      {
+        "seminar": 68,
+        "date": "2025-06-11",
+        "line": 29,
+        "terms": "quantum",
+        "context": "- [Bitcoin and Quantum Computing: Current Status and Future Directions](https://chaincode.com/bitcoin-post-quantum.pdf)"
+      },
+      {
+        "seminar": 68,
+        "date": "2025-06-11",
+        "line": 52,
+        "terms": "quantum",
+        "context": "- [Quantum Bitcoin Summit](https://pbquantum.com/)"
+      },
+      {
+        "seminar": 68,
+        "date": "2025-06-11",
+        "line": 63,
+        "terms": "quantum",
+        "context": "- [Pre-emptive commit/reveal for quantum-safe migration (poison-pill)](https://groups.google.com/g/bitcoindev/c/oa4nDmlLzN4)"
+      },
+      {
+        "seminar": 68,
+        "date": "2025-06-11",
+        "line": 91,
+        "terms": "hash",
+        "context": "- [psbt: add non-default sighash types to PSBTs and unify sighash type match checking #31622](https://github.com/bitcoin/bitcoin/pull/31622)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 68,
+        "date": "2025-06-11",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Bitcoin and Quantum Computing: Current Status and Future Directions",
+        "url": "https://chaincode.com/bitcoin-post-quantum.pdf",
+        "line": 29,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 68,
+        "date": "2025-06-11",
+        "section": "Miscellaneous",
+        "link_title": "Quantum Bitcoin Summit",
+        "url": "https://pbquantum.com/",
+        "line": 52,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 68,
+        "date": "2025-06-11",
+        "section": "bitcoin-dev",
+        "link_title": "Pre-emptive commit/reveal for quantum-safe migration (poison-pill)",
+        "url": "https://groups.google.com/g/bitcoindev/c/oa4nDmlLzN4",
+        "line": 63,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 68,
+        "date": "2025-06-11",
+        "section": "Bitcoin Core",
+        "link_title": "psbt: add non-default sighash types to PSBTs and unify sighash type match checking #31622",
+        "url": "https://github.com/bitcoin/bitcoin/pull/31622",
+        "line": 91,
+        "terms": "hash"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12407,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Bitcoin quantum status/migration and a sighash PSBT fix; PQ/protocol."
+  },
+  {
+    "seminar": 69,
+    "date": "2025-07-09",
+    "source_file": "2025-07-09-socratic-seminar-69.md",
+    "source_bytes": 4839,
+    "source_sha256": "4bcd727a91dc1071a42f96986cfc9ff7831a92c39655a5b6bf7ae56716309d0c",
+    "title": "Socratic Seminar #69",
+    "site_url": "https://bitdevs.berlin/2025/07/09/socratic-seminar-69.html",
+    "keyword_terms": "hash;hash-comparing-options-for-sponsorring-and-stacking",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 69,
+        "date": "2025-07-09",
+        "line": 57,
+        "terms": "hash;hash-comparing-options-for-sponsorring-and-stacking",
+        "context": "- [JIT fees with TXHASH: comparing options for sponsorring and stacking](https://delvingbitcoin.org/t/jit-fees-with-txhash-comparing-options-for-sponsorring-and-stacking/1760/1)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 69,
+        "date": "2025-07-09",
+        "section": "Delving Bitcoin",
+        "link_title": "JIT fees with TXHASH: comparing options for sponsorring and stacking",
+        "url": "https://delvingbitcoin.org/t/jit-fees-with-txhash-comparing-options-for-sponsorring-and-stacking/1760/1",
+        "line": 57,
+        "terms": "hash;hash-comparing-options-for-sponsorring-and-stacking"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10326,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_hash_implementation",
+    "review_reason": "TXHASH fee/sponsor proposal; transaction introspection, not hashing cryptanalysis."
+  },
+  {
+    "seminar": 70,
+    "date": "2025-08-13",
+    "source_file": "2025-08-13-socratic-seminar-70.md",
+    "source_bytes": 5876,
+    "source_sha256": "66ca17dffd224414fde0ef5281be573906b39fdbc4d0814fe76a7a5cc399668d",
+    "title": "Socratic Seminar #70",
+    "site_url": "https://bitdevs.berlin/2025/08/13/socratic-seminar-70.html",
+    "keyword_terms": "hash;hash-rate-in-live-51-takeover-demo;quantum",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 70,
+        "date": "2025-08-13",
+        "line": 15,
+        "terms": "quantum",
+        "context": "- [BIP: Post Quantum Migration and Legacy Signature Sunset](https://github.com/jlopp/bips/blob/quantum_migration/bip-post-quantum-migration.mediawiki)"
+      },
+      {
+        "seminar": 70,
+        "date": "2025-08-13",
+        "line": 19,
+        "terms": "quantum",
+        "context": "- [The Post-Quantum Security of Bitcoin's Taproot as a Commitment Scheme](https://eprint.iacr.org/2025/1307)"
+      },
+      {
+        "seminar": 70,
+        "date": "2025-08-13",
+        "line": 47,
+        "terms": "hash;hash-rate-in-live-51-takeover-demo",
+        "context": "- [Qubic Overtakes Monero\u2019s Hash Rate in Live \u201c51% Takeover Demo\u201d](https://qubic.org/pr/qubic-overtakes-monero-s-hash-rate-in-live-51-takeover-demo)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 70,
+        "date": "2025-08-13",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "BIP: Post Quantum Migration and Legacy Signature Sunset",
+        "url": "https://github.com/jlopp/bips/blob/quantum_migration/bip-post-quantum-migration.mediawiki",
+        "line": 15,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 70,
+        "date": "2025-08-13",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "The Post-Quantum Security of Bitcoin's Taproot as a Commitment Scheme",
+        "url": "https://eprint.iacr.org/2025/1307",
+        "line": 19,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 70,
+        "date": "2025-08-13",
+        "section": "Miscellaneous",
+        "link_title": "Qubic Overtakes Monero\u2019s Hash Rate in Live \u201c51% Takeover Demo\u201d",
+        "url": "https://qubic.org/pr/qubic-overtakes-monero-s-hash-rate-in-live-51-takeover-demo",
+        "line": 47,
+        "terms": "hash;hash-rate-in-live-51-takeover-demo"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11557,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "Post-quantum Taproot commitment analysis, PQ migration and Monero hashrate; no SHA/RIPEMD attack."
+  },
+  {
+    "seminar": 71,
+    "date": "2025-09-10",
+    "source_file": "2025-09-10-socratic-seminar-71.md",
+    "source_bytes": 5114,
+    "source_sha256": "79482f25b5fcb26c1baf0845fb1865eb9cd3e977ce055ae7c55be0f6c54dd5ba",
+    "title": "Socratic Seminar #71",
+    "site_url": "https://bitdevs.berlin/2025/09/10/socratic-seminar-71.html",
+    "keyword_terms": "hash;merkle",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 71,
+        "date": "2025-09-10",
+        "line": 30,
+        "terms": "merkle",
+        "context": "- [Sankey Merkle Branches Visualization](https://stratum.work/sankey)"
+      },
+      {
+        "seminar": 71,
+        "date": "2025-09-10",
+        "line": 69,
+        "terms": "hash",
+        "context": "- [Introduce per-txin sighash midstate cache for legacy/p2sh/segwitv0 scripts #32473](https://github.com/bitcoin/bitcoin/pull/32473)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 71,
+        "date": "2025-09-10",
+        "section": "Network Data",
+        "link_title": "Sankey Merkle Branches Visualization",
+        "url": "https://stratum.work/sankey",
+        "line": 30,
+        "terms": "merkle"
+      },
+      {
+        "seminar": 71,
+        "date": "2025-09-10",
+        "section": "Bitcoin Core",
+        "link_title": "Introduce per-txin sighash midstate cache for legacy/p2sh/segwitv0 scripts #32473",
+        "url": "https://github.com/bitcoin/bitcoin/pull/32473",
+        "line": 69,
+        "terms": "hash"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10747,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "Merkle-branch visualization and sighash midstate cache; commitment/implementation."
+  },
+  {
+    "seminar": 72,
+    "date": "2025-10-08",
+    "source_file": "2025-10-08-socratic-seminar-72.md",
+    "source_bytes": 6185,
+    "source_sha256": "f27862b274841c02608e62d237970e17ee53a299be86ea6b59c9530f3c4435f3",
+    "title": "Socratic Seminar #72",
+    "site_url": "https://bitdevs.berlin/2025/10/08/socratic-seminar-72.html",
+    "keyword_terms": "preimage",
+    "keyword_count": 1,
+    "hits": [
+      {
+        "seminar": 72,
+        "date": "2025-10-08",
+        "line": 17,
+        "terms": "preimage",
+        "context": "- [Eclair: Preimage Extraction Exploit](https://morehouse.github.io/lightning/eclair-preimage-extraction-exploit/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 72,
+        "date": "2025-10-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Eclair: Preimage Extraction Exploit",
+        "url": "https://morehouse.github.io/lightning/eclair-preimage-extraction-exploit/",
+        "line": 17,
+        "terms": "preimage"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11931,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_lightning_preimage_engineering",
+    "review_reason": "Eclair preimage-extraction exploit; Lightning payment engineering."
+  },
+  {
+    "seminar": 73,
+    "date": "2025-11-12",
+    "source_file": "2025-11-12-socratic-seminar-73.md",
+    "source_bytes": 6580,
+    "source_sha256": "d36c30fa80ac56cab6ba1e980dfcfe06c0f27f6cbacd1cf937cabff60accef74",
+    "title": "Socratic Seminar #73",
+    "site_url": "https://bitdevs.berlin/2025/11/12/socratic-seminar-73.html",
+    "keyword_terms": "hashlabs;merkle;quantum",
+    "keyword_count": 4,
+    "hits": [
+      {
+        "seminar": 73,
+        "date": "2025-11-12",
+        "line": 14,
+        "terms": "quantum",
+        "context": "- [Assessing the Impact of Post-Quantum Digital Signature Algorithms on Blockchains](https://arxiv.org/abs/2510.09271)"
+      },
+      {
+        "seminar": 73,
+        "date": "2025-11-12",
+        "line": 52,
+        "terms": "hashlabs",
+        "context": "- [The State of Bitcoin Mining in Russia](https://www.hashlabs.io/blog/the-state-of-bitcoin-mining-in-russia)"
+      },
+      {
+        "seminar": 73,
+        "date": "2025-11-12",
+        "line": 61,
+        "terms": "quantum",
+        "context": "- [OP_CIV - Post-Quantum Signature Aggregation](https://gnusha.org/pi/bitcoindev/05195086-ee52-472c-962d-0df2e0b9dca2n@googlegroups.com/)"
+      },
+      {
+        "seminar": 73,
+        "date": "2025-11-12",
+        "line": 102,
+        "terms": "merkle",
+        "context": "- [bitcoin: refuse to compute block and witness merkle roots which would be ambiguous #5116](https://github.com/rust-bitcoin/rust-bitcoin/pull/5116)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 73,
+        "date": "2025-11-12",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Assessing the Impact of Post-Quantum Digital Signature Algorithms on Blockchains",
+        "url": "https://arxiv.org/abs/2510.09271",
+        "line": 14,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 73,
+        "date": "2025-11-12",
+        "section": "Miscellaneous",
+        "link_title": "The State of Bitcoin Mining in Russia",
+        "url": "https://www.hashlabs.io/blog/the-state-of-bitcoin-mining-in-russia",
+        "line": 52,
+        "terms": "hashlabs"
+      },
+      {
+        "seminar": 73,
+        "date": "2025-11-12",
+        "section": "bitcoin-dev",
+        "link_title": "OP_CIV - Post-Quantum Signature Aggregation",
+        "url": "https://gnusha.org/pi/bitcoindev/05195086-ee52-472c-962d-0df2e0b9dca2n@googlegroups.com/",
+        "line": 61,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 73,
+        "date": "2025-11-12",
+        "section": "BDK/rust-bitcoin & LDK/rust-lightning",
+        "link_title": "bitcoin: refuse to compute block and witness merkle roots which would be ambiguous #5116",
+        "url": "https://github.com/rust-bitcoin/rust-bitcoin/pull/5116",
+        "line": 102,
+        "terms": "merkle"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12534,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "PQ signature aggregation, ambiguous Merkle roots and mining news; PQ/consensus/mining."
+  },
+  {
+    "seminar": 74,
+    "date": "2025-12-10",
+    "source_file": "2025-12-10-socratic-seminar-74.md",
+    "source_bytes": 6013,
+    "source_sha256": "eeda5b9d9b274df1ab8914a561bca0d036cf7d8db7365a377fdc5b73ec2023f4",
+    "title": "Socratic Seminar #74",
+    "site_url": "https://bitdevs.berlin/2025/12/10/socratic-seminar-74.html",
+    "keyword_terms": "hash-based;hashrate;quantum",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 74,
+        "date": "2025-12-10",
+        "line": 14,
+        "terms": "hash-based",
+        "context": "- [Hash-based Signature Schemes for Bitcoin](https://eprint.iacr.org/2025/2203.pdf)"
+      },
+      {
+        "seminar": 74,
+        "date": "2025-12-10",
+        "line": 22,
+        "terms": "hashrate",
+        "context": "- [Bitcoin Hashrate Dynamics: Price, Revenue Correction, and Evolution - A Time-Varying Parameter SVAR Stochastic Volatility Analysis](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5786322)"
+      },
+      {
+        "seminar": 74,
+        "date": "2025-12-10",
+        "line": 45,
+        "terms": "quantum",
+        "context": "- [Quantum Doomsday Clock](https://quantumdoomclock.com/)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 74,
+        "date": "2025-12-10",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Hash-based Signature Schemes for Bitcoin",
+        "url": "https://eprint.iacr.org/2025/2203.pdf",
+        "line": 14,
+        "terms": "hash-based"
+      },
+      {
+        "seminar": 74,
+        "date": "2025-12-10",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Bitcoin Hashrate Dynamics: Price, Revenue Correction, and Evolution - A Time-Varying Parameter SVAR Stochastic Volatility Analysis",
+        "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5786322",
+        "line": 22,
+        "terms": "hashrate"
+      },
+      {
+        "seminar": 74,
+        "date": "2025-12-10",
+        "section": "Miscellaneous",
+        "link_title": "Quantum Doomsday Clock",
+        "url": "https://quantumdoomclock.com/",
+        "line": 45,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11880,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Hash-based signature survey and hashrate dynamics; signature/mining, not a hash attack."
+  },
+  {
+    "seminar": 75,
+    "date": "2026-01-14",
+    "source_file": "2026-01-14-socratic-seminar-75.md",
+    "source_bytes": 6187,
+    "source_sha256": "958f7120c6a0b42e309ab3ccfb01194c1a2aa6ece9dcd07a9332b93aa395ceb7",
+    "title": "Socratic Seminar #75",
+    "site_url": "https://bitdevs.berlin/2026/01/14/socratic-seminar-75.html",
+    "keyword_terms": "collision;ripemd;sha-256",
+    "keyword_count": 2,
+    "hits": [
+      {
+        "seminar": 75,
+        "date": "2026-01-14",
+        "line": 16,
+        "terms": "collision;ripemd",
+        "context": "- [Improved Semi-Free-Start Collision Attacks on RIPEMD-160](https://link.springer.com/chapter/10.1007/978-981-95-5018-0_8)"
+      },
+      {
+        "seminar": 75,
+        "date": "2026-01-14",
+        "line": 21,
+        "terms": "sha-256",
+        "context": "- [Toward Thermodynamic Reservoir Computing: Exploring SHA-256 ASICs as Potential Physical Substrates](https://arxiv.org/abs/2601.01916)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 75,
+        "date": "2026-01-14",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Improved Semi-Free-Start Collision Attacks on RIPEMD-160",
+        "url": "https://link.springer.com/chapter/10.1007/978-981-95-5018-0_8",
+        "line": 16,
+        "terms": "collision;ripemd"
+      },
+      {
+        "seminar": 75,
+        "date": "2026-01-14",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Toward Thermodynamic Reservoir Computing: Exploring SHA-256 ASICs as Potential Physical Substrates",
+        "url": "https://arxiv.org/abs/2601.01916",
+        "line": 21,
+        "terms": "sha-256"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11983,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "included_hash_attack",
+    "review_reason": "New semi-free-start RIPEMD-160 collision attacks, plus SHA-256 ASIC thermodynamics."
+  },
+  {
+    "seminar": 76,
+    "date": "2026-02-11",
+    "source_file": "2026-02-11-socratic-seminar-76.md",
+    "source_bytes": 6502,
+    "source_sha256": "9fb75e94898e906e0a127aa5c5073a397187578c34c280dea18705ab5dc9702a",
+    "title": "Socratic Seminar #76",
+    "site_url": "https://bitdevs.berlin/2026/02/11/socratic-seminar-76.html",
+    "keyword_terms": "oracle;quantum",
+    "keyword_count": 4,
+    "hits": [
+      {
+        "seminar": 76,
+        "date": "2026-02-11",
+        "line": 44,
+        "terms": "oracle",
+        "context": "- [Magnolia DLC Oracle](https://docs.magnolia.financial/guides/dlc-loans)"
+      },
+      {
+        "seminar": 76,
+        "date": "2026-02-11",
+        "line": 46,
+        "terms": "quantum",
+        "context": "- [Taproot Quantum Spend Paths](https://www.bitmex.com/blog/Taproot-Quantum-Spend-Paths)"
+      },
+      {
+        "seminar": 76,
+        "date": "2026-02-11",
+        "line": 56,
+        "terms": "quantum",
+        "context": "- [Falcon Post-Quantum Signature Scheme Proposal](https://groups.google.com/g/bitcoindev/c/PsClmK4Em1E)"
+      },
+      {
+        "seminar": 76,
+        "date": "2026-02-11",
+        "line": 63,
+        "terms": "quantum",
+        "context": "- [SHRINCS: 324-byte stateful post-quantum signatures with static backups](https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 76,
+        "date": "2026-02-11",
+        "section": "Miscellaneous",
+        "link_title": "Magnolia DLC Oracle",
+        "url": "https://docs.magnolia.financial/guides/dlc-loans",
+        "line": 44,
+        "terms": "oracle"
+      },
+      {
+        "seminar": 76,
+        "date": "2026-02-11",
+        "section": "Miscellaneous",
+        "link_title": "Taproot Quantum Spend Paths",
+        "url": "https://www.bitmex.com/blog/Taproot-Quantum-Spend-Paths",
+        "line": 46,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 76,
+        "date": "2026-02-11",
+        "section": "bitcoin-dev",
+        "link_title": "Falcon Post-Quantum Signature Scheme Proposal",
+        "url": "https://groups.google.com/g/bitcoindev/c/PsClmK4Em1E",
+        "line": 56,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 76,
+        "date": "2026-02-11",
+        "section": "Delving Bitcoin",
+        "link_title": "SHRINCS: 324-byte stateful post-quantum signatures with static backups",
+        "url": "https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158",
+        "line": 63,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12463,
+    "homepage_linked": true,
+    "feed_entry": false,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Taproot quantum spend paths, Falcon proposal and SHRINCS; PQ signatures."
+  },
+  {
+    "seminar": 77,
+    "date": "2026-03-11",
+    "source_file": "2026-03-11-socratic-seminar-77.md",
+    "source_bytes": 7187,
+    "source_sha256": "679addf455086e88c84d613364360d9ddb167257983ccd108fee12d69d3ed401",
+    "title": "Socratic Seminar #77",
+    "site_url": "https://bitdevs.berlin/2026/03/11/socratic-seminar-77.html",
+    "keyword_terms": "hash;merkle;quantum",
+    "keyword_count": 6,
+    "hits": [
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "line": 13,
+        "terms": "quantum",
+        "context": "- [Lattice HD Wallets: Post-Quantum BIP32 Hierarchical Deterministic Wallets from Lattice Assumptions](https://eprint.iacr.org/2026/380.pdf)"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "line": 15,
+        "terms": "hash",
+        "context": "- [Binohash: Transaction Introspection Without Softforks](https://robinlinus.com/binohash.pdf)"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "line": 23,
+        "terms": "merkle;quantum",
+        "context": "- [WOTS-Tree: Merkle-Optimized Winternitz Signatures for Post-Quantum Bitcoin](https://eprint.iacr.org/2026/374)"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "line": 52,
+        "terms": "quantum",
+        "context": "- [Mitigating The Impact Of The Quantum Freeze](https://www.bitmex.com/blog/Mitigating-The-Impact-Of-The-Quantum-Freeze)"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "line": 67,
+        "terms": "quantum",
+        "context": "- [Algorithm Agility for Bitcoin to maintain security in the face of quantum and classic breaks in the signature algorithms](https://groups.google.com/g/bitcoindev/c/7jkVS1K9WLo)"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "line": 82,
+        "terms": "merkle",
+        "context": "- [BIP 360 - Pay to Merkle Root (P2MR) #1670](https://github.com/bitcoin/bips/pull/1670)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Lattice HD Wallets: Post-Quantum BIP32 Hierarchical Deterministic Wallets from Lattice Assumptions",
+        "url": "https://eprint.iacr.org/2026/380.pdf",
+        "line": 13,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Binohash: Transaction Introspection Without Softforks",
+        "url": "https://robinlinus.com/binohash.pdf",
+        "line": 15,
+        "terms": "hash"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "WOTS-Tree: Merkle-Optimized Winternitz Signatures for Post-Quantum Bitcoin",
+        "url": "https://eprint.iacr.org/2026/374",
+        "line": 23,
+        "terms": "merkle;quantum"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "section": "Miscellaneous",
+        "link_title": "Mitigating The Impact Of The Quantum Freeze",
+        "url": "https://www.bitmex.com/blog/Mitigating-The-Impact-Of-The-Quantum-Freeze",
+        "line": 52,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "section": "bitcoin-dev",
+        "link_title": "Algorithm Agility for Bitcoin to maintain security in the face of quantum and classic breaks in the signature algorithms",
+        "url": "https://groups.google.com/g/bitcoindev/c/7jkVS1K9WLo",
+        "line": 67,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 77,
+        "date": "2026-03-11",
+        "section": "BIPs, BOLTs and Proposals",
+        "link_title": "BIP 360 - Pay to Merkle Root (P2MR) #1670",
+        "url": "https://github.com/bitcoin/bips/pull/1670",
+        "line": 82,
+        "terms": "merkle"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 13268,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Lattice HD wallets, WOTS-Tree, Binohash and BIP-360 Merkle root; PQ/signature/commitment."
+  },
+  {
+    "seminar": 78,
+    "date": "2026-04-08",
+    "source_file": "2026-04-08-socratic-seminar-78.md",
+    "source_bytes": 4700,
+    "source_sha256": "622ca78d9d37ddca1a9ee2d43301b34f336fedea5f44f4034dee5f54c4c8a4c2",
+    "title": "Socratic Seminar #78",
+    "site_url": "https://bitdevs.berlin/2026/04/08/socratic-seminar-78.html",
+    "keyword_terms": "quantum;sha256",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 78,
+        "date": "2026-04-08",
+        "line": 19,
+        "terms": "quantum",
+        "context": "- [Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities:"
+      },
+      {
+        "seminar": 78,
+        "date": "2026-04-08",
+        "line": 22,
+        "terms": "quantum",
+        "context": "- [SHRIMPS: 2.5 KB post-quantum signatures across multiple stateful devices](https://delvingbitcoin.org/t/shrimps-2-5-kb-post-quantum-signatures-across-multiple-stateful-devices/2355)"
+      },
+      {
+        "seminar": 78,
+        "date": "2026-04-08",
+        "line": 85,
+        "terms": "sha256",
+        "context": "- [Make SHA256 compression runtime pluggable #1777](https://github.com/bitcoin-core/secp256k1/pull/1777)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 78,
+        "date": "2026-04-08",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "SHRIMPS: 2.5 KB post-quantum signatures across multiple stateful devices",
+        "url": "https://delvingbitcoin.org/t/shrimps-2-5-kb-post-quantum-signatures-across-multiple-stateful-devices/2355",
+        "line": 22,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 78,
+        "date": "2026-04-08",
+        "section": "Others",
+        "link_title": "Make SHA256 compression runtime pluggable #1777",
+        "url": "https://github.com/bitcoin-core/secp256k1/pull/1777",
+        "line": 85,
+        "terms": "sha256"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 10242,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Quantum ECC resource estimates, SHRIMPS and pluggable SHA-256 compression; PQ/implementation."
+  },
+  {
+    "seminar": 79,
+    "date": "2026-05-13",
+    "source_file": "2026-05-13-socratic-seminar-79.md",
+    "source_bytes": 8234,
+    "source_sha256": "785e2e2f16bd12d25664658b5938ca853639d07c10012e140eb16341c26452f0",
+    "title": "Socratic Seminar #79",
+    "site_url": "https://bitdevs.berlin/2026/05/13/socratic-seminar-79.html",
+    "keyword_terms": "merkle;quantum",
+    "keyword_count": 10,
+    "hits": [
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 13,
+        "terms": "quantum",
+        "context": "- [Quantum Safe Bitcoin (QSB)](https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/)"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 23,
+        "terms": "quantum",
+        "context": "- [localhost: Post Quantum Cryptography Group](https://lclhost.org/blog/post-quantum-cryptography-group/)"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 51,
+        "terms": "quantum",
+        "context": "- [BitMex: Avoiding An Unnecessary Quantum Freeze](https://www.bitmex.com/blog/Avoiding-An-Unnecessary-Quantum-Freeze)"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 60,
+        "terms": "quantum",
+        "context": "- [I Read Every Bitcoin Quantum Proposal. Here's Where We Actually Are.](https://bitcoinquantum.space/part3/)"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 61,
+        "terms": "quantum",
+        "context": "- [Project Eleven Awards 1 BTC Q-Day Prize for Largest Quantum Attack on Elliptic Curve Cryptography to Date](https://x.com/projecteleven/status/2047661990605156796)"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 70,
+        "terms": "quantum",
+        "context": "- [Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge](https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI)"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 73,
+        "terms": "quantum",
+        "context": "- [Post Quantum HD Wallets with fallback SPHINCS keys](https://groups.google.com/g/bitcoindev/c/5tLKm8RsrZ0)"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 87,
+        "terms": "quantum",
+        "context": "- [BIP-XXXX: PQC Precommitment for Post-Quantum Migration](https://github.com/csuwildcat/pqc-precommitment-migration)"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 88,
+        "terms": "quantum",
+        "context": "- [BIP-361: Post Quantum Migration and Legacy Signature Sunset](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki)"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "line": 99,
+        "terms": "merkle",
+        "context": "- [kernel: add context\u2011free block validation API (btck_check_block_context_free) with POW/Merkle flags #33908](https://github.com/bitcoin/bitcoin/pull/33908)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Quantum Safe Bitcoin (QSB)",
+        "url": "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/",
+        "line": 13,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "localhost: Post Quantum Cryptography Group",
+        "url": "https://lclhost.org/blog/post-quantum-cryptography-group/",
+        "line": 23,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "Miscellaneous",
+        "link_title": "BitMex: Avoiding An Unnecessary Quantum Freeze",
+        "url": "https://www.bitmex.com/blog/Avoiding-An-Unnecessary-Quantum-Freeze",
+        "line": 51,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "Miscellaneous",
+        "link_title": "I Read Every Bitcoin Quantum Proposal. Here's Where We Actually Are.",
+        "url": "https://bitcoinquantum.space/part3/",
+        "line": 60,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "Miscellaneous",
+        "link_title": "Project Eleven Awards 1 BTC Q-Day Prize for Largest Quantum Attack on Elliptic Curve Cryptography to Date",
+        "url": "https://x.com/projecteleven/status/2047661990605156796",
+        "line": 61,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "bitcoin-dev",
+        "link_title": "Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge",
+        "url": "https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI",
+        "line": 70,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "bitcoin-dev",
+        "link_title": "Post Quantum HD Wallets with fallback SPHINCS keys",
+        "url": "https://groups.google.com/g/bitcoindev/c/5tLKm8RsrZ0",
+        "line": 73,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "BIPs, BOLTs and Proposals",
+        "link_title": "BIP-XXXX: PQC Precommitment for Post-Quantum Migration",
+        "url": "https://github.com/csuwildcat/pqc-precommitment-migration",
+        "line": 87,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "BIPs, BOLTs and Proposals",
+        "link_title": "BIP-361: Post Quantum Migration and Legacy Signature Sunset",
+        "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+        "line": 88,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 79,
+        "date": "2026-05-13",
+        "section": "Bitcoin Core",
+        "link_title": "kernel: add context\u2011free block validation API (btck_check_block_context_free) with POW/Merkle flags #33908",
+        "url": "https://github.com/bitcoin/bitcoin/pull/33908",
+        "line": 99,
+        "terms": "merkle"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 14470,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Quantum-safe Bitcoin proposals and Merkle/PoW kernel flags; PQ/consensus."
+  },
+  {
+    "seminar": 80,
+    "date": "2026-06-17",
+    "source_file": "2026-06-17-socratic-seminar-80.md",
+    "source_bytes": 6064,
+    "source_sha256": "ea7693d4b37b2fc31d659ad580287592e00e20de8dfb0d2f3cb099f588e5fe63",
+    "title": "Socratic Seminar #80",
+    "site_url": "https://bitdevs.berlin/2026/06/17/socratic-seminar-80.html",
+    "keyword_terms": "hashes;merkle;quantum",
+    "keyword_count": 4,
+    "hits": [
+      {
+        "seminar": 80,
+        "date": "2026-06-17",
+        "line": 21,
+        "terms": "hashes",
+        "context": "- [Matching Hashes: Reproducing the Guix-built Bitcoin Core release binary with Nix](https://b10c.me/projects/027-bitcoind-gunix-match/)"
+      },
+      {
+        "seminar": 80,
+        "date": "2026-06-17",
+        "line": 40,
+        "terms": "quantum",
+        "context": "- [Quantum Attack Game Theory](https://blog.lopp.net/quantum-attack-game-theory/)"
+      },
+      {
+        "seminar": 80,
+        "date": "2026-06-17",
+        "line": 63,
+        "terms": "quantum",
+        "context": "- [A Post-Quantum Path for BIP 324](https://groups.google.com/g/bitcoindev/c/n_5WuKVYqwI/m/lBooLis3AQAJ)"
+      },
+      {
+        "seminar": 80,
+        "date": "2026-06-17",
+        "line": 66,
+        "terms": "merkle",
+        "context": "- [Prohibit Merkle Internal Node Preimages That Encode Minimal 64-Byte Transactions](https://groups.google.com/g/bitcoindev/c/ZVDEzxG6Sq8)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 80,
+        "date": "2026-06-17",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Matching Hashes: Reproducing the Guix-built Bitcoin Core release binary with Nix",
+        "url": "https://b10c.me/projects/027-bitcoind-gunix-match/",
+        "line": 21,
+        "terms": "hashes"
+      },
+      {
+        "seminar": 80,
+        "date": "2026-06-17",
+        "section": "Miscellaneous",
+        "link_title": "Quantum Attack Game Theory",
+        "url": "https://blog.lopp.net/quantum-attack-game-theory/",
+        "line": 40,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 80,
+        "date": "2026-06-17",
+        "section": "bitcoin-dev",
+        "link_title": "A Post-Quantum Path for BIP 324",
+        "url": "https://groups.google.com/g/bitcoindev/c/n_5WuKVYqwI/m/lBooLis3AQAJ",
+        "line": 63,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 80,
+        "date": "2026-06-17",
+        "section": "bitcoin-dev",
+        "link_title": "Prohibit Merkle Internal Node Preimages That Encode Minimal 64-Byte Transactions",
+        "url": "https://groups.google.com/g/bitcoindev/c/ZVDEzxG6Sq8",
+        "line": 66,
+        "terms": "merkle"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 11841,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "Guix hash matching, PQ transport, Merkle internal-node preimages; engineering/commitment."
+  },
+  {
+    "seminar": 81,
+    "date": "2026-07-08",
+    "source_file": "2026-07-08-socratic-seminar-81.md",
+    "source_bytes": 3839,
+    "source_sha256": "ca657fa9b1e80ef00fe456dde8108388a2e824e15625c5fef90fce255654a004",
+    "title": "Socratic Seminar #81",
+    "site_url": "https://bitdevs.berlin/2026/07/08/socratic-seminar-81.html",
+    "keyword_terms": "",
+    "keyword_count": 0,
+    "hits": [],
+    "links": [],
+    "http_status": 200,
+    "http_bytes": 9131,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "no_hash_keyword",
+    "review_reason": "No hash/preimage/collision term in the agenda text."
+  },
+  {
+    "seminar": 82,
+    "date": "2026-08-12",
+    "source_file": "2026-08-12-socratic-seminar-82.md",
+    "source_bytes": 7878,
+    "source_sha256": "2d97431f85a97fa2bd6c7d8d55708023d1d43f5999f0c7fbc6267402c6fbe27a",
+    "title": "Socratic Seminar #82",
+    "site_url": "https://bitdevs.berlin/2026/08/12/socratic-seminar-82.html",
+    "keyword_terms": "hashexplained;quantum",
+    "keyword_count": 3,
+    "hits": [
+      {
+        "seminar": 82,
+        "date": "2026-08-12",
+        "line": 30,
+        "terms": "hashexplained",
+        "context": "- [Entropy visualizer](https://hashexplained.com/entropy)"
+      },
+      {
+        "seminar": 82,
+        "date": "2026-08-12",
+        "line": 44,
+        "terms": "quantum",
+        "context": "- [Strategies for quantum-enabled Bitcoin miners](https://arxiv.org/abs/2607.23952)"
+      },
+      {
+        "seminar": 82,
+        "date": "2026-08-12",
+        "line": 86,
+        "terms": "quantum",
+        "context": "- [Segwit commitment to post-quantum witness data?](https://delvingbitcoin.org/t/segwit-commitment-to-post-quantum-witness-data/2702)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 82,
+        "date": "2026-08-12",
+        "section": "Special: Coldcard Hack and Fallout",
+        "link_title": "Entropy visualizer",
+        "url": "https://hashexplained.com/entropy",
+        "line": 30,
+        "terms": "hashexplained"
+      },
+      {
+        "seminar": 82,
+        "date": "2026-08-12",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Strategies for quantum-enabled Bitcoin miners",
+        "url": "https://arxiv.org/abs/2607.23952",
+        "line": 44,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 82,
+        "date": "2026-08-12",
+        "section": "Delving Bitcoin",
+        "link_title": "Segwit commitment to post-quantum witness data?",
+        "url": "https://delvingbitcoin.org/t/segwit-commitment-to-post-quantum-witness-data/2702",
+        "line": 86,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 14141,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "Entropy visualizer, quantum miners and PQ witness commitment; education/mining/PQ."
+  },
+  {
+    "seminar": 83,
+    "date": "2026-09-09",
+    "source_file": "2026-09-09-socratic-seminar-83.md",
+    "source_bytes": 6738,
+    "source_sha256": "0ebab4f26a9e5b8fb9c3b214c7beb7a70a2a141f88b22199cb575dde81e6dfa1",
+    "title": "Socratic Seminar #83",
+    "site_url": "https://bitdevs.berlin/2026/09/09/socratic-seminar-83.html",
+    "keyword_terms": "collision;hash;hash-based;quantum;ripemd",
+    "keyword_count": 5,
+    "hits": [
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "line": 34,
+        "terms": "quantum",
+        "context": "- [Cryptocurrencies in the Quantum Age: Migration Paths to PQC](https://arxiv.org/abs/2608.22924)"
+      },
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "line": 39,
+        "terms": "collision;ripemd",
+        "context": "- [Improved Collision Attack on RIPEMD-160](https://eprint.iacr.org/2026/1744)"
+      },
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "line": 67,
+        "terms": "quantum",
+        "context": "- [Conduition on mapping Bitcoin's post-quantum landscape](https://brink.dev/blog/2026/08/17/eng-call-conduition-post-quantum/)"
+      },
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "line": 90,
+        "terms": "hash-based",
+        "context": "- [BIP ???: SHRINCS: A Compact Hash-Based Signature Scheme](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md)"
+      },
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "line": 94,
+        "terms": "hash",
+        "context": "- [txindex: hash keys and pack positions to reduce disk usage #35531](https://github.com/bitcoin/bitcoin/pull/35531)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Cryptocurrencies in the Quantum Age: Migration Paths to PQC",
+        "url": "https://arxiv.org/abs/2608.22924",
+        "line": 34,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Improved Collision Attack on RIPEMD-160",
+        "url": "https://eprint.iacr.org/2026/1744",
+        "line": 39,
+        "terms": "collision;ripemd"
+      },
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "section": "Miscellaneous",
+        "link_title": "Conduition on mapping Bitcoin's post-quantum landscape",
+        "url": "https://brink.dev/blog/2026/08/17/eng-call-conduition-post-quantum/",
+        "line": 67,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "section": "BIPs, BOLTs and Proposals",
+        "link_title": "BIP ???: SHRINCS: A Compact Hash-Based Signature Scheme",
+        "url": "https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md",
+        "line": 90,
+        "terms": "hash-based"
+      },
+      {
+        "seminar": 83,
+        "date": "2026-09-09",
+        "section": "Bitcoin Core",
+        "link_title": "txindex: hash keys and pack positions to reduce disk usage #35531",
+        "url": "https://github.com/bitcoin/bitcoin/pull/35531",
+        "line": 94,
+        "terms": "hash"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12867,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "included_hash_attack",
+    "review_reason": "Improved 42-step RIPEMD-160 collision paper, plus PQ-policy items."
+  },
+  {
+    "seminar": 84,
+    "date": "2026-10-14",
+    "source_file": "2026-10-14-socratic-seminar-84.md",
+    "source_bytes": 6447,
+    "source_sha256": "b76b088b7fb06aa4eabbaecf3d8e18a2783f36caacb5f9a7ce83c800cb428933",
+    "title": "Socratic Seminar #84",
+    "site_url": "https://bitdevs.berlin/2026/10/14/socratic-seminar-84.html",
+    "keyword_terms": "cryptanalysis;hash;hash-based;merkle;preimage;quantum",
+    "keyword_count": 7,
+    "hits": [
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "line": 12,
+        "terms": "cryptanalysis",
+        "context": "- [Cryptanalysis of LDVR: Polynomial-Time Adaptive Attacks against Threshold Schnorr Signatures](https://eprint.iacr.org/2026/2126)"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "line": 16,
+        "terms": "hash-based",
+        "context": "- [PRAWNS: Threshold Hash-Based Signatures from Threshold PRFs](https://eprint.iacr.org/2026/2142)"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "line": 40,
+        "terms": "quantum",
+        "context": "- [Bitcoin's Quantum Migration Debate](https://blog.lopp.net/bitcoin-quantum-migration-debate)"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "line": 53,
+        "terms": "hash",
+        "context": "- [Convention for tagged hash tags in BIPs](https://groups.google.com/g/bitcoindev/c/VQVNZOR3-kg)"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "line": 57,
+        "terms": "quantum",
+        "context": "- [PQLN: Post-Quantum Security for the Bitcoin Lightning Network\u2019s Off-Chain Surfaces ](https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893)"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "line": 80,
+        "terms": "merkle",
+        "context": "- [bolt12: add Merkle tree and BIP-340 message signatures #11061](https://github.com/lightningnetwork/lnd/pull/11061)"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "line": 88,
+        "terms": "preimage",
+        "context": "- [lightningd: onchain close, reorg and preimage handling (v26.06.7 security, 3/7) #9509](https://github.com/ElementsProject/lightning/pull/9509)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "Cryptanalysis of LDVR: Polynomial-Time Adaptive Attacks against Threshold Schnorr Signatures",
+        "url": "https://eprint.iacr.org/2026/2126",
+        "line": 12,
+        "terms": "cryptanalysis"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "section": "Security/CVEs/InfoSec/Research",
+        "link_title": "PRAWNS: Threshold Hash-Based Signatures from Threshold PRFs",
+        "url": "https://eprint.iacr.org/2026/2142",
+        "line": 16,
+        "terms": "hash-based"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "section": "Miscellaneous",
+        "link_title": "Bitcoin's Quantum Migration Debate",
+        "url": "https://blog.lopp.net/bitcoin-quantum-migration-debate",
+        "line": 40,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "section": "bitcoin-dev",
+        "link_title": "Convention for tagged hash tags in BIPs",
+        "url": "https://groups.google.com/g/bitcoindev/c/VQVNZOR3-kg",
+        "line": 53,
+        "terms": "hash"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "section": "Delving Bitcoin",
+        "link_title": "PQLN: Post-Quantum Security for the Bitcoin Lightning Network\u2019s Off-Chain Surfaces ",
+        "url": "https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893",
+        "line": 57,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "section": "LND",
+        "link_title": "bolt12: add Merkle tree and BIP-340 message signatures #11061",
+        "url": "https://github.com/lightningnetwork/lnd/pull/11061",
+        "line": 80,
+        "terms": "merkle"
+      },
+      {
+        "seminar": 84,
+        "date": "2026-10-14",
+        "section": "Core Lightning",
+        "link_title": "lightningd: onchain close, reorg and preimage handling (v26.06.7 security, 3/7) #9509",
+        "url": "https://github.com/ElementsProject/lightning/pull/9509",
+        "line": 88,
+        "terms": "preimage"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 12345,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "PRAWNS threshold hash-based signatures, tagged-hash convention and preimage handling; signatures/protocol."
+  },
+  {
+    "seminar": 85,
+    "date": "2026-11-11",
+    "source_file": "2026-11-11-socratic-seminar-85.md",
+    "source_bytes": 11375,
+    "source_sha256": "ac18f1a9e41c70c6c12bddc7e1aec00e33752900fc6e4d881ca92a2f8bc3d1a2",
+    "title": "Socratic Seminar #85",
+    "site_url": "https://bitdevs.berlin/2026/11/11/socratic-seminar-85.html",
+    "keyword_terms": "hash;hash-preimages;merkle;oracle;quantum",
+    "keyword_count": 7,
+    "hits": [
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "line": 29,
+        "terms": "quantum",
+        "context": "- [Compact Shielded CSV: Post-Quantum, Private, Lightweight Client-Side Validation Blockchain](https://arxiv.org/pdf/2609.32015)"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "line": 32,
+        "terms": "merkle",
+        "context": "- [Verifiable Data on Bitcoin: FlatMerkle Commitments, Refutable Proofs, and FlatChecks](https://eprint.iacr.org/2026/2717)"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "line": 33,
+        "terms": "oracle",
+        "context": "- [MuCPay: Breaking the Quadratic Bottleneck in Scriptless Multi-Party Oracle-Based Conditional Payments](https://eprint.iacr.org/2026/2732)"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "line": 88,
+        "terms": "quantum",
+        "context": "- [Quantum Landmines and Vulnerable Coin Auctions](https://groups.google.com/g/bitcoindev/c/ARMwWdWcz9A)"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "line": 93,
+        "terms": "hash;hash-preimages",
+        "context": "- [Descriptor syntax for hash preimages](https://delvingbitcoin.org/t/descriptor-syntax-for-hash-preimages/2935)"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "line": 125,
+        "terms": "quantum",
+        "context": "- [v26.06.10 Quantum-Resistant Lightning Channel VII](https://github.com/ElementsProject/lightning/releases/tag/v26.06.10)"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "line": 126,
+        "terms": "quantum",
+        "context": "- [v26.06.9 Quantum-Resistant Lightning Channel VI](https://github.com/ElementsProject/lightning/releases/tag/v26.06.9)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "section": "Research",
+        "link_title": "Compact Shielded CSV: Post-Quantum, Private, Lightweight Client-Side Validation Blockchain",
+        "url": "https://arxiv.org/pdf/2609.32015",
+        "line": 29,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "section": "Research",
+        "link_title": "Verifiable Data on Bitcoin: FlatMerkle Commitments, Refutable Proofs, and FlatChecks",
+        "url": "https://eprint.iacr.org/2026/2717",
+        "line": 32,
+        "terms": "merkle"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "section": "Research",
+        "link_title": "MuCPay: Breaking the Quadratic Bottleneck in Scriptless Multi-Party Oracle-Based Conditional Payments",
+        "url": "https://eprint.iacr.org/2026/2732",
+        "line": 33,
+        "terms": "oracle"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "section": "bitcoin-dev",
+        "link_title": "Quantum Landmines and Vulnerable Coin Auctions",
+        "url": "https://groups.google.com/g/bitcoindev/c/ARMwWdWcz9A",
+        "line": 88,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "section": "Delving Bitcoin",
+        "link_title": "Descriptor syntax for hash preimages",
+        "url": "https://delvingbitcoin.org/t/descriptor-syntax-for-hash-preimages/2935",
+        "line": 93,
+        "terms": "hash;hash-preimages"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "section": "Core Lightning",
+        "link_title": "v26.06.10 Quantum-Resistant Lightning Channel VII",
+        "url": "https://github.com/ElementsProject/lightning/releases/tag/v26.06.10",
+        "line": 125,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 85,
+        "date": "2026-11-11",
+        "section": "Core Lightning",
+        "link_title": "v26.06.9 Quantum-Resistant Lightning Channel VI",
+        "url": "https://github.com/ElementsProject/lightning/releases/tag/v26.06.9",
+        "line": 126,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 18052,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "excluded_merkle_commitment",
+    "review_reason": "FlatMerkle commitments, hash-preimage descriptors and PQ Lightning; commitments/engineering."
+  },
+  {
+    "seminar": 86,
+    "date": "2026-12-09",
+    "source_file": "2026-12-09-socratic-seminar-86.md",
+    "source_bytes": 11098,
+    "source_sha256": "e5859fec7d279e41778950045fdbd8d46c59bcedc936c3cba144628f9acfefdc",
+    "title": "Socratic Seminar #86",
+    "site_url": "https://bitdevs.berlin/2026/12/09/socratic-seminar-86.html",
+    "keyword_terms": "hash;hash-based;hash-based-signature-parameter-explorer;hash-signatures-for-dummies;hashrate;hashrate-hijacking-unencrypted-stratum-v1;quantum",
+    "keyword_count": 15,
+    "hits": [
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 11,
+        "terms": "quantum",
+        "context": "## Special: Quantum Threat but make it AI"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 14,
+        "terms": "quantum",
+        "context": "- [NSA Briefing](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 15,
+        "terms": "quantum",
+        "context": "- [NSA Urging Rapid Transition to Post-Quantum Cryptography](https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 18,
+        "terms": "quantum",
+        "context": "- [Practial Quantum Safe Bitcoin](https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.pdf)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 19,
+        "terms": "quantum",
+        "context": "- [PQSB interactive explainer](https://quantum.espressosys.com/bitcoin/)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 21,
+        "terms": "quantum",
+        "context": "- [Post-Quantum Bitcoin by Fireblocks](https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 22,
+        "terms": "hash-based;hash-signatures-for-dummies",
+        "context": "- [A Layered-Ring Few-Time Signature for Stateless Hash-Based Signatures](https://github.com/judeallred/layered-ring-hash-signatures-for-dummies/blob/main/annotated/ring-fts-annotated.pdf)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 25,
+        "terms": "quantum",
+        "context": "- [State of Post-Quantum Cryptography for Bitcoin](https://pqc.rocks/)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 33,
+        "terms": "quantum",
+        "context": "- [We are making the availability of post-quantum signatures in Bitcoin our top priority](https://x.com/TheBlueMatt/status/2128598941738709310)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 39,
+        "terms": "quantum",
+        "context": "- [Toward Efficient Post-Quantum Bitcoin Bridges](https://eprint.iacr.org/2026/2877)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 45,
+        "terms": "hashrate;hashrate-hijacking-unencrypted-stratum-v1",
+        "context": "- [Braiins: Bitcoin Hashrate Hijacking Detected on Stratum V1](https://braiins.com/blog/bitcoin-hashrate-hijacking-unencrypted-stratum-v1)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 62,
+        "terms": "hash",
+        "context": "- [Mr. Nakamoto, hash through this wall!](https://stacker.news/items/1611215)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 78,
+        "terms": "hash;hash-based-signature-parameter-explorer",
+        "context": "- [Hash Based Digital Signature Parameter Explorer](https://arminsabouri.github.io/Hash-based-signature-parameter-explorer/)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 97,
+        "terms": "quantum",
+        "context": "- [Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin](https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139)"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "line": 99,
+        "terms": "quantum",
+        "context": "- [Post Quantum Recovery Framework](https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099)"
+      }
+    ],
+    "links": [
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Special: Quantum Threat but make it AI",
+        "link_title": "NSA Briefing",
+        "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+        "line": 14,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Special: Quantum Threat but make it AI",
+        "link_title": "NSA Urging Rapid Transition to Post-Quantum Cryptography",
+        "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+        "line": 15,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Special: Quantum Threat but make it AI",
+        "link_title": "Practial Quantum Safe Bitcoin",
+        "url": "https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.pdf",
+        "line": 18,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Special: Quantum Threat but make it AI",
+        "link_title": "PQSB interactive explainer",
+        "url": "https://quantum.espressosys.com/bitcoin/",
+        "line": 19,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Special: Quantum Threat but make it AI",
+        "link_title": "Post-Quantum Bitcoin by Fireblocks",
+        "url": "https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch",
+        "line": 21,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Special: Quantum Threat but make it AI",
+        "link_title": "A Layered-Ring Few-Time Signature for Stateless Hash-Based Signatures",
+        "url": "https://github.com/judeallred/layered-ring-hash-signatures-for-dummies/blob/main/annotated/ring-fts-annotated.pdf",
+        "line": 22,
+        "terms": "hash-based;hash-signatures-for-dummies"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Special: Quantum Threat but make it AI",
+        "link_title": "State of Post-Quantum Cryptography for Bitcoin",
+        "url": "https://pqc.rocks/",
+        "line": 25,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Research",
+        "link_title": "We are making the availability of post-quantum signatures in Bitcoin our top priority",
+        "url": "https://x.com/TheBlueMatt/status/2128598941738709310",
+        "line": 33,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Research",
+        "link_title": "Toward Efficient Post-Quantum Bitcoin Bridges",
+        "url": "https://eprint.iacr.org/2026/2877",
+        "line": 39,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Security",
+        "link_title": "Braiins: Bitcoin Hashrate Hijacking Detected on Stratum V1",
+        "url": "https://braiins.com/blog/bitcoin-hashrate-hijacking-unencrypted-stratum-v1",
+        "line": 45,
+        "terms": "hashrate;hashrate-hijacking-unencrypted-stratum-v1"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Local/Legal",
+        "link_title": "Mr. Nakamoto, hash through this wall!",
+        "url": "https://stacker.news/items/1611215",
+        "line": 62,
+        "terms": "hash"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Miscellaneous",
+        "link_title": "Hash Based Digital Signature Parameter Explorer",
+        "url": "https://arminsabouri.github.io/Hash-based-signature-parameter-explorer/",
+        "line": 78,
+        "terms": "hash;hash-based-signature-parameter-explorer"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Delving Bitcoin",
+        "link_title": "Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin",
+        "url": "https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139",
+        "line": 97,
+        "terms": "quantum"
+      },
+      {
+        "seminar": 86,
+        "date": "2026-12-09",
+        "section": "Delving Bitcoin",
+        "link_title": "Post Quantum Recovery Framework",
+        "url": "https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099",
+        "line": 99,
+        "terms": "quantum"
+      }
+    ],
+    "http_status": 200,
+    "http_bytes": 17769,
+    "homepage_linked": true,
+    "feed_entry": true,
+    "review_category": "excluded_pq_or_hash_signature",
+    "review_reason": "PQ/hash-based signatures, SPHINCS security formula, hashrate hijack and a hash puzzle; no SHA/RIPEMD break."
+  }
+]

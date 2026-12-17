@@ -1,0 +1,88 @@
+seminar,date,site_url,review_category,review_reason
+0,2019-10-16,https://bitdevs.berlin/2019/10/16/socratic-seminar-0.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+1,2019-11-21,https://bitdevs.berlin/2019/11/21/socratic-seminar-1.html,excluded_mining_hashrate,Bitcoin Cash hashrate volatility; no hash-function cryptanalysis.
+2,2019-12-12,https://bitdevs.berlin/2019/12/12/socratic-seminar-2.html,excluded_hash_implementation,"Implementation/hashrate items (OpenSSL hash replacement, hashrate derivatives); engineering, not an attack."
+3,2020-01-07,https://bitdevs.berlin/2020/01/07/socratic-seminar-3.html,excluded_false_positive,“Birthday” refers to Bitcoin birthday statistics and SIGHASH naming; not a birthday attack.
+4,2020-02-11,https://bitdevs.berlin/2020/02/11/socratic-seminar-4.html,excluded_merkle_commitment,Merkle-tree quiz/terminology; no collision or preimage result.
+5,2020-03-10,https://bitdevs.berlin/2020/03/10/socratic-seminar-5.html,excluded_pq_or_hash_signature,"Quantum-capable-adversary bounties; signature/quantum economics, not a hash break."
+6,2020-04-14,https://bitdevs.berlin/2020/04/14/socratic-seminar-6.html,excluded_merkle_commitment,Taproot hash-function requirements and differential power analysis; no SHA/RIPEMD cryptanalysis.
+7,2020-05-12,https://bitdevs.berlin/2020/05/12/socratic-seminar-7.html,excluded_hash_implementation,SHA-256 terminal animation; educational implementation aid.
+8,2020-06-09,https://bitdevs.berlin/2020/06/09/socratic-seminar-8.html,excluded_mining_hashrate,Post-halving hashrate statistics; mining data.
+9,2020-07-14,https://bitdevs.berlin/2020/07/14/socratic-seminar-9.html,excluded_hash_implementation,SIGHASH_ANYPREVOUT and gettxoutsetinfo hash_type; protocol/implementation.
+10,2020-08-11,https://bitdevs.berlin/2020/08/11/socratic-seminar-10.html,excluded_mining_hashrate,Mining hashrate/power analysis; no hash cryptanalysis.
+11,2020-09-08,https://bitdevs.berlin/2020/09/08/socratic-seminar-11.html,excluded_mining_hashrate,Mining-pool hashrate news.
+12,2020-10-13,https://bitdevs.berlin/2020/10/13/socratic-seminar-12.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+13,2020-11-10,https://bitdevs.berlin/2020/11/10/socratic-seminar-13.html,excluded_lightning_preimage_engineering,LND invoice preimage extraction CVE and hashrate index; Lightning engineering.
+14,2020-12-08,https://bitdevs.berlin/2020/12/08/socratic-seminar-14.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+15,2021-01-12,https://bitdevs.berlin/2021/01/12/socratic-seminar-15.html,excluded_mining_hashrate,Hashrate flows and MuHash3072 UTXO commitment implementation.
+16,2021-02-09,https://bitdevs.berlin/2021/02/09/socratic-seminar-16.html,excluded_lightning_preimage_engineering,AMP child-preimage derivation; Lightning payment engineering.
+17,2021-03-09,https://bitdevs.berlin/2021/03/09/socratic-seminar-17.html,excluded_mining_hashrate,SHA-256 ASIC overclocking and MuHash hash_type; mining/implementation.
+18,2021-04-13,https://bitdevs.berlin/2021/04/13/socratic-seminar-18.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+19,2021-05-11,https://bitdevs.berlin/2021/05/11/socratic-seminar-19.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+20,2021-06-08,https://bitdevs.berlin/2021/06/08/socratic-seminar-20.html,excluded_mining_hashrate,Mining hashrate news.
+21,2021-07-13,https://bitdevs.berlin/2021/07/13/socratic-seminar-21.html,excluded_mining_hashrate,"China hashrate drop plus quantum-proofing proposal; mining/quantum, not hash cryptanalysis."
+22,2021-08-10,https://bitdevs.berlin/2021/08/10/socratic-seminar-22.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+23,2021-09-14,https://bitdevs.berlin/2021/09/14/socratic-seminar-23.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+24,2021-10-12,https://bitdevs.berlin/2021/10/12/socratic-seminar-24.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+25,2021-11-09,https://bitdevs.berlin/2021/11/09/socratic-seminar-25.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+26,2021-12-14,https://bitdevs.berlin/2021/12/14/socratic-seminar-26.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+27,2022-01-11,https://bitdevs.berlin/2022/01/11/socratic-seminar-27.html,excluded_lightning_preimage_engineering,RIPEMD-160 implementation port and PSBT hash-preimage fields; wallet engineering.
+28,2022-02-08,https://bitdevs.berlin/2022/02/08/socratic-seminar-28.html,excluded_hash_implementation,TXHASH proposal and ARMv8 SHA-2 intrinsics; protocol/implementation.
+29,2022-03-08,https://bitdevs.berlin/2022/03/08/socratic-seminar-29.html,excluded_mining_hashrate,ASIC hashrate/efficiency review.
+30,2022-04-12,https://bitdevs.berlin/2022/04/12/socratic-seminar-30.html,excluded_pq_or_hash_signature,"Quantum discussion and invoice-description hash support; PQ/protocol, not a hash attack."
+31,2022-05-10,https://bitdevs.berlin/2022/05/10/socratic-seminar-31.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+32,2022-06-14,https://bitdevs.berlin/2022/06/14/socratic-seminar-32.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+33,2022-07-12,https://bitdevs.berlin/2022/07/12/socratic-seminar-33.html,excluded_hash_implementation,SIGHASH_SINGLE bug exposure; transaction-signature engineering.
+34,2022-08-09,https://bitdevs.berlin/2022/08/09/socratic-seminar-34.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+35,2022-09-13,https://bitdevs.berlin/2022/09/13/socratic-seminar-35.html,excluded_mining_hashrate,Oracle conditional payments and a hashrate-pool item; no hash-function attack.
+36,2022-10-11,https://bitdevs.berlin/2022/10/11/socratic-seminar-36.html,excluded_merkle_commitment,PNG MD5 hashquine art and MATT Merkle covenants; no new hash cryptanalysis.
+37,2022-11-08,https://bitdevs.berlin/2022/11/08/socratic-seminar-37.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+38,2022-12-13,https://bitdevs.berlin/2022/12/13/socratic-seminar-38.html,excluded_lightning_preimage_engineering,“Preimage Stealer” Lightning tooling and MATT; payment/commitment engineering.
+39,2023-01-10,https://bitdevs.berlin/2023/01/10/socratic-seminar-39.html,excluded_mining_hashrate,Weather-driven hashrate drop news.
+40,2023-02-14,https://bitdevs.berlin/2023/02/14/socratic-seminar-40.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+41,2023-03-14,https://bitdevs.berlin/2023/03/14/socratic-seminar-41.html,included_hash_attack,"Two genuine RIPEMD-160/SHA-256 collision papers, plus unrelated mining items."
+42,2023-04-11,https://bitdevs.berlin/2023/04/11/socratic-seminar-42.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+43,2023-05-10,https://bitdevs.berlin/2023/05/10/socratic-seminar-43.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+44,2023-06-14,https://bitdevs.berlin/2023/06/14/socratic-seminar-44.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+45,2023-07-12,https://bitdevs.berlin/2023/07/12/socratic-seminar-45.html,excluded_lightning_preimage_engineering,"BOLT-11 payment-hash commitment flaw; Lightning protocol, not SHA/RIPEMD."
+46,2023-08-09,https://bitdevs.berlin/2023/08/09/socratic-seminar-46.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+47,2023-09-13,https://bitdevs.berlin/2023/09/13/socratic-seminar-47.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+48,2023-10-11,https://bitdevs.berlin/2023/10/11/socratic-seminar-48.html,excluded_lightning_preimage_engineering,Electrum payment_preimage validation CVE and network hashrate; engineering.
+49,2023-11-08,https://bitdevs.berlin/2023/11/08/socratic-seminar-49.html,excluded_mining_hashrate,MDK hashboard and hash_serialized2 fix; mining/implementation.
+50,2023-12-13,https://bitdevs.berlin/2023/12/13/socratic-seminar-50.html,excluded_hash_implementation,"Blake3-in-BitVM transaction demo; hash implementation, not cryptanalysis."
+51,2024-01-10,https://bitdevs.berlin/2024/01/10/socratic-seminar-51.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+52,2024-02-14,https://bitdevs.berlin/2024/02/14/socratic-seminar-52.html,excluded_pq_or_hash_signature,"Quantum Cats, TXHASH stacking and hashrate review; PQ/protocol/mining."
+53,2024-03-13,https://bitdevs.berlin/2024/03/13/socratic-seminar-53.html,included_adjacent_pow_preimage,Partial-preimage economics against PoW mining; not a SHA-256 compression-function break.
+54,2024-04-10,https://bitdevs.berlin/2024/04/10/socratic-seminar-54.html,included_secondary_claim,Tweet announcing a practical 31-step SHA-256 collision; no paper URL in the tweet. Also contains an unrelated quantum-mining paper.
+55,2024-05-08,https://bitdevs.berlin/2024/05/08/socratic-seminar-55.html,excluded_pq_or_hash_signature,"Post-quantum linkable ring signatures; signature scheme, not a hash attack."
+56,2024-06-09,https://bitdevs.berlin/2024/06/09/socratic-seminar-56.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+57,2024-07-10,https://bitdevs.berlin/2024/07/10/socratic-seminar-57.html,excluded_merkle_commitment,"Merkle-tree covenants, P2QRH and script hashing; commitments/PQ."
+58,2024-08-14,https://bitdevs.berlin/2024/08/14/socratic-seminar-58.html,excluded_merkle_commitment,"Electrum Merkle proofs, PAKE wallets and mining shares; commitments/engineering."
+59,2024-09-11,https://bitdevs.berlin/2024/09/11/socratic-seminar-59.html,excluded_merkle_commitment,Core Merkle leaf-node weakness; consensus/commitment engineering.
+60,2024-10-09,https://bitdevs.berlin/2024/10/09/socratic-seminar-60.html,excluded_mining_hashrate,"Game theory of quantum mining; mining economics, not a hash-function attack."
+61,2024-11-13,https://bitdevs.berlin/2024/11/13/socratic-seminar-61.html,included_adjacent_collision_construction,ColliderScript uses generic 160-bit hash collisions to build covenants; not a new collision attack.
+62,2024-12-11,https://bitdevs.berlin/2024/12/11/socratic-seminar-62.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+63,2025-01-08,https://bitdevs.berlin/2025/01/08/socratic-seminar-63.html,included_hash_attack,"Practical 31-step SHA-256 collision paper, plus PQ-policy items."
+64,2025-02-12,https://bitdevs.berlin/2025/02/12/socratic-seminar-64.html,excluded_hash_implementation,MuHash3072 modular-inverse implementation; UTXO commitment engineering.
+65,2025-03-12,https://bitdevs.berlin/2025/03/12/socratic-seminar-65.html,excluded_false_positive,"UTXOracle price-estimation project; “oracle” only, no hash result."
+66,2025-04-09,https://bitdevs.berlin/2025/04/09/socratic-seminar-66.html,excluded_pq_or_hash_signature,"Hashed-key PQ recovery, BIP-360 and hashpool; PQ/mining, not hash cryptanalysis."
+67,2025-05-14,https://bitdevs.berlin/2025/05/14/socratic-seminar-67.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+68,2025-06-11,https://bitdevs.berlin/2025/06/11/socratic-seminar-68.html,excluded_pq_or_hash_signature,Bitcoin quantum status/migration and a sighash PSBT fix; PQ/protocol.
+69,2025-07-09,https://bitdevs.berlin/2025/07/09/socratic-seminar-69.html,excluded_hash_implementation,"TXHASH fee/sponsor proposal; transaction introspection, not hashing cryptanalysis."
+70,2025-08-13,https://bitdevs.berlin/2025/08/13/socratic-seminar-70.html,excluded_merkle_commitment,"Post-quantum Taproot commitment analysis, PQ migration and Monero hashrate; no SHA/RIPEMD attack."
+71,2025-09-10,https://bitdevs.berlin/2025/09/10/socratic-seminar-71.html,excluded_merkle_commitment,Merkle-branch visualization and sighash midstate cache; commitment/implementation.
+72,2025-10-08,https://bitdevs.berlin/2025/10/08/socratic-seminar-72.html,excluded_lightning_preimage_engineering,Eclair preimage-extraction exploit; Lightning payment engineering.
+73,2025-11-12,https://bitdevs.berlin/2025/11/12/socratic-seminar-73.html,excluded_pq_or_hash_signature,"PQ signature aggregation, ambiguous Merkle roots and mining news; PQ/consensus/mining."
+74,2025-12-10,https://bitdevs.berlin/2025/12/10/socratic-seminar-74.html,excluded_pq_or_hash_signature,"Hash-based signature survey and hashrate dynamics; signature/mining, not a hash attack."
+75,2026-01-14,https://bitdevs.berlin/2026/01/14/socratic-seminar-75.html,included_hash_attack,"New semi-free-start RIPEMD-160 collision attacks, plus SHA-256 ASIC thermodynamics."
+76,2026-02-11,https://bitdevs.berlin/2026/02/11/socratic-seminar-76.html,excluded_pq_or_hash_signature,"Taproot quantum spend paths, Falcon proposal and SHRINCS; PQ signatures."
+77,2026-03-11,https://bitdevs.berlin/2026/03/11/socratic-seminar-77.html,excluded_pq_or_hash_signature,"Lattice HD wallets, WOTS-Tree, Binohash and BIP-360 Merkle root; PQ/signature/commitment."
+78,2026-04-08,https://bitdevs.berlin/2026/04/08/socratic-seminar-78.html,excluded_pq_or_hash_signature,"Quantum ECC resource estimates, SHRIMPS and pluggable SHA-256 compression; PQ/implementation."
+79,2026-05-13,https://bitdevs.berlin/2026/05/13/socratic-seminar-79.html,excluded_pq_or_hash_signature,Quantum-safe Bitcoin proposals and Merkle/PoW kernel flags; PQ/consensus.
+80,2026-06-17,https://bitdevs.berlin/2026/06/17/socratic-seminar-80.html,excluded_merkle_commitment,"Guix hash matching, PQ transport, Merkle internal-node preimages; engineering/commitment."
+81,2026-07-08,https://bitdevs.berlin/2026/07/08/socratic-seminar-81.html,no_hash_keyword,No hash/preimage/collision term in the agenda text.
+82,2026-08-12,https://bitdevs.berlin/2026/08/12/socratic-seminar-82.html,excluded_pq_or_hash_signature,"Entropy visualizer, quantum miners and PQ witness commitment; education/mining/PQ."
+83,2026-09-09,https://bitdevs.berlin/2026/09/09/socratic-seminar-83.html,included_hash_attack,"Improved 42-step RIPEMD-160 collision paper, plus PQ-policy items."
+84,2026-10-14,https://bitdevs.berlin/2026/10/14/socratic-seminar-84.html,excluded_pq_or_hash_signature,"PRAWNS threshold hash-based signatures, tagged-hash convention and preimage handling; signatures/protocol."
+85,2026-11-11,https://bitdevs.berlin/2026/11/11/socratic-seminar-85.html,excluded_merkle_commitment,"FlatMerkle commitments, hash-preimage descriptors and PQ Lightning; commitments/engineering."
+86,2026-12-09,https://bitdevs.berlin/2026/12/09/socratic-seminar-86.html,excluded_pq_or_hash_signature,"PQ/hash-based signatures, SPHINCS security formula, hashrate hijack and a hash puzzle; no SHA/RIPEMD break."

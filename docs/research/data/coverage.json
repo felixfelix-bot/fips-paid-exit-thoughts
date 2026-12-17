@@ -1,0 +1,177 @@
+{
+  "site": "https://bitdevs.berlin",
+  "source_repo": "https://github.com/fjahr/bitdevsberlin",
+  "source_commit": "9bc6cf5fe3e02dbaf7d1e2daa55718d7354d32be",
+  "source_commit_date": "2026-12-09T15:59:58+01:00",
+  "generated_at_utc": "2026-12-17T14:06:10+00:00",
+  "source_posts": 87,
+  "seminar_range": [
+    0,
+    86
+  ],
+  "date_range": [
+    "2019-10-16",
+    "2026-12-09"
+  ],
+  "homepage_links": 87,
+  "homepage_urls": [
+    "https://bitdevs.berlin/2019/10/16/socratic-seminar-0.html",
+    "https://bitdevs.berlin/2019/11/21/socratic-seminar-1.html",
+    "https://bitdevs.berlin/2019/12/12/socratic-seminar-2.html",
+    "https://bitdevs.berlin/2020/01/07/socratic-seminar-3.html",
+    "https://bitdevs.berlin/2020/02/11/socratic-seminar-4.html",
+    "https://bitdevs.berlin/2020/03/10/socratic-seminar-5.html",
+    "https://bitdevs.berlin/2020/04/14/socratic-seminar-6.html",
+    "https://bitdevs.berlin/2020/05/12/socratic-seminar-7.html",
+    "https://bitdevs.berlin/2020/06/09/socratic-seminar-8.html",
+    "https://bitdevs.berlin/2020/07/14/socratic-seminar-9.html",
+    "https://bitdevs.berlin/2020/08/11/socratic-seminar-10.html",
+    "https://bitdevs.berlin/2020/09/08/socratic-seminar-11.html",
+    "https://bitdevs.berlin/2020/10/13/socratic-seminar-12.html",
+    "https://bitdevs.berlin/2020/11/10/socratic-seminar-13.html",
+    "https://bitdevs.berlin/2020/12/08/socratic-seminar-14.html",
+    "https://bitdevs.berlin/2021/01/12/socratic-seminar-15.html",
+    "https://bitdevs.berlin/2021/02/09/socratic-seminar-16.html",
+    "https://bitdevs.berlin/2021/03/09/socratic-seminar-17.html",
+    "https://bitdevs.berlin/2021/04/13/socratic-seminar-18.html",
+    "https://bitdevs.berlin/2021/05/11/socratic-seminar-19.html",
+    "https://bitdevs.berlin/2021/06/08/socratic-seminar-20.html",
+    "https://bitdevs.berlin/2021/07/13/socratic-seminar-21.html",
+    "https://bitdevs.berlin/2021/08/10/socratic-seminar-22.html",
+    "https://bitdevs.berlin/2021/09/14/socratic-seminar-23.html",
+    "https://bitdevs.berlin/2021/10/12/socratic-seminar-24.html",
+    "https://bitdevs.berlin/2021/11/09/socratic-seminar-25.html",
+    "https://bitdevs.berlin/2021/12/14/socratic-seminar-26.html",
+    "https://bitdevs.berlin/2022/01/11/socratic-seminar-27.html",
+    "https://bitdevs.berlin/2022/02/08/socratic-seminar-28.html",
+    "https://bitdevs.berlin/2022/03/08/socratic-seminar-29.html",
+    "https://bitdevs.berlin/2022/04/12/socratic-seminar-30.html",
+    "https://bitdevs.berlin/2022/05/10/socratic-seminar-31.html",
+    "https://bitdevs.berlin/2022/06/14/socratic-seminar-32.html",
+    "https://bitdevs.berlin/2022/07/12/socratic-seminar-33.html",
+    "https://bitdevs.berlin/2022/08/09/socratic-seminar-34.html",
+    "https://bitdevs.berlin/2022/09/13/socratic-seminar-35.html",
+    "https://bitdevs.berlin/2022/10/11/socratic-seminar-36.html",
+    "https://bitdevs.berlin/2022/11/08/socratic-seminar-37.html",
+    "https://bitdevs.berlin/2022/12/13/socratic-seminar-38.html",
+    "https://bitdevs.berlin/2023/01/10/socratic-seminar-39.html",
+    "https://bitdevs.berlin/2023/02/14/socratic-seminar-40.html",
+    "https://bitdevs.berlin/2023/03/14/socratic-seminar-41.html",
+    "https://bitdevs.berlin/2023/04/11/socratic-seminar-42.html",
+    "https://bitdevs.berlin/2023/05/10/socratic-seminar-43.html",
+    "https://bitdevs.berlin/2023/06/14/socratic-seminar-44.html",
+    "https://bitdevs.berlin/2023/07/12/socratic-seminar-45.html",
+    "https://bitdevs.berlin/2023/08/09/socratic-seminar-46.html",
+    "https://bitdevs.berlin/2023/09/13/socratic-seminar-47.html",
+    "https://bitdevs.berlin/2023/10/11/socratic-seminar-48.html",
+    "https://bitdevs.berlin/2023/11/08/socratic-seminar-49.html",
+    "https://bitdevs.berlin/2023/12/13/socratic-seminar-50.html",
+    "https://bitdevs.berlin/2024/01/10/socratic-seminar-51.html",
+    "https://bitdevs.berlin/2024/02/14/socratic-seminar-52.html",
+    "https://bitdevs.berlin/2024/03/13/socratic-seminar-53.html",
+    "https://bitdevs.berlin/2024/04/10/socratic-seminar-54.html",
+    "https://bitdevs.berlin/2024/05/08/socratic-seminar-55.html",
+    "https://bitdevs.berlin/2024/06/09/socratic-seminar-56.html",
+    "https://bitdevs.berlin/2024/07/10/socratic-seminar-57.html",
+    "https://bitdevs.berlin/2024/08/14/socratic-seminar-58.html",
+    "https://bitdevs.berlin/2024/09/11/socratic-seminar-59.html",
+    "https://bitdevs.berlin/2024/10/09/socratic-seminar-60.html",
+    "https://bitdevs.berlin/2024/11/13/socratic-seminar-61.html",
+    "https://bitdevs.berlin/2024/12/11/socratic-seminar-62.html",
+    "https://bitdevs.berlin/2025/01/08/socratic-seminar-63.html",
+    "https://bitdevs.berlin/2025/02/12/socratic-seminar-64.html",
+    "https://bitdevs.berlin/2025/03/12/socratic-seminar-65.html",
+    "https://bitdevs.berlin/2025/04/09/socratic-seminar-66.html",
+    "https://bitdevs.berlin/2025/05/14/socratic-seminar-67.html",
+    "https://bitdevs.berlin/2025/06/11/socratic-seminar-68.html",
+    "https://bitdevs.berlin/2025/07/09/socratic-seminar-69.html",
+    "https://bitdevs.berlin/2025/08/13/socratic-seminar-70.html",
+    "https://bitdevs.berlin/2025/09/10/socratic-seminar-71.html",
+    "https://bitdevs.berlin/2025/10/08/socratic-seminar-72.html",
+    "https://bitdevs.berlin/2025/11/12/socratic-seminar-73.html",
+    "https://bitdevs.berlin/2025/12/10/socratic-seminar-74.html",
+    "https://bitdevs.berlin/2026/01/14/socratic-seminar-75.html",
+    "https://bitdevs.berlin/2026/02/11/socratic-seminar-76.html",
+    "https://bitdevs.berlin/2026/03/11/socratic-seminar-77.html",
+    "https://bitdevs.berlin/2026/04/08/socratic-seminar-78.html",
+    "https://bitdevs.berlin/2026/05/13/socratic-seminar-79.html",
+    "https://bitdevs.berlin/2026/06/17/socratic-seminar-80.html",
+    "https://bitdevs.berlin/2026/07/08/socratic-seminar-81.html",
+    "https://bitdevs.berlin/2026/08/12/socratic-seminar-82.html",
+    "https://bitdevs.berlin/2026/09/09/socratic-seminar-83.html",
+    "https://bitdevs.berlin/2026/10/14/socratic-seminar-84.html",
+    "https://bitdevs.berlin/2026/11/11/socratic-seminar-85.html",
+    "https://bitdevs.berlin/2026/12/09/socratic-seminar-86.html"
+  ],
+  "homepage_latest": "https://bitdevs.berlin/2026/12/09/socratic-seminar-86.html",
+  "feed_entries": 10,
+  "feed_latest": "2026-12-09T00:00:00+00:00",
+  "feed_urls": [
+    {
+      "url": "https://bitdevs.berlin/2026/12/09/socratic-seminar-86.html",
+      "title": "Socratic Seminar #86",
+      "published": "2026-12-09T00:00:00+00:00"
+    },
+    {
+      "url": "https://bitdevs.berlin/2026/11/11/socratic-seminar-85.html",
+      "title": "Socratic Seminar #85",
+      "published": "2026-11-11T00:00:00+00:00"
+    },
+    {
+      "url": "https://bitdevs.berlin/2026/10/14/socratic-seminar-84.html",
+      "title": "Socratic Seminar #84",
+      "published": "2026-10-14T00:00:00+00:00"
+    },
+    {
+      "url": "https://bitdevs.berlin/2026/09/09/socratic-seminar-83.html",
+      "title": "Socratic Seminar #83",
+      "published": "2026-09-09T00:00:00+00:00"
+    },
+    {
+      "url": "https://bitdevs.berlin/2026/08/12/socratic-seminar-82.html",
+      "title": "Socratic Seminar #82",
+      "published": "2026-08-12T00:00:00+00:00"
+    },
+    {
+      "url": "https://bitdevs.berlin/2026/07/08/socratic-seminar-81.html",
+      "title": "Socratic Seminar #81",
+      "published": "2026-07-08T00:00:00+00:00"
+    },
+    {
+      "url": "https://bitdevs.berlin/2026/06/17/socratic-seminar-80.html",
+      "title": "Socratic Seminar #80",
+      "published": "2026-06-17T00:00:00+00:00"
+    },
+    {
+      "url": "https://bitdevs.berlin/2026/05/13/socratic-seminar-79.html",
+      "title": "Socratic Seminar #79",
+      "published": "2026-05-13T00:00:00+00:00"
+    },
+    {
+      "url": "https://bitdevs.berlin/2026/04/08/socratic-seminar-78.html",
+      "title": "Socratic Seminar #78",
+      "published": "2026-04-08T00:00:00+00:00"
+    },
+    {
+      "url": "https://bitdevs.berlin/2026/03/11/socratic-seminar-77.html",
+      "title": "Socratic Seminar #77",
+      "published": "2026-03-11T00:00:00+00:00"
+    }
+  ],
+  "probes": {
+    "/page/2/": 404,
+    "/sitemap.xml": 404,
+    "/robots.txt": 404
+  },
+  "missing_source_numbers": [],
+  "missing_homepage_links": [],
+  "extra_homepage_links": [],
+  "http_status_counts": {
+    "200": 87
+  },
+  "latest": {
+    "seminar": 86,
+    "date": "2026-12-09",
+    "url": "https://bitdevs.berlin/2026/12/09/socratic-seminar-86.html"
+  }
+}

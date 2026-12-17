@@ -1,0 +1,161 @@
+seminar,date,section,link_title,url,line,terms
+1,2019-11-21,InfoSec,Bitcoin Cash Hashrate Volatiility,https://blog.bitmex.com/bitcoin-cashs-october-2019-hashrate-volatility-increase/,61,hashrate;hashrate-volatility-increase
+2,2019-12-12,Bitcoin Core,Replace OpenSSL hash functions with built-in implementations,https://github.com/bitcoin/bitcoin/pull/4100,64,hash
+2,2019-12-12,Miscellaneous,on-chain hashrate derivatives using timelocks,https://twitter.com/somsenruben/status/1194993848180568064,95,hashrate
+3,2020-01-07,Network data/statistics,Bitcoin 11th birthday statistics,https://bitcoinmagazine.com/articles/happy-birthday-bitcoin-heres-a-look-at-bitcoins-11th-year-by-the-numbers,16,birthday
+5,2020-03-10,Research,Bitcoin Crypto–Bounties for Quantum Capable Adversaries,https://eprint.iacr.org/2020/186.pdf,46,quantum
+6,2020-04-14,bitcoin-dev,Hash function requirements for Taproot,https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-March/017670.html,15,hash
+6,2020-04-14,bitcoin-dev,Mitigating Differential Power Analysis in BIP-340,https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-March/017709.html,16,differential
+7,2020-05-12,Miscellaneous,SHA-256 animation in your terminal,https://github.com/in3rsha/sha256-animation,35,sha-256;sha256
+8,2020-06-09,Miscellaneous,Hashrate statistics after the halving on May 13th,https://fork.lol/pow/hashrate,38,hashrate
+9,2020-07-14,bitcoin-dev,BIP 118 and SIGHASH_ANYPREVOUT,https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-July/018038.html,44,hash_anyprevout
+9,2020-07-14,Bitcoin Core,Add gettxoutsetinfo hash_type option #19328,https://github.com/bitcoin/bitcoin/pull/19328,72,hash_type
+10,2020-08-11,Security/CVEs/InfoSec/Research,Bitcoin Mining Hashrate and Power Analysis,https://medium.com/@BitOoda/bitcoin-mining-hashrate-and-power-analysis-bitooda-research-ebc25f5650bf,25,hashrate;hashrate-and-power-analysis-bitooda-research-ebc25f5650bf
+10,2020-08-11,Security/CVEs/InfoSec/Research,The Alchemy of Hashpower,https://www.aniccaresearch.tech/blog/the-alchemy-of-hashpower-part-i,30,hashpower;hashpower-part-i
+10,2020-08-11,Security/CVEs/InfoSec/Research,New Statistical Model for Bitcoin’s Hashrate,https://blog.kraken.com/post/5719/kraken-intelligence-introduces-new-statistical-model-for-bitcoins-hashrate/,37,hashrate
+11,2020-09-08,Security/CVEs/InfoSec/Research,Top Bitcoin Mining Pools See 15% Hashrate Drop Amid Continuous Rainstorms in China,https://www.coindesk.com/bitcoin-mining-hash-rate-rainstorms-china,34,hash-rate-rainstorms-china;hashrate
+13,2020-11-10,Security/CVEs/InfoSec/Research,CVE-2020-26896: LND Invoice Preimage Extraction,https://lists.linuxfoundation.org/pipermail/lightning-dev/2020-October/002857.html,23,preimage
+13,2020-11-10,Security/CVEs/InfoSec/Research,Hashrate Index,https://hashrateindex.com/,29,hashrate;hashrateindex
+13,2020-11-10,Miscellaneous,DLC: Oracle Public Key Distribution,https://suredbits.com/dlc-key-management-pt-3-oracle-public-key-distribution/,51,oracle
+15,2021-01-12,Miscellaneous,Hashrate flows: 2020 from the crypto miner’s perspective,https://f2pool.io/mining/insights/20201231-hashrate-flows/,43,hashrate;hashrate-flows
+15,2021-01-12,Bitcoin Core,Add MuHash3072 implementation #19055,https://github.com/bitcoin/bitcoin/pull/19055,73,hash3072
+16,2021-02-09,lnd,amp: introduce child preimage and hash derivation by cfromknecht · Pull Request #4162 · lightningnetwork/lnd,https://github.com/lightningnetwork/lnd/pull/4162,81,hash;preimage
+17,2021-03-09,Security/CVEs/InfoSec/Research,Autotuning vs. Overclocking for Bitcoin Miners (SHA-256 ASICs),https://braiins.com/blog/autotuning-vs-overclocking-for-bitcoin-miners-sha-256-asics,29,sha-256
+17,2021-03-09,Miscellaneous,Release of Suredbits Oracle Explorer and Krystal Bull,https://suredbits.com/release-of-suredbits-oracle-explorer-and-krystal-bull/,44,oracle
+17,2021-03-09,Bitcoin Core,Add hash_type MUHASH for gettxoutsetinfo #19145,https://github.com/bitcoin/bitcoin/pull/19145,88,hash;hash_type
+20,2021-06-08,Security/CVEs/InfoSec/Research,Bitcoin hash rate drops as Sichuan miners face short-term power cap,https://www.reuters.com/technology/iran-bans-cryptocurrency-mining-4-months-amid-power-cuts-2021-05-26/,28,hash
+21,2021-07-13,Security/CVEs/InfoSec/Research,Bitcoin hashrate drops by nearly 50% following China's mining crackdown,https://www.theblockcrypto.com/post/109315/bitcoin-hashrate-declines-50-percent-china-mining-crackdown,14,hashrate;hashrate-declines-50-percent-china-mining-crackdown
+21,2021-07-13,Miscellaneous,Quantum Proofing Bitcoin with a CAT,https://rubin.io/blog/2021/07/06/quantum-bitcoin/,22,quantum
+27,2022-01-11,Bitcoin Core,test: replace hashlib.ripemd160 with an own implementation #23716,https://github.com/bitcoin/bitcoin/pull/23716,74,hashlib
+27,2022-01-11,Bitcoin Core,PSBT: hash preimages fields by darosior #23718,https://github.com/bitcoin/bitcoin/pull/23718,75,hash
+28,2022-02-08,bitcoin-dev,TXHASH + CHECKSIGFROMSTACKVERIFY in lieu of CTV and ANYPREVOUT,https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-January/019813.html,58,hash
+28,2022-02-08,Bitcoin Core,ARMv8 SHA2 Intrinsics,https://github.com/bitcoin/bitcoin/pull/24115,76,sha2
+29,2022-03-08,Security/CVEs/InfoSec/Research,"Antminer S9 hashrate, efficiency and noise at different power levels with BraiinsOS+",https://twitter.com/techengineer21/status/1492555599426383874,10,hashrate
+29,2022-03-08,Security/CVEs/InfoSec/Research,Intels BZM1 ASIC minder,https://www.anandtech.com/show/17218/intels-next-gen-bitcoin-asic-called-bzm2-built-on-7nm-137-gigahashsec-at-25-w,11,hashsec-at-25-w
+30,2022-04-12,bitcoin-dev,Simple step one for quantum,https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-April/020209.html,51,quantum
+30,2022-04-12,c-lightning,invoice description hash support #5121,https://github.com/ElementsProject/lightning/pull/5121,96,hash
+33,2022-07-12,rust-bitcoin & rust-lightning,Expose SIGHASH_SINGLE bug in encode_signing_data_to #1024,https://github.com/rust-bitcoin/rust-bitcoin/pull/1024,82,hash_single
+35,2022-09-13,Security/CVEs/InfoSec/Research,Cryptographic Oracle-Based Conditional Payments,https://eprint.iacr.org/2022/499.pdf,12,oracle
+35,2022-09-13,Miscellaneous,10% BTC hashrate pool: Poolin Liquidity issues,https://help.poolin.me/hc/en-us/articles/10207618877977-Announcement-on-settlement-adjustment-and-ZERO-fee-promo,35,hashrate
+36,2022-10-11,Security/CVEs/InfoSec/Research,PNG md5 hashquine,https://twitter.com/David3141593/status/1573218394358386688,19,hashquine
+38,2022-12-13,Security/CVEs/InfoSec/Research,MATT: General smart contracts in bitcoin via covenants,https://merkle.fun/,10,merkle
+38,2022-12-13,Miscellaneous,Preimage Stealer,https://github.com/dark-ln/preimage-stealer,33,preimage
+39,2023-01-10,Miscellaneous,Bitcoin hashrate drops nearly 40% as deadly U.S. storm unplugs miners,https://finance.yahoo.com/news/bitcoin-hashrate-drops-nearly-40-034118180.html,29,hashrate;hashrate-drops-nearly-40-034118180
+41,2023-03-14,Security/CVEs/InfoSec/Research,New Records in Collision Attacks on RIPEMD-160 and SHA-256,https://eprint.iacr.org/2023/285.pdf,21,collision;ripemd;sha-256
+41,2023-03-14,Security/CVEs/InfoSec/Research,Analysis of RIPEMD-160: New Collision Attacks and Finding Characteristics with MILP,https://eprint.iacr.org/2023/277.pdf,22,collision;ripemd
+41,2023-03-14,Network Data,Bitcoin Mining historical Revenue per kWh,https://hashrateindex.com/blog/energy-arbitrage-analyzing-bitcoin-minings-historical-revenue-per-kwh/,33,hashrateindex
+41,2023-03-14,Miscellaneous,Hashhunt: Human Powered Bitcoin Mining,https://wp.josh.com/2023/02/17/human-powered-bitcoin-mining/,49,hashhunt
+45,2023-07-12,lighting-dev,"Security: BOLT-11 ""payment hash"" does not commit to payment!",https://lists.linuxfoundation.org/pipermail/lightning-dev/2023-June/003983.html,46,hash
+48,2023-10-11,Security/CVEs/InfoSec/Research,Electrum CVE: sending with Lightning: payment_preimage validation is skipped on Android,https://github.com/spesmilo/electrum/security/advisories/GHSA-9gpc-prj9-89x7,15,preimage
+48,2023-10-11,Network Data,Bitcoin price estimation from on-chain data,https://utxo.live/oracle/,38,oracle
+48,2023-10-11,Network Data,Hunting the Real Bitcoin Network Hashrate,https://blog.lopp.net/hunting-the-real-bitcoin-network-hashrate/,41,hashrate
+48,2023-10-11,bitcoin-dev,Draft BIP: OP_TXHASH and OP_CHECKTXHASHVERIFY,https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-September/021975.html,56,hash;hashverify
+49,2023-11-08,Miscellaneous,Meet the MDK Hashboard,https://www.mining.build/meet-the-mdk-hashboard/,29,hashboard
+49,2023-11-08,Bitcoin Core,"coinstats, assumeutxo: fix hash_serialized2 calculation #28685",https://github.com/bitcoin/bitcoin/pull/28685,66,hash_serialized2
+50,2023-12-13,Security/CVEs/InfoSec/Research,Blake3 BitVM Transaction,https://twitter.com/robin_linus/status/1721969594686926935,19,blake3
+52,2024-02-14,Miscellaneous,Quantum Cats BIP Land,https://www.quantumcats.xyz/bip-land,31,quantum
+52,2024-02-14,Miscellaneous,Transaction Stacking for Covenant Fee Minimization,https://rusty.ozlabs.org/2024/01/08/txhash-tx-stacking.html,37,hash-tx-stacking
+52,2024-02-14,Network Data,Hashrate Index 2023 Bitcoin Mining Year in Review,https://hashrateindex.com/blog/hashrate-index-2023-bitcoin-mining-year-in-review/,45,hashrate;hashrate-index-2023-bitcoin-mining-year-in-review;hashrateindex
+53,2024-03-13,Security/CVEs/InfoSec/Research,Partial Pre-Image Attack on Proof-of-Work based Blockchains,https://www.sciencedirect.com/science/article/pii/S2096720924000071,27,pre-image
+54,2024-04-10,Security/CVEs/InfoSec/Research,Vulnerability Disclosure: Wasting ViaBTC's 60 EH/s hashrate by sending a P2P message,https://b10c.me/blog/012-viabtc-spv-vulnerability-disclosure/,13,hashrate
+54,2024-04-10,Security/CVEs/InfoSec/Research,51% Attack via Difficulty Increase with a Small Quantum Miner,https://arxiv.org/abs/2403.08023,19,quantum
+54,2024-04-10,Security/CVEs/InfoSec/Research,First practical SHA-256 collision for 31 steps,https://twitter.com/jedisct1/status/1772647350554464448,20,collision;sha-256
+55,2024-05-08,Security/CVEs/InfoSec/Research,Efficient Linkable Ring Signatures: New Framework and Post-Quantum Instantiations,https://eprint.iacr.org/2024/553,16,quantum
+57,2024-07-10,Delving Bitcoin,2. Merkle Trees,https://delvingbitcoin.org/t/op-cat-use-cases-series-2-merkle-trees/988,50,merkle
+57,2024-07-10,Delving Bitcoin,Proposing a P2QRH BIP towards a quantum resistant soft fork,https://delvingbitcoin.org/t/proposing-a-p2qrh-bip-towards-a-quantum-resistant-soft-fork/956,53,quantum
+57,2024-07-10,rust-bitcoin,Enforce script size limit when hashing scripts #2794,https://github.com/rust-bitcoin/rust-bitcoin/pull/2794,92,hashing
+58,2024-08-14,BDK & LDK,feat(electrum)!: Update bdk_electrum to use merkle proofs #1489,https://github.com/bitcoindevkit/bdk/pull/1489,107,merkle
+59,2024-09-11,BDK & LDK,tx-sync: Protect against Core's Merkle leaf node weakness #3215,https://github.com/lightningdevkit/rust-lightning/pull/3215,87,merkle
+60,2024-10-09,Security/CVEs/InfoSec/Research,How Much Should I Double Spend My Bitcoin? Game theory of Quantum Mining,http://people.se.cmich.edu/liao1q/papers/gamesec%20quantummininggame.pdf,13,quantum
+61,2024-11-13,bitcoin-dev,ColliderScript: Covenants in Bitcoin via 160-bit hash collisions,https://mailing-list.bitcoindevs.xyz/bitcoindev/CAEM=y+W2jyFoJAq9XrE9whQ7EZG4HRST01TucWHJtBhQiRTSNQ@mail.gmail.com/T/#u,48,hash
+63,2025-01-08,Security/CVEs/InfoSec/Research,The First Practical Collision for 31-Step SHA-256,https://link.springer.com/chapter/10.1007/978-981-96-0941-3_8,17,collision;sha-256
+63,2025-01-08,Security/CVEs/InfoSec/Research,Transition to Post-Quantum Cryptography Standards,https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf,19,quantum
+63,2025-01-08,Security/CVEs/InfoSec/Research,Protecting Quantum Procrastinators with Lifted Signatures: a Case Study in Cryptocurrencies,https://eprint.iacr.org/2023/362.pdf,20,quantum
+64,2025-02-12,Bitcoin Core,Safegcd-based modular inverses in MuHash3072 #21590,https://github.com/bitcoin/bitcoin/pull/21590,91,hash3072
+65,2025-03-12,Miscellaneous,UTXOracle,https://utxo.live/oracle/,35,oracle
+66,2025-04-09,Miscellaneous,Hashpool v0.1 tagged,https://github.com/vnprc/hashpool,39,hashpool
+66,2025-04-09,bitcoin-dev,Against Allowing Quantum Recovery of Bitcoin,https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_cF=UKVa7CitXReMq8nA_4RadCF==kU4YG+0GYN97P6hQ@mail.gmail.com/,61,quantum
+66,2025-04-09,bitcoin-dev,Hashed keys are actually fully quantum secure,https://mailing-list.bitcoindevs.xyz/bitcoindev/CALkkCJY=dv6cZ_HoUNQybF4-byGOjME3Jt2DRr20yZqMmdJUnQ@mail.gmail.com/,62,hashed;quantum
+66,2025-04-09,"BIPs, BOLTs and Proposals",BIP-360: QuBit - Pay to Quantum Resistant Hash (Revisit),https://github.com/bitcoin/bips/pull/1670,80,hash;quantum
+68,2025-06-11,Security/CVEs/InfoSec/Research,Bitcoin and Quantum Computing: Current Status and Future Directions,https://chaincode.com/bitcoin-post-quantum.pdf,29,quantum
+68,2025-06-11,Miscellaneous,Quantum Bitcoin Summit,https://pbquantum.com/,52,quantum
+68,2025-06-11,bitcoin-dev,Pre-emptive commit/reveal for quantum-safe migration (poison-pill),https://groups.google.com/g/bitcoindev/c/oa4nDmlLzN4,63,quantum
+68,2025-06-11,Bitcoin Core,psbt: add non-default sighash types to PSBTs and unify sighash type match checking #31622,https://github.com/bitcoin/bitcoin/pull/31622,91,hash
+69,2025-07-09,Delving Bitcoin,JIT fees with TXHASH: comparing options for sponsorring and stacking,https://delvingbitcoin.org/t/jit-fees-with-txhash-comparing-options-for-sponsorring-and-stacking/1760/1,57,hash;hash-comparing-options-for-sponsorring-and-stacking
+70,2025-08-13,Security/CVEs/InfoSec/Research,BIP: Post Quantum Migration and Legacy Signature Sunset,https://github.com/jlopp/bips/blob/quantum_migration/bip-post-quantum-migration.mediawiki,15,quantum
+70,2025-08-13,Security/CVEs/InfoSec/Research,The Post-Quantum Security of Bitcoin's Taproot as a Commitment Scheme,https://eprint.iacr.org/2025/1307,19,quantum
+70,2025-08-13,Miscellaneous,Qubic Overtakes Monero’s Hash Rate in Live “51% Takeover Demo”,https://qubic.org/pr/qubic-overtakes-monero-s-hash-rate-in-live-51-takeover-demo,47,hash;hash-rate-in-live-51-takeover-demo
+71,2025-09-10,Network Data,Sankey Merkle Branches Visualization,https://stratum.work/sankey,30,merkle
+71,2025-09-10,Bitcoin Core,Introduce per-txin sighash midstate cache for legacy/p2sh/segwitv0 scripts #32473,https://github.com/bitcoin/bitcoin/pull/32473,69,hash
+72,2025-10-08,Security/CVEs/InfoSec/Research,Eclair: Preimage Extraction Exploit,https://morehouse.github.io/lightning/eclair-preimage-extraction-exploit/,17,preimage
+73,2025-11-12,Security/CVEs/InfoSec/Research,Assessing the Impact of Post-Quantum Digital Signature Algorithms on Blockchains,https://arxiv.org/abs/2510.09271,14,quantum
+73,2025-11-12,Miscellaneous,The State of Bitcoin Mining in Russia,https://www.hashlabs.io/blog/the-state-of-bitcoin-mining-in-russia,52,hashlabs
+73,2025-11-12,bitcoin-dev,OP_CIV - Post-Quantum Signature Aggregation,https://gnusha.org/pi/bitcoindev/05195086-ee52-472c-962d-0df2e0b9dca2n@googlegroups.com/,61,quantum
+73,2025-11-12,BDK/rust-bitcoin & LDK/rust-lightning,bitcoin: refuse to compute block and witness merkle roots which would be ambiguous #5116,https://github.com/rust-bitcoin/rust-bitcoin/pull/5116,102,merkle
+74,2025-12-10,Security/CVEs/InfoSec/Research,Hash-based Signature Schemes for Bitcoin,https://eprint.iacr.org/2025/2203.pdf,14,hash-based
+74,2025-12-10,Security/CVEs/InfoSec/Research,"Bitcoin Hashrate Dynamics: Price, Revenue Correction, and Evolution - A Time-Varying Parameter SVAR Stochastic Volatility Analysis",https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5786322,22,hashrate
+74,2025-12-10,Miscellaneous,Quantum Doomsday Clock,https://quantumdoomclock.com/,45,quantum
+75,2026-01-14,Security/CVEs/InfoSec/Research,Improved Semi-Free-Start Collision Attacks on RIPEMD-160,https://link.springer.com/chapter/10.1007/978-981-95-5018-0_8,16,collision;ripemd
+75,2026-01-14,Security/CVEs/InfoSec/Research,Toward Thermodynamic Reservoir Computing: Exploring SHA-256 ASICs as Potential Physical Substrates,https://arxiv.org/abs/2601.01916,21,sha-256
+76,2026-02-11,Miscellaneous,Magnolia DLC Oracle,https://docs.magnolia.financial/guides/dlc-loans,44,oracle
+76,2026-02-11,Miscellaneous,Taproot Quantum Spend Paths,https://www.bitmex.com/blog/Taproot-Quantum-Spend-Paths,46,quantum
+76,2026-02-11,bitcoin-dev,Falcon Post-Quantum Signature Scheme Proposal,https://groups.google.com/g/bitcoindev/c/PsClmK4Em1E,56,quantum
+76,2026-02-11,Delving Bitcoin,SHRINCS: 324-byte stateful post-quantum signatures with static backups,https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158,63,quantum
+77,2026-03-11,Security/CVEs/InfoSec/Research,Lattice HD Wallets: Post-Quantum BIP32 Hierarchical Deterministic Wallets from Lattice Assumptions,https://eprint.iacr.org/2026/380.pdf,13,quantum
+77,2026-03-11,Security/CVEs/InfoSec/Research,Binohash: Transaction Introspection Without Softforks,https://robinlinus.com/binohash.pdf,15,hash
+77,2026-03-11,Security/CVEs/InfoSec/Research,WOTS-Tree: Merkle-Optimized Winternitz Signatures for Post-Quantum Bitcoin,https://eprint.iacr.org/2026/374,23,merkle;quantum
+77,2026-03-11,Miscellaneous,Mitigating The Impact Of The Quantum Freeze,https://www.bitmex.com/blog/Mitigating-The-Impact-Of-The-Quantum-Freeze,52,quantum
+77,2026-03-11,bitcoin-dev,Algorithm Agility for Bitcoin to maintain security in the face of quantum and classic breaks in the signature algorithms,https://groups.google.com/g/bitcoindev/c/7jkVS1K9WLo,67,quantum
+77,2026-03-11,"BIPs, BOLTs and Proposals",BIP 360 - Pay to Merkle Root (P2MR) #1670,https://github.com/bitcoin/bips/pull/1670,82,merkle
+78,2026-04-08,Security/CVEs/InfoSec/Research,SHRIMPS: 2.5 KB post-quantum signatures across multiple stateful devices,https://delvingbitcoin.org/t/shrimps-2-5-kb-post-quantum-signatures-across-multiple-stateful-devices/2355,22,quantum
+78,2026-04-08,Others,Make SHA256 compression runtime pluggable #1777,https://github.com/bitcoin-core/secp256k1/pull/1777,85,sha256
+79,2026-05-13,Security/CVEs/InfoSec/Research,Quantum Safe Bitcoin (QSB),https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions/,13,quantum
+79,2026-05-13,Security/CVEs/InfoSec/Research,localhost: Post Quantum Cryptography Group,https://lclhost.org/blog/post-quantum-cryptography-group/,23,quantum
+79,2026-05-13,Miscellaneous,BitMex: Avoiding An Unnecessary Quantum Freeze,https://www.bitmex.com/blog/Avoiding-An-Unnecessary-Quantum-Freeze,51,quantum
+79,2026-05-13,Miscellaneous,I Read Every Bitcoin Quantum Proposal. Here's Where We Actually Are.,https://bitcoinquantum.space/part3/,60,quantum
+79,2026-05-13,Miscellaneous,Project Eleven Awards 1 BTC Q-Day Prize for Largest Quantum Attack on Elliptic Curve Cryptography to Date,https://x.com/projecteleven/status/2047661990605156796,61,quantum
+79,2026-05-13,bitcoin-dev,Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge,https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI,70,quantum
+79,2026-05-13,bitcoin-dev,Post Quantum HD Wallets with fallback SPHINCS keys,https://groups.google.com/g/bitcoindev/c/5tLKm8RsrZ0,73,quantum
+79,2026-05-13,"BIPs, BOLTs and Proposals",BIP-XXXX: PQC Precommitment for Post-Quantum Migration,https://github.com/csuwildcat/pqc-precommitment-migration,87,quantum
+79,2026-05-13,"BIPs, BOLTs and Proposals",BIP-361: Post Quantum Migration and Legacy Signature Sunset,https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki,88,quantum
+79,2026-05-13,Bitcoin Core,kernel: add context‑free block validation API (btck_check_block_context_free) with POW/Merkle flags #33908,https://github.com/bitcoin/bitcoin/pull/33908,99,merkle
+80,2026-06-17,Security/CVEs/InfoSec/Research,Matching Hashes: Reproducing the Guix-built Bitcoin Core release binary with Nix,https://b10c.me/projects/027-bitcoind-gunix-match/,21,hashes
+80,2026-06-17,Miscellaneous,Quantum Attack Game Theory,https://blog.lopp.net/quantum-attack-game-theory/,40,quantum
+80,2026-06-17,bitcoin-dev,A Post-Quantum Path for BIP 324,https://groups.google.com/g/bitcoindev/c/n_5WuKVYqwI/m/lBooLis3AQAJ,63,quantum
+80,2026-06-17,bitcoin-dev,Prohibit Merkle Internal Node Preimages That Encode Minimal 64-Byte Transactions,https://groups.google.com/g/bitcoindev/c/ZVDEzxG6Sq8,66,merkle
+82,2026-08-12,Special: Coldcard Hack and Fallout,Entropy visualizer,https://hashexplained.com/entropy,30,hashexplained
+82,2026-08-12,Security/CVEs/InfoSec/Research,Strategies for quantum-enabled Bitcoin miners,https://arxiv.org/abs/2607.23952,44,quantum
+82,2026-08-12,Delving Bitcoin,Segwit commitment to post-quantum witness data?,https://delvingbitcoin.org/t/segwit-commitment-to-post-quantum-witness-data/2702,86,quantum
+83,2026-09-09,Security/CVEs/InfoSec/Research,Cryptocurrencies in the Quantum Age: Migration Paths to PQC,https://arxiv.org/abs/2608.22924,34,quantum
+83,2026-09-09,Security/CVEs/InfoSec/Research,Improved Collision Attack on RIPEMD-160,https://eprint.iacr.org/2026/1744,39,collision;ripemd
+83,2026-09-09,Miscellaneous,Conduition on mapping Bitcoin's post-quantum landscape,https://brink.dev/blog/2026/08/17/eng-call-conduition-post-quantum/,67,quantum
+83,2026-09-09,"BIPs, BOLTs and Proposals",BIP ???: SHRINCS: A Compact Hash-Based Signature Scheme,https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md,90,hash-based
+83,2026-09-09,Bitcoin Core,txindex: hash keys and pack positions to reduce disk usage #35531,https://github.com/bitcoin/bitcoin/pull/35531,94,hash
+84,2026-10-14,Security/CVEs/InfoSec/Research,Cryptanalysis of LDVR: Polynomial-Time Adaptive Attacks against Threshold Schnorr Signatures,https://eprint.iacr.org/2026/2126,12,cryptanalysis
+84,2026-10-14,Security/CVEs/InfoSec/Research,PRAWNS: Threshold Hash-Based Signatures from Threshold PRFs,https://eprint.iacr.org/2026/2142,16,hash-based
+84,2026-10-14,Miscellaneous,Bitcoin's Quantum Migration Debate,https://blog.lopp.net/bitcoin-quantum-migration-debate,40,quantum
+84,2026-10-14,bitcoin-dev,Convention for tagged hash tags in BIPs,https://groups.google.com/g/bitcoindev/c/VQVNZOR3-kg,53,hash
+84,2026-10-14,Delving Bitcoin,PQLN: Post-Quantum Security for the Bitcoin Lightning Network’s Off-Chain Surfaces ,https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893,57,quantum
+84,2026-10-14,LND,bolt12: add Merkle tree and BIP-340 message signatures #11061,https://github.com/lightningnetwork/lnd/pull/11061,80,merkle
+84,2026-10-14,Core Lightning,"lightningd: onchain close, reorg and preimage handling (v26.06.7 security, 3/7) #9509",https://github.com/ElementsProject/lightning/pull/9509,88,preimage
+85,2026-11-11,Research,"Compact Shielded CSV: Post-Quantum, Private, Lightweight Client-Side Validation Blockchain",https://arxiv.org/pdf/2609.32015,29,quantum
+85,2026-11-11,Research,"Verifiable Data on Bitcoin: FlatMerkle Commitments, Refutable Proofs, and FlatChecks",https://eprint.iacr.org/2026/2717,32,merkle
+85,2026-11-11,Research,MuCPay: Breaking the Quadratic Bottleneck in Scriptless Multi-Party Oracle-Based Conditional Payments,https://eprint.iacr.org/2026/2732,33,oracle
+85,2026-11-11,bitcoin-dev,Quantum Landmines and Vulnerable Coin Auctions,https://groups.google.com/g/bitcoindev/c/ARMwWdWcz9A,88,quantum
+85,2026-11-11,Delving Bitcoin,Descriptor syntax for hash preimages,https://delvingbitcoin.org/t/descriptor-syntax-for-hash-preimages/2935,93,hash;hash-preimages
+85,2026-11-11,Core Lightning,v26.06.10 Quantum-Resistant Lightning Channel VII,https://github.com/ElementsProject/lightning/releases/tag/v26.06.10,125,quantum
+85,2026-11-11,Core Lightning,v26.06.9 Quantum-Resistant Lightning Channel VI,https://github.com/ElementsProject/lightning/releases/tag/v26.06.9,126,quantum
+86,2026-12-09,Special: Quantum Threat but make it AI,NSA Briefing,https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/,14,quantum
+86,2026-12-09,Special: Quantum Threat but make it AI,NSA Urging Rapid Transition to Post-Quantum Cryptography,https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html,15,quantum
+86,2026-12-09,Special: Quantum Threat but make it AI,Practial Quantum Safe Bitcoin,https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.pdf,18,quantum
+86,2026-12-09,Special: Quantum Threat but make it AI,PQSB interactive explainer,https://quantum.espressosys.com/bitcoin/,19,quantum
+86,2026-12-09,Special: Quantum Threat but make it AI,Post-Quantum Bitcoin by Fireblocks,https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch,21,quantum
+86,2026-12-09,Special: Quantum Threat but make it AI,A Layered-Ring Few-Time Signature for Stateless Hash-Based Signatures,https://github.com/judeallred/layered-ring-hash-signatures-for-dummies/blob/main/annotated/ring-fts-annotated.pdf,22,hash-based;hash-signatures-for-dummies
+86,2026-12-09,Special: Quantum Threat but make it AI,State of Post-Quantum Cryptography for Bitcoin,https://pqc.rocks/,25,quantum
+86,2026-12-09,Research,We are making the availability of post-quantum signatures in Bitcoin our top priority,https://x.com/TheBlueMatt/status/2128598941738709310,33,quantum
+86,2026-12-09,Research,Toward Efficient Post-Quantum Bitcoin Bridges,https://eprint.iacr.org/2026/2877,39,quantum
+86,2026-12-09,Security,Braiins: Bitcoin Hashrate Hijacking Detected on Stratum V1,https://braiins.com/blog/bitcoin-hashrate-hijacking-unencrypted-stratum-v1,45,hashrate;hashrate-hijacking-unencrypted-stratum-v1
+86,2026-12-09,Local/Legal,"Mr. Nakamoto, hash through this wall!",https://stacker.news/items/1611215,62,hash
+86,2026-12-09,Miscellaneous,Hash Based Digital Signature Parameter Explorer,https://arminsabouri.github.io/Hash-based-signature-parameter-explorer/,78,hash;hash-based-signature-parameter-explorer
+86,2026-12-09,Delving Bitcoin,Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin,https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139,97,quantum
+86,2026-12-09,Delving Bitcoin,Post Quantum Recovery Framework,https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099,99,quantum
