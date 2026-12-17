@@ -1,58 +1,151 @@
 ---
 title: "1. What are we trying to keep secret?"
-description: "A visual first lesson in hashes, keys, signatures and the quantum threat, starting with a balloon radio packet."
+description: "Start here: a vocabulary guide, quantum attacks versus defenses, and the difference between key exchange, encryption and signatures."
 status: "Educational series · concepts, not deployment advice"
 date: 2026-12-17
 ---
 
 # What are we trying to keep secret?
 
-A balloon broadcasts its position. You want everyone to read it, but you do not want anyone to impersonate it. A TollGate client has a different problem: it wants to prove payment without exposing its bearer secret to a listener. Cryptography begins by separating these goals, not by choosing an algorithm.
+**The most important distinction: Shor is an attack. Post-quantum cryptography is a defense.** They are not two names for the same thing.
 
-**Reading path:** this lesson → [hash and lattice signatures](pq-two-signatures.md) → [blind coins](pq-three-blind-coins.md) → [projects to build](pq-four-projects.md). No mathematics beyond multiplication is assumed. The diagrams are conceptual, not benchmark results.
+This page was revised after a beginner reader found the vocabulary came before the explanation. Start with the map below; the mathematics is optional.
 
-## A fingerprint is not a signature
+## Vocabulary: read this first
 
-For a closer look inside the algorithms, read the illustrated companion: [Inside a cryptographic hash function](pq-hash-functions.md).
+- **Algorithm:** a step-by-step calculation. It can protect data or attack a protection.
+- **Cryptography:** techniques for protecting information and checking who is authorized to create it.
+- **Key:** a value used by a cryptographic algorithm. Some keys must stay secret; others are deliberately public.
+- **Encryption:** hiding a message so someone without the right key cannot read it. **Decryption** restores the readable message.
+- **Shared secret:** a secret value known to both communicating devices.
+- **Key exchange / key establishment:** the process of arranging a shared secret. The devices can then use it to protect messages.
+- **Digital signature:** evidence that a message was signed using a particular private key. It does not hide the message.
+- **Authentication:** checking an identity or the source of a message. This needs a trustworthy connection between a key and its owner.
+- **Classical computer:** an ordinary, non-quantum computer, including an ESP32.
+- **Quantum computer:** a different kind of computer that can run certain special algorithms. It is not simply faster at everything.
+- **Post-quantum cryptography (PQC):** protection designed to resist known attacks from both classical and quantum computers. It runs on ordinary hardware.
 
-A cryptographic hash turns arbitrary bytes into a fixed-length digest. Anyone can compute it. We want it to be hard to recover an input from its digest (preimage resistance), find another input matching a given one (second-preimage resistance), or find any two different inputs with the same digest (collision resistance). These are different attack games.
+## Names: which are attacks, which are protections?
+
+- **Shor's algorithm — ATTACK.** Pronounced “shore.” A quantum algorithm that threatens RSA and elliptic-curve cryptography. Not a post-quantum solution.
+- **Grover's algorithm — ATTACK TOOL.** A quantum method that speeds up generic searching for secrets. It has a different effect from Shor.
+- **Elliptic-curve cryptography (ECC) — EXISTING PROTECTION.** A mathematical family used for key exchange and signatures. Threatened by Shor on a sufficiently capable quantum computer.
+- **ECDH — EXISTING KEY EXCHANGE.** Short for elliptic-curve Diffie–Hellman. A particular use of ECC.
+- **Schnorr — EXISTING SIGNATURE.** A signature construction commonly used with elliptic curves. **Schnorr is not Shor.**
+- **ML-KEM — POST-QUANTUM KEY ESTABLISHMENT.** Helps two devices obtain a shared secret. It does not itself encrypt your conversation or authenticate a person's identity.[1]
+- **ML-DSA / SLH-DSA — POST-QUANTUM SIGNATURES.** Let devices sign messages and others check them. They are not encryption algorithms.[2][3]
+
+You do not need to memorize every name. Keep the jobs separate: **establish a secret, protect a message, authenticate a message, or attack a system.**
+
+## Contents
+
+1. [Two different jobs: secrecy and authenticity](#two-different-jobs)
+2. [Where key exchange fits](#where-key-exchange-fits)
+3. [What Shor attacks](#what-shor-attacks)
+4. [Hashes, MACs and signatures](#hashes-macs-and-signatures)
+5. [Optional: the key-exchange picture](#optional-the-key-exchange-picture)
+6. [What this means for our projects](#what-this-means-for-our-projects)
+
+## Two different jobs
+
+**A private conversation needs secrecy:** outsiders should not read it.
+
+**A public balloon broadcast needs authenticity:** anyone may read its position, but nobody should be able to impersonate the balloon.
+
+- Encryption addresses secrecy.
+- Signatures address authenticity.
+- Many systems need both.
+- Neither automatically proves that a sensor reading is truthful.
+
+## Where key exchange fits
+
+Think of a private connection as three stages:
+
+```text
+1. ESTABLISH A SHARED SECRET
+   Existing choice: ECDH
+   Post-quantum alternative: ML-KEM
+                 ↓
+2. DERIVE MESSAGE-PROTECTION KEYS
+   Turn the shared secret into keys for this connection
+                 ↓
+3. PROTECT THE MESSAGES
+   Encrypt content and reject tampering
+```
+
+**Key derivation** means turning starting secret material into the keys a protocol needs. **Symmetric encryption** means both ends use shared secret key material, rather than a public/private keypair, to protect messages.
+
+A **protocol** is the complete set of communication rules. It must also authenticate the other endpoint. Otherwise an attacker could establish one secret with you and another with your intended recipient, sitting between you.
+
+**Authenticated encryption** combines secrecy with rejection of modified messages. One standardized example is ChaCha20-Poly1305.[5] You need not understand its internals yet: its job is different from ECDH or ML-KEM.
+
+## What Shor attacks
+
+In elliptic-curve systems:
+
+- A **private key** is kept secret.
+- A related **public key** can be shared.
+- Computing the public key from the private key is easy.
+- Recovering the private key from the public key is believed hard for classical computers at suitable sizes.
+- Shor would make that recovery efficient on a sufficiently capable quantum computer.
+
+**So yes: the key-exchange part can be vulnerable.** If an attacker recovers the secrets needed by an ECDH connection, its encrypted traffic can lose confidentiality—even without directly breaking the symmetric encryption algorithm.
+
+**But not only key exchange:** elliptic-curve signatures are threatened too. Recovering a signing key allows impersonation.
+
+The quantum computers needed for these attacks are not implied by every announcement about a quantum chip. The threat requires sufficient scale and error correction: techniques for making long quantum computations reliable.
+
+**Grover is different:** it speeds up generic trial-and-error search. Very roughly, a search requiring N classical trials can require about the square root of N quantum queries in the idealized model. That is why secret sizes still matter. It does not mean all cryptography is broken or all practical attack times follow this simple formula.
+
+**Post-quantum is the response:** choose algorithms designed to resist known quantum attacks, while preserving the jobs the application needs. See [the next lesson](pq-two-signatures.md).
+
+## Hashes, MACs and signatures
+
+A **hash** is a publicly computable, fixed-length summary of bytes. Its output is called a **digest**. Anyone can calculate it. For how it works internally, see [the hash-functions companion](pq-hash-functions.md).
 
 ![Three different promises: a public digest, a shared-secret MAC, and a public-key signature.](assets/pq-promises.svg)
 
-Suppose a radio packet says `altitude=12000`. Sending its hash alongside it can detect accidental changes, but an attacker can change the altitude and compute a new hash. Nothing in that process establishes who sent it. A checksum or a hash is not an identity.
+For a packet saying `altitude=12000`:
 
-A **MAC**, such as HMAC, adds a shared secret key. The receiver can verify that someone holding that key authenticated the bytes. This is efficient, but every verifier holding the key can also forge messages. A network of public balloon listeners should not all receive the balloon's authentication secret.
+- **Hash alone:** detects changes only if you already trust the expected digest. An attacker can replace both the packet and its digest.
+- **MAC (message authentication code):** checks a message using a shared secret. Everyone holding that secret can also create valid MACs. HMAC is one widely used MAC construction.
+- **Digital signature:** the private key signs; the public key verifies. Public listeners can check a balloon's messages without getting its signing power.
 
-A **digital signature** separates the powers: the private key signs; the public key verifies. Receivers can check packets without gaining the ability to create them. The public key still needs a trustworthy association with the balloon: an attacker's valid signature under an attacker's key proves nothing about your payload.
+**Important:** a signature under an unknown attacker's key does not identify your balloon. Receivers must know which public key to trust.
 
-## Encryption, freshness and randomness
+A **replay attack** means resending a previously valid message. A signed old altitude is still signed. Use authenticated sequence numbers—message counters—and rules for rejecting old ones. Reboot recovery must preserve those rules.
 
-Encryption hides content. **Authenticated encryption with associated data (AEAD)** also rejects tampering. Associated data, such as a packet type, is authenticated without being encrypted. ChaCha20-Poly1305 is one standardized example; its nonce must not repeat under a key.[5] A nonce is a value used once, not necessarily a secret. Encryption alone does not stop someone replaying a previously valid packet: the application must authenticate and track a counter or another freshness mechanism.
+## Optional: the key-exchange picture
 
-A random secret is only as good as its generator. A timestamp is not a private key. Use the platform's properly initialized cryptographic random generator, not a simulator's pseudorandom function. Domain separation means labeling inputs so a hash used for a coin cannot accidentally be interpreted as a hash used for a firmware update. Unambiguous serialization matters too: concatenating `ab,c` and `a,bc` without lengths creates the same bytes.
+Skip this section on your first read if the symbols distract you.
 
-## Why elliptic curves work
+An elliptic curve supplies mathematical objects called **points** and a rule for combining them. In this picture:
 
-A curve group supplies points and a special addition operation over a finite field. Real implementations are not drawing smooth curves on graph paper. Choose a public base point G and a secret integer a. Compute A = aG by repeated doubling and addition. This is fast. Recovering a from A and G is the elliptic-curve discrete-logarithm problem, believed hard classically for appropriately chosen groups and parameters.
+- G is a public starting point.
+- a and b are secret integers, also called **scalars**.
+- A=aG and B=bG are public points.
+- Multiplication here means repeated curve-point addition, not ordinary coordinate multiplication.
 
 ![Elliptic-curve key agreement: public points travel, private scalars stay home, both sides compute abG.](assets/pq-dh.svg)
 
-Alice computes aB; Bob computes bA. Both obtain abG without transmitting a or b. A key derivation function turns the shared result into symmetric keys. This is the intuition behind elliptic-curve Diffie–Hellman, not a complete secure handshake: without authentication, a middleperson can establish separate keys with each side.
+Alice computes aB; Bob computes bA. Both get abG, without sending a or b. They derive message-protection keys from that result.
 
-Schnorr signatures use the same group differently. Conceptually, a signer chooses a fresh secret nonce k, publishes R=kG, computes a hash challenge e from R, the public key A and the message, then returns s=k+ea modulo the group order. Verification checks sG=R+eA. The equation balances because A=aG. Reusing k on distinct challenges exposes a: subtract the two responses and solve. Production schemes specify exact encodings, nonce derivation and checks; this paragraph is not an implementation recipe.
+The hard reverse problem—recovering a from A and G—is called the **elliptic-curve discrete-logarithm problem**. That is the mathematical problem Shor attacks. You do not need its name to remember the consequence: the public information could reveal a private key to a sufficiently capable quantum attacker.
 
-## What the quantum threat changes
+## What this means for our projects
 
-Shor's algorithm would solve the discrete-log problem efficiently on a sufficiently capable fault-tolerant quantum computer. It would recover a from A, breaking both this key agreement and these signatures. It does not merely make every classical attack twice as fast.
+- **Balloon:** signatures authenticate public telemetry. Message counters address replay. Encryption is optional if readings are intentionally public.
+- **TollGate:** protect payment secrets in transit and verify payment authorization. A **bearer secret** is spending material whose possession gives spending power; do not expose it to listeners.
+- **ESP32:** can run ordinary software implementing PQ algorithms. “Post-quantum” does not require a quantum chip.
+- **Recorded encrypted traffic:** vulnerable key establishment can create a “record now, decrypt later” risk.
 
-Grover's algorithm instead gives a quadratic query advantage for unstructured search. Searching a uniform 256-bit secret has a rough generic quantum cost of 2^128 queries. That is not a universal security estimate for SHA-256: collision finding is a different problem, and practical resources also matter.
+**Check your understanding:** Is Shor a defense? No. Is ML-KEM a signature? No. Does a signature hide the reading? No. Does a valid signature stop replay? Not on its own.
 
-**Post-quantum does not mean quantum hardware.** It means ordinary software using mathematical problems believed to resist known classical and quantum attacks. Symmetric encryption can remain useful with appropriate parameters while the public-key layer changes.
-
-For encrypted archives, an adversary can record now and decrypt later if the key exchange eventually breaks. For signed telemetry, a future forgery does not automatically rewrite a trusted historical archive, but it does threaten future authentication and evidence without trustworthy time anchoring. These are different migration problems.
-
-**Try explaining it back:** why can a public balloon listener verify a signature but not a MAC without gaining forgery power? Why does a signed old altitude still need a replay check? Next: [two ways to build post-quantum signatures](pq-two-signatures.md).
+**Next:** [signatures from hashes and lattice cryptography](pq-two-signatures.md), then [private coins](pq-three-blind-coins.md) and [projects to build](pq-four-projects.md). All drawings here explain concepts, not measured hardware performance.
 
 ## Sources
 
+[1] https://csrc.nist.gov/pubs/fips/203/final
+[2] https://csrc.nist.gov/pubs/fips/204/final
+[3] https://csrc.nist.gov/pubs/fips/205/final
 [5] https://www.rfc-editor.org/rfc/rfc8439
