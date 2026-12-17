@@ -22,3 +22,22 @@ rendered-image vision verdict, then move the draft PR out of WIP.
 Draft PR open (no merge). See REPORT.md for the full evidence and limits.
 
 Embedded D2/D4/D5; corrected caption and mobile inline-code overflow; verified build/assets/browser -> ready for authorized blog merge.
+
+## PQ signature-lifting article
+
+DONE: refreshed `thoughts/pq-signature-lifting.md` and its index entry. Added
+vocabulary-first definitions, the seed → derivation → scalar → public-key
+chain, general lifting versus seed/hidden-key lifting, Grover seed search with
+its checking predicate and entropy limits, exact-UTXO/transaction binding,
+consensus-route shutdown, confirmed-theft limits, imported keys, derivation
+paths/hardened steps/xpub exposure, and preprint-versus-deployed status.
+Regenerated the two existing diagrams at larger labels and added a third
+mobile-width Grover search diagram. Sources now point to ePrint 2023/362 and
+2026/1508. Build, asset, index-coverage and model-naming checks pass.
+
+NOT claimed: independent audit of either paper, a deployed Bitcoin recovery
+feature, universal wallet recovery, browser visual verification, Nostr mirror,
+or a main-branch merge.
+
+NEXT: parent review of the branch and article before publication. Draft PR
+only; push `pr/pq-signature-lifting`, do not merge to `main`.
