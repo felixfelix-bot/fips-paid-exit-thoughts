@@ -37,6 +37,8 @@ The price is substantial signatures and hash computation. The small-signature 12
 
 The security rests on precisely specified hash-function properties and the construction using them correctly—not the slogan “hashes cannot be broken.” Side channels, key theft and bad randomness remain relevant.
 
+**A cousin you will meet in the Cashu drafts: SHRINCS.** SHRINCS (“shrunken SPHINCS”) builds a SHA-256-only signature scheme by fusing a **stateful** tree component with a **stateless** SLH-DSA instance, so either path verifies. It is a hash-based signature scheme with the smaller-signature benefit of the stateful part — and the *same* anti-reuse counter discipline described for LMS and XMSS above. Cashu draft **PR `cashubtc/nuts#504`** uses SHRINCS keys as a post-quantum spending fallback on a proof's `secret`; it does **not** change the mint's blind issuance, which is draft **NUT-501** (PR `#501`). Don't read a secret-level fallback as evidence that issuance is post-quantum.
+
 ## Lattices: why add noise?
 
 A lattice is a regular set of points formed by integer combinations of basis vectors. Cryptography uses high-dimensional structured problems, not the easy two-dimensional grid we might draw. A useful intuition for Learning With Errors is a public relation of the form b = A·s + e modulo q: s is secret and e is a small error. Without error, linear algebra can recover secrets from suitable equations. With carefully chosen noise, dimensions and parameters, the corresponding recovery problem is believed hard.
