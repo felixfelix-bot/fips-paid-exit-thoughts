@@ -61,6 +61,25 @@ For an ideal n-bit hash, generic classical preimage search takes work on the ord
 
 Quantum generic preimage search gets a quadratic query improvement through Grover, giving roughly 2^(n/2). Generic quantum collision algorithms can achieve about 2^(n/3) queries in idealized models, with important memory and implementation qualifications. Do not reuse the preimage estimate as the collision estimate, or mistake query complexity for a machine's runtime. This is why a protocol designer must name the property needed rather than simply say “256-bit hash, therefore 128-bit PQ security.”
 
+## Is the square-root effect on hashes Grover's algorithm?
+
+**Yes, for generic preimage search. Not for every kind of hash attack.** **Grover** supplies this generic search speedup. **Shor** is the different algorithm that threatens elliptic-curve keys.
+
+- **Preimage search:** you know a digest and want an input that matches. Hashing a candidate and comparing its digest supplies Grover's checking rule.
+- **Square-root improvement:** if one matching answer is hidden among N equally likely candidates, classical generic search takes roughly N trials; Grover takes roughly √N quantum checking operations.
+- **Example:** √(2^256) = 2^128. This halves the exponent, not the number of bits physically stored in a digest. It does not mean only 128 guesses.
+- **Toy example:** searching a million candidates becomes roughly a thousand oracle queries in the idealized single-match case. Each oracle query still requires a quantum implementation of the checking calculation.
+
+For an ideal 256-bit hash with a suitable search domain, this gives the familiar roughly 2^128 quantum preimage-query estimate. Multiple matching inputs or many acceptable targets change the calculation. Finding a matching input need not recover the original input.
+
+**Collision finding is a different task:** the attacker chooses both messages. Even classically, the birthday effect already reduces generic collision work to about 2^128 for a 256-bit hash. Idealized quantum collision algorithms can achieve about 2^(256/3), or approximately 2^85.3, queries under their resource assumptions. That is not the same square-root calculation as preimage search, and it is not a forecast of practical attack cost.
+
+**Contrast with elliptic curves:** Shor exploits their mathematical structure to recover private keys from public keys efficiently on a sufficiently capable quantum computer. It is not merely Grover guessing the key faster. SHA-256 and SHA-3 have no known analogous Shor-style inversion attack.
+
+**Mitigation:** choose hash lengths and standardized constructions for the actual property needed—preimage resistance, collision resistance or something more specific. Do not label every SHA-256-based protocol “128-bit quantum secure” from the preimage estimate alone. For random seeds, increasing from 128 to 256 entropy bits supplies a large generic-search margin; it does not repair vulnerable elliptic-curve signatures.
+
+**Scaling:** adding two independent random secret bits doubles Grover's approximate query requirement, since √(2^(n+2)) = 2 × √(2^n). Larger quantum computers do not automatically change this law. More parallel processors, faster checking circuits and better error correction change practical resources, not the basic single-target exponent. See the [Shor-versus-Grover comparison](pq-one-foundations.md#shor-versus-grover-two-different-attacks).
+
 ## Why do we trust these functions?
 
 We do not have a general mathematical proof that SHA-256 or SHA-3 has no unexpectedly efficient attack. Confidence comes from a precise public design, extensive cryptanalysis, understood generic attacks, analysis of reduced-round variants and a security margin between attacked variants and the full construction. Standardization records the algorithm; it is not a promise of eternal invulnerability.
