@@ -17,7 +17,7 @@ treating them as one.
 
 ## Post-quantum cryptography: a visual learning path
 
-Four beginner lessons plus companions on hashes and signature lifting, sixteen diagrams, and experiments tied to the systems we build:
+Four beginner lessons plus companions on hashes and signature lifting, seventeen diagrams, and experiments tied to the systems we build:
 
 **Research companion: [Signature lifting: can a seed outlive a broken signing key?](pq-signature-lifting.html)** — surviving secrets, recovery limits and open migration research.
 
