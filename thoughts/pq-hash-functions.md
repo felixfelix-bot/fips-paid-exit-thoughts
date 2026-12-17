@@ -53,7 +53,7 @@ SHA-3 uses the Keccak sponge construction. Conceptually, split a large internal 
 
 ![Sponge construction: input enters the rate portion, the permutation mixes the full state, and output is squeezed from the rate portion.](assets/pq-hash-sponge.svg)
 
-The permutation itself is invertible. That does not make the hash invertible: an attacker sees only the output portion, not the complete internal state. The capacity and construction determine the security bounds. This illustrates why “every internal operation must be one-way” is the wrong intuition.
+The permutation itself is invertible. That does not make the hash invertible: an attacker sees only the output portion, not the complete internal state. But a hidden internal state is not, by itself, a security guarantee either. The capacity size, the permutation's analyzed properties and the construction determine the security bounds. This illustrates why “every internal operation must be one-way” is the wrong intuition.
 
 SHAKE128 and SHAKE256 are extendable-output functions in the same standard: the caller chooses how many output bytes to request.[10] Asking for an enormous output does not create unlimited security; the capacity and algorithm still impose bounds. Conversely, truncating a digest too far makes attacks cheaper.
 
@@ -124,6 +124,8 @@ A **random oracle** is an idealized model: every new input gets an independent r
 
 In this unstructured-search model, algorithms need on the order of √N queries in the worst case. Grover achieves that scaling. This is a mathematical limit on **generic query complexity**—the number of times the checking function is used—not a lower bound on every conceivable attack against SHA-256.
 
+More precisely, for one marked answer among N and a fixed bounded error (failure probability below one half), the bounded-error quantum query complexity is **Θ(√N)** up to constants. The Ω(√N) lower bound is due to Bennett, Bernstein, Brassard and Vazirani [11]; Grover supplies the matching O(√N) upper bound, and Zalka showed the constant is optimal for any desired success probability [12]. Near-certain success costs about (π/4)√N queries. This counts oracle calls only—not runtime, memory, error correction, circuit depth or parallel machines. If there are k marked answers, the generic count scales roughly as √(N/k).
+
 ### Case 2: the attacker exploits the actual construction
 
 A real hash is not an unknowable sealed box. Its round operations and constants are public. A new discovery might exploit relationships among them to solve a problem more cheaply than generic search.
@@ -131,6 +133,8 @@ A real hash is not an unknowable sealed box. Its round operations and constants 
 That would not contradict Grover's optimality: the attacker would be using structure excluded from the black-box model. Shor's attack on elliptic-curve cryptography is an example of why structural attacks matter, although it is not an attack on SHA-256 or SHA-3.
 
 **No comparable Shor-style inversion shortcut is known for full SHA-256 or SHA-3. We cannot prove that none will ever be discovered.** Nor does the single-answer search bound settle collision finding, which asks a different question.
+
+<figure class="wide-scroll"><a class="fig-open" href="assets/pq-hash-models.png"><img src="assets/pq-hash-models.svg" alt="Two models compared: generic black-box search has a Θ(√N) bounded-error query bound; structural cryptanalysis uses the public algorithm and therefore sits outside the black-box assumptions. Neither is a full runtime or security proof."></a><figcaption><span class="hint">Scroll or tap for full size.</span> Two models compared: generic black-box search has a Θ(√N) bounded-error query bound; structural cryptanalysis uses the public algorithm and therefore sits outside the black-box assumptions. Neither is a full runtime or security proof.</figcaption></figure>
 
 ### What confidence means in practice
 
@@ -241,7 +245,9 @@ Checksums such as CRC are excellent for detecting accidental transmission corrup
 
 ## Sources
 
-[9] https://csrc.nist.gov/pubs/fips/180-4/upd1/final
-[10] https://csrc.nist.gov/pubs/fips/202/final
+[9] https://doi.org/10.6028/NIST.FIPS.180-4
+[10] https://doi.org/10.6028/NIST.FIPS.202
+[11] Charles H. Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani, “Strengths and Weaknesses of Quantum Computing,” arXiv:quant-ph/9701001. [arxiv.org/abs/quant-ph/9701001](https://arxiv.org/abs/quant-ph/9701001) — black-box quantum lower bound used for the search-model discussion.
+[12] Christof Zalka, “Grover's quantum searching algorithm is optimal,” arXiv:quant-ph/9711070. [arxiv.org/abs/quant-ph/9711070](https://arxiv.org/abs/quant-ph/9711070) — matching optimality bound for the queries.
 [14] https://www.rfc-editor.org/rfc/rfc6151
 [15] https://shattered.io
