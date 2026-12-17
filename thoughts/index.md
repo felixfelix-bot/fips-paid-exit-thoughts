@@ -15,6 +15,15 @@ The short version: **paying needs nothing installed, and routing does.** Those a
 two different products, and most of the confusion in this design comes from
 treating them as one.
 
+## Post-quantum cryptography: a visual learning path
+
+Four beginner lessons, nine diagrams, and experiments tied to the systems we build:
+
+1. [What are we trying to keep secret?](pq-one-foundations.html) — hashes, MACs, encryption, elliptic curves and quantum attacks.
+2. [Signatures from hashes, keys from noisy equations](pq-two-signatures.html) — Lamport, Merkle trees, SLH-DSA, ML-KEM and ML-DSA.
+3. [How can a mint sign something it cannot recognize?](pq-three-blind-coins.html) — versioned Cashu constructions, blindness and PQ options.
+4. [A learning lab for balloons, TollGate and ESP32](pq-four-projects.html) — proposed experiments, budgets and acceptance criteria.
+
 ## The notes
 
 ### [Getting an NR7101 onto the internet](nr7101-field-guide.html)
