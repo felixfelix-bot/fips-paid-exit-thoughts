@@ -22,5 +22,7 @@ DONE: wrote `docs/research/berlin-hash-survey.md` and `REPORT.md`; added
 collector/auditor scripts. Offline + online audit passed; quotes, citations,
 source hashes, agenda counts and `git diff --check` checked.
 
-NEXT: commit and push `pr/berlin-hash-survey` only. Do not merge `main`, do not
-publish a blog post, do not post externally.
+DONE: committed content as `cd8aa10` and pushed `origin/pr/berlin-hash-survey`.
+Final audit passed (offline + live pages + `git diff --check`).
+
+NEXT: none. Do not merge `main`, publish a blog post, or post externally.

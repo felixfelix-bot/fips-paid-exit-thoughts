@@ -3,6 +3,7 @@
 Date: 2026-12-17
 Branch: `pr/berlin-hash-survey`
 Status: research inventory complete; feature branch only (not merged, not published)
+Content commit: `cd8aa103265f35160d674760f22e2f02696609ec` (pushed to `origin/pr/berlin-hash-survey`)
 
 ## Deliverable
 
