@@ -11,6 +11,16 @@ Read this alongside [lesson one](pq-one-foundations.md), before [hash-based sign
 
 SHA-256 produces 256 bits, often written as 64 hexadecimal characters. SHA3-256 also produces 256 bits but uses a different internal design and normally gives a different answer. SHA-256 belongs to SHA-2, not SHA-3.[9][10]
 
+## Quick navigation
+
+- [SHA-256 internals](#inside-sha-256-a-chain-of-compression-steps)
+- [SHA-3 internals](#sha-3-absorb-permute-squeeze)
+- [The three attack goals](#three-different-ways-to-attack-a-hash)
+- [Could an attack beat Grover?](#could-a-future-attack-beat-grover)
+- [How structural attacks work](#how-structural-attacks-work)
+- [Which hashes resist them—and why?](#which-hashes-resist-these-attacks)
+- [How to read an attack announcement](#reading-a-new-attack-announcement)
+
 ## Watch one byte change
 
 These SHA-256 results were computed for the literal UTF-8 strings below, without a trailing newline:
@@ -80,38 +90,140 @@ For an ideal 256-bit hash with a suitable search domain, this gives the familiar
 
 **Scaling:** adding two independent random secret bits doubles Grover's approximate query requirement, since √(2^(n+2)) = 2 × √(2^n). Larger quantum computers do not automatically change this law. More parallel processors, faster checking circuits and better error correction change practical resources, not the basic single-target exponent. See the [Shor-versus-Grover comparison](pq-one-foundations.md#shor-versus-grover-two-different-attacks).
 
-## What does the square-root bound actually prove?
+## Mixing bits is not the same as proving security
 
-**The model.** Imagine a checker—an **oracle**—that takes a candidate input and answers “yes” only for the one marked answer among N possibilities. In the **black-box model**, an algorithm may call this checker but learns nothing else about the answer or the checker's implementation. **Bounded error** means the algorithm may fail with some fixed probability below one half; **query complexity** counts checker calls, not seconds or logic gates.
+**XOR (exclusive OR)** combines two bits: equal bits give 0; different bits give 1. For example, `1010 XOR 1100 = 0110`. XOR alone is reversible if one operand is known: XOR the result with that operand to recover the other. It is not a magic one-way operation.
 
-For one marked answer among N, the bounded-error quantum query complexity of this search task is **Θ(√N)** up to constants. The lower bound is Ω(√N) [11], Grover's algorithm supplies the matching O(√N) upper bound, and Zalka showed the constant is optimal for any desired success probability [12]. For near-certain success, the cost is about (π/4)√N queries.
+Other building blocks include:
 
-**What it does not prove.** This is a theorem about a restricted model and one resource. It is not a guarantee that a deployed hash takes √N seconds to invert. Each oracle call is itself a reversible circuit for the hash, and state preparation, error correction, memory, circuit depth, parallel machines and classical checking all cost real resources. If there are k marked answers, the generic cost scales roughly as √(N/k), changing the arithmetic again.
+- **Rotation:** move bits along a fixed-width word, wrapping the end back to the beginning.
+- **AND:** output 1 only where both input bits are 1.
+- **NOT:** flip each bit.
+- **Fixed-width addition:** add numbers and discard overflow. Carries connect neighboring bit positions.
 
-It is also **not a hash-specific security proof**. The bound says no black-box algorithm can beat √N queries; it does not inspect SHA-256's compression function or Keccak's permutation. An attack that uses the public design is not a black-box search, so the generic lower bound does not rule it out. That distinction is the bridge to the next section.
+SHA-256 combines these kinds of operations repeatedly, rather than relying on any one of them to be secure.[9] Their interactions spread the influence of input bits and resist simple algebraic shortcuts. Nevertheless, a scrambled-looking output or a successful avalanche test does not prove resistance to a determined attacker.
 
-<figure class="wide-scroll"><a class="fig-open" href="assets/pq-hash-models.png"><img src="assets/pq-hash-models.svg" alt="Two models compared: generic black-box search has a Θ(√N) bounded-error query bound; structural cryptanalysis uses the public algorithm and therefore sits outside the black-box assumptions. Neither is a full runtime or security proof."></a><figcaption><span class="hint">Scroll or tap for full size.</span> Two models compared: generic black-box search has a Θ(√N) bounded-error query bound; structural cryptanalysis uses the public algorithm and therefore sits outside the black-box assumptions. Neither is a full runtime or security proof.</figcaption></figure>
-
-## Structural cryptanalysis: attacks that read the design
-
-SHA-256 and SHA-3 are public algorithms. An attacker knows the round functions, constants, message schedule and sponge permutation. **Structural cryptanalysis** uses those details instead of treating the hash as an unopened box. Work in this area includes differential, linear, rotational, algebraic and meet-in-the-middle attacks, chosen-message collision search and analysis of reduced-round versions. A result on a reduced-round variant is evidence about the design's margin; it is not automatically a break of the full standard.
-
-This does not contradict Grover's bound. The bound constrains an algorithm that receives only yes/no answers from a generic checker. A structural attack uses additional public information—the algorithm's equations—and often targets a different problem. It can beat the generic cost for its target without violating a theorem about the black-box model. It evades the model's assumptions, not the laws of quantum mechanics.
-
-The attack goal matters:
-
-- A **collision** attack finds any pair x ≠ y with H(x) = H(y). The attacker has great freedom, and generic collision search is cheaper than generic preimage search. Known structural collision breaks of older hashes such as MD5 and SHA-1 do not imply that the same technique inverts SHA-256.
-- A **preimage** attack must hit a specified digest. A collision shortcut does not automatically provide a preimage, and a preimage result does not automatically give a collision. Grover's generic preimage estimate is about this second problem.
-
-For full SHA-256 and SHA3-256, the current public record contains no known Shor-style shortcut that inverts the hash efficiently, and no known attack comparable to Shor's break of elliptic-curve keys. That is a statement about what has been published and scrutinized, **not a mathematical impossibility proof**. Cryptanalysis improves, and any future structural claim must be judged on its reduced-round evidence, assumptions and resource costs.
+**What makes a hash cryptographic is its intended resistance to deliberate preimage, second-preimage and collision attacks**, supported by analysis of the precise construction. Its recipe is public. A checksum that handles accidental corruption well may still be easy to manipulate deliberately.
 
 ## Why do we trust these functions?
 
 We do not have a general mathematical proof that SHA-256 or SHA-3 has no unexpectedly efficient attack. Confidence comes from a precise public design, extensive cryptanalysis, understood generic attacks, analysis of reduced-round variants and a security margin between attacked variants and the full construction. Standardization records the algorithm; it is not a promise of eternal invulnerability.
 
-**Avalanche is a sanity check, not a proof.** Good bit mixing, heavy use of XOR and a random-looking digest do not establish preimage or collision resistance. A weak construction can pass those tests. Confidence comes from the wider process: public design rationale, repeated attempts at structural cryptanalysis, reduced-round results that stop short of the full construction, and a deliberate margin between the two.
-
 A **random oracle** is an idealized model: every new input gets an independent random output, and repeated inputs get the same answer. Security proofs sometimes reason in that model. A deployed hash is a compact deterministic algorithm, not a literal table of independent random answers. The proof's model and the real function must not be conflated.
+
+## Could a future attack beat Grover?
+
+**For generic black-box search, there is a lower bound. For a particular real hash, there is no blanket guarantee.** These are two different claims.
+
+### Case 1: the attacker treats the function as a sealed box
+
+- The attacker can evaluate candidates, including through quantum queries.
+- It cannot exploit the internal design.
+- There are N possible candidates and one marked answer.
+- The goal is to find that answer with a fixed, substantial probability of success.
+
+In this unstructured-search model, algorithms need on the order of √N queries in the worst case. Grover achieves that scaling. This is a mathematical limit on **generic query complexity**—the number of times the checking function is used—not a lower bound on every conceivable attack against SHA-256.
+
+More precisely, for one marked answer among N and a fixed bounded error (failure probability below one half), the bounded-error quantum query complexity is **Θ(√N)** up to constants. The Ω(√N) lower bound is due to Bennett, Bernstein, Brassard and Vazirani [11]; Grover supplies the matching O(√N) upper bound, and Zalka showed the constant is optimal for any desired success probability [12]. Near-certain success costs about (π/4)√N queries. This counts oracle calls only—not runtime, memory, error correction, circuit depth or parallel machines. If there are k marked answers, the generic count scales roughly as √(N/k).
+
+### Case 2: the attacker exploits the actual construction
+
+A real hash is not an unknowable sealed box. Its round operations and constants are public. A new discovery might exploit relationships among them to solve a problem more cheaply than generic search.
+
+That would not contradict Grover's optimality: the attacker would be using structure excluded from the black-box model. Shor's attack on elliptic-curve cryptography is an example of why structural attacks matter, although it is not an attack on SHA-256 or SHA-3.
+
+**No comparable Shor-style inversion shortcut is known for full SHA-256 or SHA-3. We cannot prove that none will ever be discovered.** Nor does the single-answer search bound settle collision finding, which asks a different question.
+
+<figure class="wide-scroll"><a class="fig-open" href="assets/pq-hash-models.png"><img src="assets/pq-hash-models.svg" alt="Two models compared: generic black-box search has a Θ(√N) bounded-error query bound; structural cryptanalysis uses the public algorithm and therefore sits outside the black-box assumptions. Neither is a full runtime or security proof."></a><figcaption><span class="hint">Scroll or tap for full size.</span> Two models compared: generic black-box search has a Θ(√N) bounded-error query bound; structural cryptanalysis uses the public algorithm and therefore sits outside the black-box assumptions. Neither is a full runtime or security proof.</figcaption></figure>
+
+### What confidence means in practice
+
+- **Cryptanalysis:** researchers actively look for shortcuts, rather than merely checking that outputs look random.
+- **Reduced-round analysis:** attacks on weakened versions help assess the margin in the full algorithm. A reduced-round result is not automatically a break of the full hash.
+- **Public scrutiny:** independent examination makes hidden weaknesses harder to overlook, but cannot guarantee their absence.
+- **Algorithm replacement:** protocols should support a carefully authenticated transition if their assumptions fail. Allowing an attacker to select a weaker algorithm is not safe flexibility.
+
+**Takeaway:** Grover describes the limits of generic searching. Cryptanalysis asks whether the real design lets an attacker avoid generic searching altogether. Established hashes are trusted because of accumulated evidence, not because mixing operations or Grover's theorem prove them unbreakable.
+
+## How structural attacks work
+
+A **structural attack** uses relationships inside an algorithm to avoid some of the work required by blind guessing. There is no single structural attack: different techniques target different security properties.
+
+### Differential attacks: steer two computations toward a meeting
+
+Imagine hashing two carefully related messages side by side:
+
+```text
+Message A → state A1 → state A2 → ... → digest D
+Message B → state B1 → state B2 → ... → digest D
+             ↑           ↑
+       track differences; arrange cancellations
+```
+
+A **state** is the algorithm's working memory. A **difference** might mean an XOR difference or a subtraction between corresponding words. The attacker searches for a useful sequence of differences through the rounds, often called a differential path.
+
+- Choose how two message blocks differ.
+- Identify conditions under which those differences propagate predictably.
+- Adjust message words to satisfy some conditions deliberately.
+- Search for the remaining conditions until the differences cancel at the output.
+
+This can turn a collision search into something cheaper than finding two random matching digests. It is not necessarily a way to invert a particular digest. Practical MD5 and SHA-1 collision attacks illustrate why that distinction matters.[14][15]
+
+### Meet-in-the-middle: replace one huge search with matching partial searches
+
+If the construction permits a suitable split, compute partial internal states from one side and partial states from the other, then seek a match. Store intermediate results so work can be reused rather than repeated for every combination.
+
+The difficult part is finding enough independent choices on the two sides. Real hash message schedules connect rounds together, frustrating simple splits. Hash preimage research uses sophisticated variants, often on reduced-round constructions. A backwards calculation may cover only some internal words—not invert the entire hash. Memory cost and the exact freedom allowed to the attacker are part of the result.
+
+### Constraint solving: turn the rounds into equations
+
+A **SAT solver** searches for bit assignments satisfying logical constraints. Researchers can encode additions, XORs and other round operations, then ask for inputs producing a target or a collision.
+
+The solver exploits consequences of the equations instead of blindly trying every complete message. But encoding SHA-256 does not make full SHA-256 easy to solve. More rounds, nonlinear dependencies and carry conditions can make the search explode. Solver performance on a simplified version is not a full-hash break.
+
+### Length extension: a structural property, not a preimage break
+
+SHA-256's digest exposes its final chaining state. Given the digest and original message length, an attacker can continue the computation to obtain a digest for the original message followed by padding and extra data, without knowing the original message.
+
+This endangers a naive authentication scheme such as `H(secret || message)`. It does **not** recover the secret, invert the original digest or demonstrate a collision. HMAC is designed differently; use it rather than inventing a prefix-keyed hash. SHA-3's sponge does not expose its entire state in the digest and does not have this classic length-extension behavior.
+
+## Which hashes resist these attacks?
+
+**No hash is certified resistant to every possible structural attack forever.** The useful classification is by algorithm, attack goal and known practical results—not “has structure” versus “has none.” All real algorithms have structure.
+
+- **MD5: broken for collision resistance.** Deliberately constructed different inputs can share a digest. It should not be used where collision resistance is required, such as new digital-signature designs. This does not mean every arbitrary MD5 digest can be instantly inverted, or that collision attacks automatically forge HMAC-MD5. New designs should use modern alternatives.[14]
+- **SHA-1: broken for collision resistance.** The SHAttered demonstration produced two different PDF files with the same full SHA-1 digest. This is a real collision, not merely fewer rounds or fewer output bits. Do not select SHA-1 for new collision-resistant applications.[15]
+- **SHA-256 and SHA-512 (SHA-2): no practical full-function collision or preimage break is known in the assessment used here.** Their full-round mixing and message schedules have resisted attacks that succeed on weaker constructions or simplified variants. That is accumulated evidence, not proof of immunity. SHA-256 and SHA-512 still have length-extension behavior, so the surrounding construction matters.[9]
+- **SHA3-256 and SHA3-512 (SHA-3): no practical full-function collision or preimage break is known in the assessment used here.** Their sponge construction and different permutation provide a distinct design from SHA-2. The capacity part of the state is not directly exposed; linear mixing spreads differences and a nonlinear step complicates their propagation. These features support security analysis, but none alone proves the real permutation has no shortcut.[10]
+
+The SHA-2/SHA-3 statements are a qualitative summary, not an exhaustive leaderboard of every theoretical improvement. Output length, attack resources and the exact construction remain relevant. Choosing SHA3-256 instead of SHA-256 also does not remove generic quantum preimage or collision attacks.
+
+### Why do stronger designs resist known techniques?
+
+- **Diffusion:** spread changes across many internal bits, making local manipulations affect more conditions.
+- **Nonlinearity:** avoid relations that collapse into simple linear equations. In SHA-2, carries and Boolean functions matter; SHA-3 has its own nonlinear layer.
+- **Round count and scheduling:** leave less freedom to satisfy all the attack's conditions simultaneously.
+- **Construction analysis:** examine what the chaining or sponge design guarantees under assumptions about its internal components.
+- **Cryptanalytic scrutiny:** test whether the actual components meet those assumptions closely enough.
+
+None is a standalone guarantee. MD5 and SHA-1 also mixed bits and had many rounds. Later research found paths through their particular designs that generic-search estimates did not capture.
+
+## Reading a new attack announcement
+
+Before interpreting “two more bits” or “a faster attack,” ask:
+
+1. Is it a **preimage**, **collision**, or **partial digest match**?
+2. Does it attack **all rounds**, or a reduced-round version?
+3. Are the **normal initial state and padding** fixed, or can the attacker choose them?
+4. Did the **operation count improve**, or did the researchers use faster hardware and more energy?
+5. How much **memory and parallelism** are required?
+6. Was it **executed**, or is it an estimated complexity supported by smaller experiments?
+
+A fixed-prefix search gaining two bits at four times the hashing work is expected brute-force scaling. A differential shortcut reducing comparable work is cryptanalysis. An attack can combine both.
+
+**AI could accelerate the search for differential paths, solver strategies and structural insights.** That is a plausible research risk, not evidence that AI has broken full SHA-256. Every claimed shortcut still needs a precise target, a defensible analysis and reproducible evidence. Grover's black-box bound does not prohibit a genuine structural discovery.
+
+**Mitigation:** if the problem is generic guessing, choose appropriate security parameters. If a substantial structural weakness is found, more seed entropy may not fix it: migrate to an appropriate alternative algorithm or construction through an authenticated, downgrade-resistant upgrade. For PQ schemes, assess the exact hash property used; a collision break does not automatically imply a break of every signature, MAC or key derivation using that hash.
 
 ## Four traps to avoid
 
@@ -137,3 +249,5 @@ Checksums such as CRC are excellent for detecting accidental transmission corrup
 [10] https://doi.org/10.6028/NIST.FIPS.202
 [11] Charles H. Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani, “Strengths and Weaknesses of Quantum Computing,” arXiv:quant-ph/9701001. [arxiv.org/abs/quant-ph/9701001](https://arxiv.org/abs/quant-ph/9701001) — black-box quantum lower bound used for the search-model discussion.
 [12] Christof Zalka, “Grover's quantum searching algorithm is optimal,” arXiv:quant-ph/9711070. [arxiv.org/abs/quant-ph/9711070](https://arxiv.org/abs/quant-ph/9711070) — matching optimality bound for the queries.
+[14] https://www.rfc-editor.org/rfc/rfc6151
+[15] https://shattered.io
