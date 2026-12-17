@@ -42,9 +42,10 @@ You do not need to memorize every name. Keep the jobs separate: **establish a se
 1. [Two different jobs: secrecy and authenticity](#two-different-jobs)
 2. [Where key exchange fits](#where-key-exchange-fits)
 3. [What Shor attacks](#what-shor-attacks)
-4. [Hashes, MACs and signatures](#hashes-macs-and-signatures)
-5. [Optional: the key-exchange picture](#optional-the-key-exchange-picture)
-6. [What this means for our projects](#what-this-means-for-our-projects)
+4. [Shor versus Grover: inputs, method and mitigation](#shor-versus-grover-two-different-attacks)
+5. [Hashes, MACs and signatures](#hashes-macs-and-signatures)
+6. [Optional: the key-exchange picture](#optional-the-key-exchange-picture)
+7. [What this means for our projects](#what-this-means-for-our-projects)
 
 ## Two different jobs
 
@@ -98,6 +99,68 @@ The quantum computers needed for these attacks are not implied by every announce
 **Grover is different:** it speeds up generic trial-and-error search. Very roughly, a search requiring N classical trials can require about the square root of N quantum queries in the idealized model. That is why secret sizes still matter. It does not mean all cryptography is broken or all practical attack times follow this simple formula.
 
 **Post-quantum is the response:** choose algorithms designed to resist known quantum attacks, while preserving the jobs the application needs. See [the next lesson](pq-two-signatures.md).
+
+## Shor versus Grover: two different attacks
+
+**Shor exploits a mathematical structure. Grover speeds up searching guesses.** Neither is a post-quantum defense.
+
+### Shor: work backwards from a public key
+
+- **Input:** for the elliptic-curve case, an exposed public key and the curve parameters.
+- **Method:** solve the mathematical problem connecting that public key to its private key.
+- **Result:** recover a private key, then use it for the ordinary cryptographic operations.
+- **Key-exchange consequence:** calculate the shared secret and potentially decrypt recorded traffic.
+- **Signature consequence:** forge messages or authorized transactions. No connection handshake is necessary.
+
+**Example:** a published Bitcoin verification key can be a target. If Shor recovers its private key, the attacker can create signatures satisfying that key's checks. Whether that permits a spend depends on the coin's complete spending conditions.
+
+### Grover: search with a way to check the answer
+
+Think of a combination lock:
+
+- The possible combinations are candidate secrets.
+- The lock provides a test: does this candidate work?
+- Ordinary search tries candidates individually.
+- Grover uses a quantum version of the test to make passing candidates more likely to appear when measured.
+
+**A public key is optional. A usable checking rule is essential.** With no evidence distinguishing the target secret, Grover cannot identify which random secret belongs to you.
+
+Possible checking rules include:
+
+- **Known public key:** derive a public key from each candidate private key or seed and compare it with the target. For elliptic-curve private keys, Shor is the much stronger attack.
+- **Known hash:** hash each candidate and compare with the target digest. This finds a matching input, not necessarily the original if multiple inputs match.
+- **Encrypted data with known content:** check whether a candidate key reproduces the observed encryption. Enough evidence is needed to rule out accidental matches.
+- **An authentication tag:** a cryptographic tamper-check attached to encrypted data can help test candidate keys. One short tag may admit many candidates; additional data can be necessary.
+
+### What happens inside Grover?
+
+1. **Prepare a superposition:** a quantum state representing possible candidates. This does not let the attacker read all answers at once.
+2. **Mark passing candidates:** a checking circuit changes their quantum **phase**, a property governing how contributions combine.
+3. **Amplify them through interference:** quantum contributions reinforce some outcomes and cancel others, increasing the chance of measuring a passing candidate.
+4. **Repeat, measure, then check:** the measured candidate is tested normally.
+
+The checking circuit is called an **oracle**. It is a calculation, not a magical source of the answer. It must support quantum operations: an ordinary website accepting one password attempt at a time is not automatically a Grover oracle. Offline attacks, where the attacker possesses the checking data, are the natural example.
+
+### How much faster—and what do we do about it?
+
+For N equally likely candidates with one passing answer:
+
+- Ordinary generic search: work proportional to N.
+- Grover: about the square root of N oracle queries.
+- A query includes the checking computation; it is not one cheap CPU instruction.
+- Multiple matching candidates change the search cost and what finding one actually proves.
+
+For uniformly random secrets, the rough single-target query estimates are:
+
+- **128 bits:** about 2^64 quantum queries.
+- **256 bits:** about 2^128 quantum queries.
+- **512 bits:** about 2^256 quantum queries.
+
+These are idealized search costs, not practical quantum runtimes. Increasing from 128 to 256 bits of real random entropy provides a large generic-search margin. Expanding a short seed into a longer byte string does not create entropy. See [paper backup length](pq-two-signatures.md#does-my-paper-backup-need-to-get-longer).
+
+Larger quantum computers do not automatically change the square-root law. In a simple parallel search split among P processors, time scales approximately as the square root of N/P: four times as many processors roughly halves time, assuming comparable checking circuits. Error correction and circuit cost also matter. This is not a prediction that every bigger quantum computer demands a longer key.
+
+**Remember the different mitigations:** sufficient random entropy helps against Grover's generic guessing; replacing vulnerable ECC or RSA with suitable PQ algorithms addresses Shor. Hash collision attacks have different bounds—do not apply the seed-search numbers to every use of a hash.
 
 ## Hashes, MACs and signatures
 
