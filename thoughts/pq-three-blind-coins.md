@@ -33,7 +33,7 @@ The blinding is multiplicative: B=rY; the mint returns C'=aB; the wallet multipl
 
 In that snapshot the field named `secret` contains a public key, and spending requires authorization by the corresponding private key. Reading the field name as “all the secret bearer material” would be wrong.[6] Replacing only the mint signature with a PQ scheme would leave that classical authorization layer to migrate too.
 
-**Plain-language follow-ups:** [Cashu's cryptography without the algebra](pq-cashu-primer.md) and [the live post-quantum Cashu proposal](pq-blind-signature-options.md).
+**Plain-language follow-ups:** [Cashu cryptography from zero](pq-cashu-cryptography.md) and [the live post-quantum Cashu drafts](pq-blind-cashu.md).
 
 ## Why a hash commitment is not enough
 

@@ -23,7 +23,7 @@ Seven beginner lessons plus companions on hashes and signature lifting, twenty d
 
 **Archive survey: [What the BitDevs Berlin archive actually records about hash attacks](pq-berlin-hash-survey.html)** — all 87 agendas, what improved, and why none of it threatens Bitcoin mining.
 
-**Cashu track: [Cashu's cryptography: a visual primer](pq-cashu-primer.html)** — what a coin is, why blinding works, and the notation translated. Followed by **[Blind post-quantum signatures without calculus](pq-blind-signature-options.html)** and **[Where blind PQC fits inside Cashu](pq-blind-pqc-in-cashu.html)**.
+**Cashu track:** lessons 5–7 below: the notation decoder, the blind post-quantum signature families, and the two live Cashu drafts (NUT-501 hybrid issuance, NUT-504 SHRINCS spend fallback).
 
 **Companion: [Inside a cryptographic hash function](pq-hash-functions.html)** — SHA-256 and SHA-3 internals, security properties, quantum attacks and common traps. Read alongside lesson one.
 
