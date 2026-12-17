@@ -1,3 +1,127 @@
+# Hash-attack worked examples — publication report
+
+Status: reviewed, checks passing, pushed to `origin/main` without force, and
+verified live on GitHub Pages.
+
+## What changed
+
+`thoughts/pq-hash-functions.md` now has **“Worked examples: what reduced-round
+attacks actually achieve”** as an `###` subsection inside **How structural
+attacks work**, before *Which hashes resist these attacks?*. It is written for
+the same beginner audience as the rest of the series.
+
+The section lists each surveyed result with hash and step count, collision /
+semi-free-start / preimage type, fixed-IV versus free starting value,
+demonstrated versus theoretical status, reported cost, and the advance that made
+it work:
+
+- RIPEMD-160 36/80, fixed-IV collision, theoretical 2^64.5 (2023/277).
+- RIPEMD-160 40/80, fixed-IV collision, concrete pair in 16 h / 115 threads
+  (2023/285).
+- SHA-256 39/64, semi-free-start collision, concrete pair in ~3 h / 120 threads
+  (2023/285).
+- SHA-256 31/64, fixed-IV collision, 1.2 h / 64 threads, memory 2^19.8, using a
+  sparse signed differential characteristic and memory-efficient
+  meet-in-the-middle matching (ASIACRYPT 2024).
+- RIPEMD-160 41/80 and 42/80 semi-free-start practical, and 44/80 first valid
+  semi-free-start at 2^76.9, via differential clustering and message
+  modification (ASIACRYPT 2025).
+- RIPEMD-160 42/80 fixed-IV collision, three concrete pairs, theoretical
+  2^47.4, via a continuous differential-characteristic structure and parallel
+  SAT search (2026/1744).
+
+It states plainly that **more steps is not more bits**: the survey's
+RIPEMD-160 semi-free-start line moves from 43-step 2^62.3 to 44-step 2^76.9,
+about 14.6 bits for one step. It notes that small bit gains at the same step
+count are often memory/complexity tweaks, such as the 31-step SHA-256 memory drop
+from 2^48 to 2^19.8. The companion [Berlin archive survey](thoughts/pq-berlin-hash-survey.md)
+is linked as relative Markdown, including its “a couple more bits” anchor.
+
+Bitcoin implications are separated by role:
+
+- **Proof of work:** needs preimage and second-preimage hardness of full-round
+  double-SHA-256, not collision resistance; none of these results speeds mining.
+- **Addresses:** `RIPEMD-160(SHA-256(public key))` makes RIPEMD-160 collision
+  resistance the theoretical-relevance case, but records reach 42/80 fixed-IV
+  practically and 44/80 only as a semi-free-start theory; full 80 steps remain
+  far off.
+- **Commitments and Merkle trees:** collision resistance and construction
+  discipline matter; no full-round SHA-256 collision exists.
+- **Not full-round:** the 31-step authors explicitly state SHA-256 is not
+  threatened.
+
+The section also records that the surveyed archive contains **no hardware-only
+record, no concrete quantum shortcut, and no AI-discovered hash attack**. The AI
+claim is explicitly scoped as absence of evidence in this survey, not proof that
+AI cannot help.
+
+## Concurrent integration and a repaired source list
+
+Concurrent `origin/main` commit `a01d126` had already added a top-level
+“Real attack records” section. It was consolidated into the new subsection
+instead of duplicated. All useful facts were preserved: the 31-step second-block
+construction, RIPEMD-160's dual-branch context, semi-free-start explanation,
+hash-based-signature caveat and absence of AI/hardware/quantum results. The
+unsupported “560 cores” detail in that concurrent draft was dropped; the
+survey records three concrete pairs but no core count. The generic-vs-structural,
+Grover and four-traps sections were compared before and after and are unchanged.
+
+`a01d126` had also overwritten sources `[11]` and `[12]` with unrelated BIP39 and
+arXiv links, while the Grover section still cited BBBV and Zalka. This report's
+commit restores those two citations and adds `[17]` for ePrint 2023/277. This is
+a repair of a concurrent regression, not a change to the Grover prose.
+
+## Figure
+
+One figure was added only because it clarifies step count versus bit cost:
+`thoughts/assets/pq-steps-bits.svg`, a 2× PNG, and the committed deterministic
+generator `site/make_pq_steps_bits_figure.py`. It shows 43 steps at 2^62.3 and
+44 steps at 2^76.9, annotated “+1 step = +14.6 bits”, with the caveat that these
+are reduced-step estimates, not wall-clock time. SVG is 2,281 bytes; PNG is
+89,537 bytes, well under 1 MiB. The index diagram count went from sixteen to
+seventeen.
+
+## Checks
+
+```text
+python3 site/build.py            built 34 pages
+python3 site/check_assets.py     checked 34 pages: 0 defect(s)
+python3 site/check_index_coverage.py  checked 30 posts: 0 unlisted
+python3 site/test_model_naming.py     Ran 2 tests: OK
+git diff --check                 no output
+```
+
+The figure was rasterised with `rsvg-convert` to a 1440×720 PNG, and the live
+SVG/PNG were fetched successfully. Headless Chrome rendered the built page at
+1280×900 and 390×844.
+
+## Integration and live publication
+
+- Content commit: `695834e9439b045779fac9691f885b8977a81569`.
+- Feature branch pushed as `origin/pr/hash-cryptanalysis-examples`.
+- Re-fetched `origin/main`; `a01d126` was already an ancestor, so the merge was
+  a no-op. Checks were rerun after the merge.
+- `origin/main` fast-forwarded `a01d126..695834e` without force.
+- Live URL: <https://felixfelix-bot.github.io/fips-paid-exit-thoughts/pq-hash-functions.html>
+- The new section appeared after about 65 seconds, inside the 180-second bound.
+  Live HTML SHA-256:
+  `f155299d264d1f693b72706b5185505da8d37d24bd13c3ba2f8bdd21f6a1d51c`.
+- `assets/pq-steps-bits.svg` and `assets/pq-steps-bits.png` returned HTTP 200.
+  `pq-berlin-hash-survey.html` returned HTTP 200.
+
+## Honest gaps
+
+- `docs/research/` is absent from `main`. Its survey data is on
+  `origin/pr/berlin-hash-survey`; facts here come from the published sibling
+  article plus that branch's `docs/research` files. No new research was done.
+- The 43-step 2^62.3 and 44-step 2^76.9 figures are from the survey page. The
+  2025 abstract itself states no numeric time/memory; the article does not
+  invent one.
+- The 2026/1744 42-step result and the 2025 42-step semi-free-start result are
+  different attack models and are labelled as such; they are not one series.
+- The live-page hash is a snapshot at verification time; GitHub Pages may serve
+  byte-different HTML from the same commit.
+
 # Grover limits and structural hash cryptanalysis — publication report
 
 Status: reviewed, integrated with concurrent `origin/main` work, pushed to
