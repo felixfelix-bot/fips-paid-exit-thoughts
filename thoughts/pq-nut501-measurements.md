@@ -143,6 +143,17 @@ The scalar backend was validated on the host first: the fork's own `tests/test_c
 
 One-time costs: keygen from seed **5.42 s**, `sk_new` **5.42 s**, `pk_new` (expand the 46,591-byte key into the 321 KB map) **1.82 s**.
 
+### The device proof is byte-identical to the host proof
+
+Timings on a shared board are noisy, so the correctness check was made stronger than a verify flag. With a fixed 16-byte prove seed the proof bytes are deterministic; a second run on the board produced, and an x86-64 run of the same scalar backend produced, the same FNV-1a hash of the proof:
+
+| k | proof B | prove (this run) | verify | verify_ok | fnv1a device | fnv1a x86-64 |
+|---|---|---|---|---|---|---|
+| 1 | 9,109 | 123.79 s | 80.68 s | 1 | `a58a1b4aba5eba96` | `a58a1b4aba5eba96` |
+| 2 | 15,522 | 270.87 s | 134.72 s | 1 | `35d1663ef8bdcb1b` | `35d1663ef8bdcb1b` |
+
+So the scalar FAEST backend returns the same proof bytes on Xtensa and on x86-64, and the verifier accepts them on device. Note the run-to-run spread in prove at k=1: 95.84 s and 123.79 s on two builds/flashes of the same code — single samples, not medians.
+
 **How to read this.** At k=1 the wallet is looking at ~96 s to prove a single note and the verifier at ~80 s to check it, on a 160 MHz MCU with everything in software. Relative to the same code on an x86-64 laptop (release + asserts at `-O3`: 9.8 ms prove, 7.7 ms verify at k=1, with three replicates at 9.4–12.3 ms prove), the ESP32-S3 scalar path is **~9,800× slower** on prove (`95.84 s ÷ 9.8 ms`). That is the cost of removing every SIMD instruction from AES, carry-less multiply and Keccak simultaneously — it is an upper bound on this class of hardware, not a floor.
 
 The two halves behave completely differently. Even when it *is* there, UOV signing is 60 ms and issuance verification 63 ms — the UOV half is cheap on device. The VOLE-in-the-Head half is 1,600× more expensive than UOV. **For a wallet on a microcontroller, the proof is the entire cost.**
