@@ -111,7 +111,7 @@ not a benchmark.
 
 ## ESP32-S3: UOV half measured
 
-Board: ESP32-S3 (QFN56, rev v0.2), 8 MB octal PSRAM, 16 MB flash, 240 MHz, ESP-IDF 5.4.1, on `/dev/ttyACM1`. Built with `pqov`'s `ref` implementation cross-compiled `-O2 -mlongcalls` (`ref` avoids the AVX2/NEON paths). Measured on-device:
+Board: ESP32-S3 (QFN56, rev v0.2), 8 MB octal PSRAM, 16 MB flash, **160 MHz** (the probe's `sdkconfig` sets `CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160`; `cpu_start: cpu freq: 160000000 Hz` in the boot log), ESP-IDF 5.4.1, on `/dev/ttyACM1`. Built with `pqov`'s `ref` implementation cross-compiled `-O2 -mlongcalls` (`ref` avoids the AVX2/NEON paths). Measured on-device:
 
 | operation | time |
 |---|---|
@@ -139,10 +139,11 @@ The scalar backend was validated on the host first: the fork's own `tests/test_c
 |---|---|---|---|---|---|---|---|
 | 1 | 9,109 | 223 µs | 59.98 ms | 62.62 ms | **95.84 s** | **79.93 s** | true |
 | 2 | 15,522 | 382 µs | 119.43 ms | 125.21 ms | **187.41 s** | **131.10 s** | true |
+| 4 | 28,348 | 717 µs | 238.38 ms | 250.38 ms | **307.13 s** | **236.01 s** | true |
 
 One-time costs: keygen from seed **5.42 s**, `sk_new` **5.42 s**, `pk_new` (expand the 46,591-byte key into the 321 KB map) **1.82 s**.
 
-**How to read this.** At k=1 the wallet is looking at ~96 s to prove a single note and the verifier at ~80 s to check it, on a 240 MHz MCU with everything in software. Relative to the same code on an x86-64 laptop (release + asserts: 15.1 ms prove, 9.8 ms verify), the ESP32-S3 scalar path is **~6,300× slower** on prove. That is the cost of removing every SIMD instruction from AES, carry-less multiply and Keccak simultaneously — it is an upper bound on this class of hardware, not a floor.
+**How to read this.** At k=1 the wallet is looking at ~96 s to prove a single note and the verifier at ~80 s to check it, on a 160 MHz MCU with everything in software. Relative to the same code on an x86-64 laptop (release + asserts at `-O3`: 9.8 ms prove, 7.7 ms verify at k=1, with three replicates at 9.4–12.3 ms prove), the ESP32-S3 scalar path is **~9,800× slower** on prove (`95.84 s ÷ 9.8 ms`). That is the cost of removing every SIMD instruction from AES, carry-less multiply and Keccak simultaneously — it is an upper bound on this class of hardware, not a floor.
 
 The two halves behave completely differently. Even when it *is* there, UOV signing is 60 ms and issuance verification 63 ms — the UOV half is cheap on device. The VOLE-in-the-Head half is 1,600× more expensive than UOV. **For a wallet on a microcontroller, the proof is the entire cost.**
 
