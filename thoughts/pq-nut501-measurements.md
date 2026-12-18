@@ -28,7 +28,7 @@ Plus one-time key work: expanding the 32-byte seed into the 46,591-byte compress
 
 ## Desktop: proof sizes and timings
 
-Host: Intel Core i5-8350U (2018, 4 cores / 8 threads), Ubuntu 24.04, GCC 14.2, `-O1`, single-threaded, AVX2 Keccak backend disabled (see the build caveat below).
+Host: Intel Core i5-8350U (2018, 4 cores / 8 threads), Ubuntu 24.04, GCC 14.2, `-O1`, single-threaded, AVX2 Keccak backend disabled. (The `-O1` build was used because the optimized default crashed; the cause is explained under the build caveat below, and an optimized build is measured there too.)
 
 | notes `k` | proof bytes | prove (ms) | verify (ms) | sign (µs) | verify-issuance (µs) |
 |---|---|---|---|---|---|
@@ -90,19 +90,24 @@ false promise and the null pointer (`rsi = 0`) reaches
 The fork's own `tests/test_cashu` fails this way too, so anyone trying to
 reproduce the NUT-501 test vectors in an optimised build hits it. The practical
 workaround is `-Dbuildtype=release -Db_ndebug=false`: optimised code with the
-assertions left in. Measured that way on the same i5-8350U:
+assertions left in. Measured that way on the same i5-8350U, from the committed
+JSON (`results/desktop-x86_64-i5-8350u-release-asserts.json`):
 
 | notes `k` | proof bytes | prove (ms) | verify (ms) | sign (µs) | verify-issuance (µs) |
 |---|---|---|---|---|---|
-| 1 | 9,109 | 15.1 | 9.8 | 71 | 30 |
-| 2 | 15,522 | 19.3 | 16.4 | 174 | 85 |
-| 4 | 28,348 | 30.8 | 25.8 | 220 | 121 |
-| 8 | 54,000 | 57.2 | 45.5 | 337 | 216 |
-| 16 | 105,304 | 114.1 | 92.4 | 666 | 429 |
+| 1 | 9,109 | 9.8 | 7.7 | 44 | 24 |
+| 2 | 15,522 | 16.4 | 12.9 | 105 | 54 |
+| 4 | 28,348 | 31.7 | 24.8 | 197 | 117 |
+| 8 | 54,000 | 53.0 | 43.8 | 358 | 205 |
+| 16 | 105,304 | 114.3 | 85.4 | 693 | 407 |
 
-Raw data: `results/desktop-x86_64-i5-8350u-release-asserts.json`. The `-O1`
-table above and this one agree, which is the point — the numbers are stable
-across two independent optimised builds once the false assumption is removed.
+Three further runs of the same build (raw in
+`results/2026-12-18-desktop-release-asserts-run{1,2,3}.json`) gave prove
+9.4–12.3 ms and verify 7.5–8.6 ms at k=1: the spread between runs on this
+eight-year-old laptop is roughly 20–30 %. So the optimised `-O1` table above and
+this `-O3`-with-asserts table are the same measurement within noise — both land
+at ~10 ms prove / ~8–10 ms verify per note. Read these as an order of magnitude,
+not a benchmark.
 
 ## ESP32-S3: the UOV half runs, the proof path does not (yet)
 
