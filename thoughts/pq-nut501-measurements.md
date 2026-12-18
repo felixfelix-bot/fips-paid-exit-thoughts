@@ -1,0 +1,113 @@
+---
+title: "8. Measuring NUT-501: proof sizes, desktop timings, and the ESP32-S3"
+description: "What the Cashu NUT-501 reference code actually costs: measured proof lengths and timings on a laptop, the real UOV timings on an ESP32-S3, and where it fails to build."
+status: "Measurements · reference implementation, not audited, numbers from one host and one board"
+date: 2026-12-18
+---
+
+# Measuring NUT-501: proof sizes, desktop timings, and the ESP32-S3
+
+This is the measurement companion to [lesson 7](pq-blind-cashu.md). Lesson 7 said what NUT-501 *is*; this page reports what the reference implementation at `a1denvalu3/vole-mole` branch `cashu-nut-501` (`b2671e7`) actually *costs* when run.
+
+All numbers come from the committed harness at
+[`felixfelix-bot/cashu-pq-esp32`](https://github.com/felixfelix-bot/cashu-pq-esp32); the raw JSON is in its `results/` folder. One desktop host, one board, one build. Treat them as an order of magnitude, not a benchmark suite.
+
+**Nothing here is a security claim.** The code is an unaudited draft, NUT-501 is not merged, and no parameter was changed to make a number fit.
+
+## What was measured
+
+The harness is `harness/bench_cashu_pq.c`. It calls only the plain C ABI (`cashu_c.h`), so the same file compiles for a laptop and can be cross-compiled. Per batch size `k` in {1, 2, 4, 8, 16}:
+
+- **`blind`** — wallet-side commitment `B_pq` from the secret `x` and blinding value `r_pq`.
+- **`sign`** — mint-side, deterministic UOV preimage `C_pq_` (119 bytes).
+- **`verify_issuance`** — wallet-side check that `C_pq_` is a valid signature.
+- **`prove`** — wallet-side VOLE-in-the-Head proof generation for `k` notes at once.
+- **`verify`** — verifier-side proof check.
+
+Plus one-time key work: expanding the 32-byte seed into the 46,591-byte compressed public key, and expanding keys into the heap handles the API expects.
+
+## Desktop: proof sizes and timings
+
+Host: Intel Core i5-8350U (2018, 4 cores / 8 threads), Ubuntu 24.04, GCC 14.2, `-O1`, single-threaded, AVX2 Keccak backend disabled (see the build caveat below).
+
+| notes `k` | proof bytes | prove (ms) | verify (ms) | sign (µs) | verify-issuance (µs) |
+|---|---|---|---|---|---|
+| 1 | 9,109 | 13.1 | 10.0 | 44 | 27 |
+| 2 | 15,522 | 20.9 | 15.6 | 88 | 49 |
+| 4 | 28,348 | 35.9 | 27.0 | 156 | 90 |
+| 8 | 54,000 | 69.3 | 49.9 | 290 | 178 |
+| 16 | 105,304 | 131.1 | 94.8 | 555 | 364 |
+
+One-time costs: `pk_from_seed` 2.2 ms, `sk_new` 2.0 ms, `pk_new` 0.5 ms.
+
+Two things to read off this table:
+
+1. **The proof lengths match the spec exactly.** `2,696 + 6,413·k` bytes: 9,109 for one note, 15,522 for two, 105,304 for sixteen. That is the cost you pay in a token, on the wire, and in QR code area.
+2. **Proving is the wallet's problem, verification the mint's.** Verifying one note is ~10 ms on this CPU; proving it is ~13 ms. Both grow linearly in `k`, and batching 16 notes costs about 10× one note rather than 16× — the shared VOLE tree.
+
+That is *not* the only way to run it: a CPU with the AVX2 Keccak path enabled, or the original `-O3` build, should be faster. But on this machine the optimized build crashes, so `-O1` is the number I can stand behind.
+
+## The build caveat you should know before trusting anyone's benchmark
+
+The upstream default build (`-march=native`, AVX2 Keccak assembly) **compiles but segfaults inside `cashu::prove`** on this host, with the crash inside `KeccakP1600_AVX2_AddBytes`, called from the FAEST VOLE check (`kos_vole_check_both` ← `voleith_vole_gen`). The upstream `examples/cashu.cpp` built against the same library crashes at the identical frame, so it is not the harness or its calling convention.
+
+I tried the obvious things:
+
+- disabling the AVX2 Keccak backend and using the plain-64-bit one — still segfaults, at `-O3` and `-O2`;
+- `-O1` — runs correctly (those are the numbers above);
+- `-O0` debug — runs, ~40× slower (kept in `results/2026-12-17-desktop-debug-o0.json` as a sanity check);
+- clang 18 — fails earlier, on `std::expected` against this host's libstdc++ 14.
+
+So the crash is an optimization-sensitive bug in the prover path, not in the parameter choices. It would be worth reporting upstream with the stack trace. Anyone benchmarking `cashu-nut-501` on x86-64 should check whether they are on `-O3` and whether their numbers survived a correctness check.
+
+## ESP32-S3: the UOV half runs, the proof path does not (yet)
+
+The honest headline: **the post-quantum *proof* path has no ESP32 port.** FAEST's implementation layer (`faest-arch-opt`) only has two backends, `avx2/` and `aarch64/`, guarded by `#error "unsupported architecture"` — about 1,300 lines of SIMD intrinsics. There is no scalar fallback. Writing one is a real porting job.
+
+What *does* run on the board is the other half: the UOV signature scheme (`pqov` has a portable `ref` implementation) plus the Keccak-p[800, 12] permutation that NUT-501 uses for the commitment and the signing target. That covers mint-side blind signing and wallet-side issuance verification — the operations a mint or a wallet performs per note.
+
+Board: ESP32-S3 (QFN56, rev v0.2), 8 MB octal PSRAM, 16 MB flash, 240 MHz, ESP-IDF 5.4.1, on `/dev/ttyACM1`. Built with `pqov`'s `ref` implementation cross-compiled `-O2 -mlongcalls` (`ref` avoids the AVX2/NEON paths). Measured on-device:
+
+| operation | time |
+|---|---|
+| `generate_keypair_pkc` (keygen, once) | **3.58 s** |
+| `expand_pk` (load 46,591-byte compressed key into the expanded map) | **283 ms** |
+| `ov_derive_preimage` (mint-side blind sign) | **59.7 ms** |
+| `ov_publicmap_ct` (issuance verification) | **62.3 ms** |
+
+Correctness was checked on-device: `verify_matches_target: true` — the public-map evaluation at the derived preimage equals the target.
+
+### Two hardware facts that matter more than the timings
+
+**1. Internal RAM is not enough.** Default ESP32-S3 (no PSRAM) had ~390 KB free heap at boot. The pieces need:
+
+- compressed public key: 46,591 bytes
+- secret key `sk_t`: **278,087 bytes**
+- expanded public key: **321,300 bytes**
+
+The allocation failed outright (`alloc_ok: 0`). With `CONFIG_SPIRAM=y` (8 MB octal PSRAM) heap becomes ~8.6 MB and everything fits; the expanded key alone occupies ~3.7% of it. **PSRAM is mandatory** for any NUT-501 work on this chip.
+
+**2. Keygen takes 3.58 s — longer than the 300 ms interrupt watchdog.** Out of the box the board reset with `TG0WDT_SYS_RST` in the middle of `generate_keypair_pkc`. The probe disables the interrupt watchdog (or keygen must move off the critical path / be chunked). This is a real design constraint for a device that also runs a WiFi stack and HTTP server.
+
+What this means in practice for the two sides of Cashu:
+
+- **Mint side** (verify 62 ms, sign 60 ms per note): a single ESP32-S3 as a mint is conceivable throughput-wise if requests are serialised, but the 321 KB expanded key plus `sk` eats PSRAM, and the keygen watchdog issue needs handling.
+- **Wallet side** (verify issuance 62 ms; *prove* is not measurable yet): the proof path is the missing piece, and it is the bigger part of the wallet's cost.
+
+## What is still missing
+
+- **A scalar FAEST backend for Xtensa** — required before `prove`/`verify` can be timed on the S3. Until then, any "ESP32 NUT-501" claim should say clearly which half it measured.
+- **Reproduction on a second board** — one ESP32-S3, one run; timings are medians/best-of-3 in the JSON, not distributions.
+- **The AVX2 desktop numbers** — blocked by the `-O3` crash on this host; a working build on newer silicon should be faster than the table above.
+
+## Where to look
+
+- Repo: <https://github.com/felixfelix-bot/cashu-pq-esp32>
+  - `harness/bench_cashu_pq.c` — the C-ABI harness
+  - `esp32/probe_uov.c`, `esp32/build_pqov_xt.sh`, `esp32/capture_probe.py` — the on-device UOV probe
+  - `results/` — raw JSON from the desktop and the board
+- Draft spec: <https://github.com/cashubtc/nuts/pull/501>
+- Reference code: <https://github.com/a1denvalu3/vole-mole/tree/cashu-nut-501>
+- Rust mint and wallet draft: <https://github.com/cashubtc/cdk/pull/3150>
+
+**Exercise:** take the desktop table and compute how long a 16-note token takes to prove on your phone, assuming your phone is 3× slower than this laptop, then compare with the 105 KB proof size against a 50-byte QR code payload. Does the result change what you would build — a mint, a wallet, or a verifier?

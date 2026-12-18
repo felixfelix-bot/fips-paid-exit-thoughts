@@ -34,6 +34,7 @@ Seven beginner lessons plus companions on hashes and signature lifting, twenty d
 5. [Cashu cryptography from zero: decoding the notation](pq-cashu-cryptography.html) — groups, scalars, generators, blinding, pairings and field names in reading order.
 6. [Blind post-quantum signatures: no subtraction trick](pq-blind-signatures.html) — the commit/sign/prove pattern, concurrency, QROM caveats and four published families.
 7. [How blind PQ fits in Cashu: two live drafts](pq-blind-cashu.html) — NUT-501 hybrid issuance versus NUT-504 SHRINCS fallback, code status and what to build.
+8. [Measuring NUT-501: proof sizes, desktop timings, and the ESP32-S3](pq-nut501-measurements.html) — what the reference code costs on a laptop and a board, and where it fails to build.
 
 ## The notes
 
