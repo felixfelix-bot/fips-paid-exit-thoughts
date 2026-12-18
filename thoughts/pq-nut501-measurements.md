@@ -1,6 +1,6 @@
 ---
 title: "8. Measuring NUT-501: proof sizes, desktop timings, and the ESP32-S3"
-description: "What the Cashu NUT-501 reference code actually costs: measured proof lengths and timings on a laptop, the real UOV timings on an ESP32-S3, and where it fails to build."
+description: "What the Cashu NUT-501 reference code actually costs: measured proof lengths and timings on a laptop, and the full VOLE-in-the-Head prove/verify path measured on an ESP32-S3."
 status: "Measurements · reference implementation, not audited, numbers from one host and one board"
 date: 2026-12-18
 ---
@@ -109,11 +109,7 @@ this `-O3`-with-asserts table are the same measurement within noise — both lan
 at ~10 ms prove / ~8–10 ms verify per note. Read these as an order of magnitude,
 not a benchmark.
 
-## ESP32-S3: the UOV half runs, the proof path does not (yet)
-
-The honest headline: **the post-quantum *proof* path has no ESP32 port.** FAEST's implementation layer (`faest-arch-opt`) only has two backends, `avx2/` and `aarch64/`, guarded by `#error "unsupported architecture"` — about 1,300 lines of SIMD intrinsics. There is no scalar fallback. Writing one is a real porting job.
-
-What *does* run on the board is the other half: the UOV signature scheme (`pqov` has a portable `ref` implementation) plus the Keccak-p[800, 12] permutation that NUT-501 uses for the commitment and the signing target. That covers mint-side blind signing and wallet-side issuance verification — the operations a mint or a wallet performs per note.
+## ESP32-S3: UOV half measured
 
 Board: ESP32-S3 (QFN56, rev v0.2), 8 MB octal PSRAM, 16 MB flash, 240 MHz, ESP-IDF 5.4.1, on `/dev/ttyACM1`. Built with `pqov`'s `ref` implementation cross-compiled `-O2 -mlongcalls` (`ref` avoids the AVX2/NEON paths). Measured on-device:
 
@@ -125,6 +121,30 @@ Board: ESP32-S3 (QFN56, rev v0.2), 8 MB octal PSRAM, 16 MB flash, 240 MHz, ESP-I
 | `ov_publicmap_ct` (issuance verification) | **62.3 ms** |
 
 Correctness was checked on-device: `verify_matches_target: true` — the public-map evaluation at the derived preimage equals the target.
+
+## ESP32-S3: the VOLE-in-the-Head proof path, finally measured
+
+This is the number that did not exist anywhere before: the **full** post-quantum path — UOV blind signature **plus** the FAEST/PoMFRIT VOLE-in-the-Head proof — running on a microcontroller, with a proof the verifier accepts.
+
+Getting there needed a **scalar FAEST backend**, because `faest-arch-opt` ships only `avx2/` and `aarch64/` SIMD backends behind `#error "unsupported architecture"`. So I wrote one (about 1,000 lines across `block`, `gfsmall`, `transpose`, `transpose_secpar`, `polynomials`, `aes`, `constants`): software AES with a computed S-box and MixColumns, carry-less multiply emulated bitwise (no CLMUL on Xtensa), Eklundh bit transposes with explicit byte copies. Four gotchas, each of which stopped a build:
+
+- **Assert the asserts on.** `FAEST_ASSERT(x)` is `assert(x)` with asserts on and `[[assume(x)]]` under `NDEBUG`; build with `-Db_ndebug=false` or the optimizer produces a null pointer, exactly as on x86-64 above.
+- **`randomness_os.c` had no embedded branch** — it ended in `#error "Unsupported OS!"`. Added an ESP32 branch calling `esp_fill_random`.
+- **xkcp's plain-64bits Keccak needs `-O2`, not `-O3`.** At `-O3` the assembler says `cannot find suitable trampoline` even with `-mlongcalls`.
+- **`-mtext-section-literals`**, or the linker rejects the huge Keccak function with `lz32r: literal target out of range`.
+
+The scalar backend was validated on the host first: the fork's own `tests/test_cashu` passes (121.8 s) and a standalone check verifies proofs at k=1, 2 and 4. Then cross-compiled and run on the board:
+
+| k | proof B | blind | sign (mint) | verify issuance | **prove (wallet)** | **verify (mint/any)** | verified |
+|---|---|---|---|---|---|---|---|
+| 1 | 9,109 | 223 µs | 59.98 ms | 62.62 ms | **95.84 s** | **79.93 s** | true |
+| 2 | 15,522 | 382 µs | 119.43 ms | 125.21 ms | **187.41 s** | **131.10 s** | true |
+
+One-time costs: keygen from seed **5.42 s**, `sk_new` **5.42 s**, `pk_new` (expand the 46,591-byte key into the 321 KB map) **1.82 s**.
+
+**How to read this.** At k=1 the wallet is looking at ~96 s to prove a single note and the verifier at ~80 s to check it, on a 240 MHz MCU with everything in software. Relative to the same code on an x86-64 laptop (release + asserts: 15.1 ms prove, 9.8 ms verify), the ESP32-S3 scalar path is **~6,300× slower** on prove. That is the cost of removing every SIMD instruction from AES, carry-less multiply and Keccak simultaneously — it is an upper bound on this class of hardware, not a floor.
+
+The two halves behave completely differently. Even when it *is* there, UOV signing is 60 ms and issuance verification 63 ms — the UOV half is cheap on device. The VOLE-in-the-Head half is 1,600× more expensive than UOV. **For a wallet on a microcontroller, the proof is the entire cost.**
 
 ### Two hardware facts that matter more than the timings
 
@@ -145,16 +165,21 @@ What this means in practice for the two sides of Cashu:
 
 ## What is still missing
 
-- **A scalar FAEST backend for Xtensa** — required before `prove`/`verify` can be timed on the S3. Until then, any "ESP32 NUT-501" claim should say clearly which half it measured.
-- **Reproduction on a second board** — one ESP32-S3, one run; timings are medians/best-of-3 in the JSON, not distributions.
+- **Reproduction on a second board, and repetitions** — one ESP32-S3, one run per k. A k=1 prove+verify cycle is ~3 minutes, so distributions are expensive to collect.
+- **An Xtensa-optimised (SIMD or asm) FAEST backend** — the scalar port is a correctness milestone and an upper bound, not a speed target. There is no ESP32-S3 vector unit for these primitives; the realistic win is hand-written asm for Keccak, AES rounds and clmul, or an external AES peripheral if one exists.
 - **The AVX2 desktop numbers** — blocked by the `-O3` crash on this host; a working build on newer silicon should be faster than the table above.
 
 ## Where to look
 
 - Repo: <https://github.com/felixfelix-bot/cashu-pq-esp32>
   - `harness/bench_cashu_pq.c` — the C-ABI harness
+  - `harness/check_cached.c` — deterministic desktop control (fnv1a proof hash)
   - `esp32/probe_uov.c`, `esp32/build_pqov_xt.sh`, `esp32/capture_probe.py` — the on-device UOV probe
+  - `esp32/voleith/` — the ESP-IDF project for the full VOLE-in-the-Head path
+  - `esp32/xtensa-cross.ini`, `esp32/build_xtensa_libs.sh` — the Xtensa cross-build
+  - `docs/findings-2026-12-18-esp32s3-voleith.md` — the device numbers
   - `results/` — raw JSON from the desktop and the board
+- Scalar FAEST backend: `subprojects/faest-arch-opt/scalar/` in <https://github.com/a1denvalu3/vole-mole/tree/cashu-nut-501>
 - Draft spec: <https://github.com/cashubtc/nuts/pull/501>
 - Reference code: <https://github.com/a1denvalu3/vole-mole/tree/cashu-nut-501>
 - Rust mint and wallet draft: <https://github.com/cashubtc/cdk/pull/3150>
