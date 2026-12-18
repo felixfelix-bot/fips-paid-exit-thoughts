@@ -45,7 +45,7 @@ Two things to read off this table:
 1. **The proof lengths match the spec exactly.** `2,696 + 6,413·k` bytes: 9,109 for one note, 15,522 for two, 105,304 for sixteen. That is the cost you pay in a token, on the wire, and in QR code area.
 2. **Proving is the wallet's problem, verification the mint's.** Verifying one note is ~10 ms on this CPU; proving it is ~13 ms. Both grow linearly in `k`, and batching 16 notes costs about 10× one note rather than 16× — the shared VOLE tree.
 
-That is *not* the only way to run it: a CPU with the AVX2 Keccak path enabled, or the original `-O3` build, should be faster. But on this machine the optimized build crashes, so `-O1` is the number I can stand behind.
+That is *not* the only way to run it: a CPU with the AVX2 Keccak path enabled, or the original `-O3` build, should be faster. But on this machine the optimized build crashes, so `-O1` is the number I could stand behind — until the cause was found (next section) and an optimised build working.
 
 ## The build caveat you should know before trusting anyone's benchmark
 
@@ -59,6 +59,50 @@ I tried the obvious things:
 - clang 18 — fails earlier, on `std::expected` against this host's libstdc++ 14.
 
 So the crash is an optimization-sensitive bug in the prover path, not in the parameter choices. It would be worth reporting upstream with the stack trace. Anyone benchmarking `cashu-nut-501` on x86-64 should check whether they are on `-O3` and whether their numbers survived a correctness check.
+
+### The cause, isolated: `[[assume]]` on a debug assertion under `NDEBUG`
+
+Further bisecting found the mechanism, and it is not the AVX2 backend at all.
+`subprojects/faest-arch-opt/util.hpp` defines the assertion macro two ways:
+
+```c
+#ifndef NDEBUG
+#define FAEST_ASSERT(x) assert(x)
+#else
+#define FAEST_ASSERT(x) [[assume(x)]]
+#endif
+```
+
+With `NDEBUG` (every release build) each `FAEST_ASSERT` becomes a `[[assume]]`
+— a promise to the compiler that the condition is true. At `kos_vole_check_both`
+one of those conditions does not hold at the call site, so gcc-14 optimises on a
+false promise and the null pointer (`rsi = 0`) reaches
+`KeccakP1600_AVX2_AddBytes`. A build matrix confirms it:
+
+| build | `NDEBUG` | assertion is | result |
+|---|---|---|---|
+| debug (`-O0`) | no | `assert()` | `test_cashu` passes (53 s) |
+| debugoptimized (`-O2 -g`) | no | `assert()` | `test_cashu` passes (1.6 s) |
+| plain `-O2` | yes | `[[assume]]` | segfault |
+| release `-O3` | yes | `[[assume]]` | segfault |
+| release `-O3`, `-Db_ndebug=false` | no | `assert()` | `test_cashu` 3/3 passes (2 s) |
+
+The fork's own `tests/test_cashu` fails this way too, so anyone trying to
+reproduce the NUT-501 test vectors in an optimised build hits it. The practical
+workaround is `-Dbuildtype=release -Db_ndebug=false`: optimised code with the
+assertions left in. Measured that way on the same i5-8350U:
+
+| notes `k` | proof bytes | prove (ms) | verify (ms) | sign (µs) | verify-issuance (µs) |
+|---|---|---|---|---|---|
+| 1 | 9,109 | 15.1 | 9.8 | 71 | 30 |
+| 2 | 15,522 | 19.3 | 16.4 | 174 | 85 |
+| 4 | 28,348 | 30.8 | 25.8 | 220 | 121 |
+| 8 | 54,000 | 57.2 | 45.5 | 337 | 216 |
+| 16 | 105,304 | 114.1 | 92.4 | 666 | 429 |
+
+Raw data: `results/desktop-x86_64-i5-8350u-release-asserts.json`. The `-O1`
+table above and this one agree, which is the point — the numbers are stable
+across two independent optimised builds once the false assumption is removed.
 
 ## ESP32-S3: the UOV half runs, the proof path does not (yet)
 
