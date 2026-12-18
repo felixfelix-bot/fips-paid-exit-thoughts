@@ -191,7 +191,7 @@ What this means in practice for the two sides of Cashu:
   - `esp32/xtensa-cross.ini`, `esp32/build_xtensa_libs.sh` — the Xtensa cross-build
   - `docs/findings-2026-12-18-esp32s3-voleith.md` — the device numbers
   - `results/` — raw JSON from the desktop and the board
-- Scalar FAEST backend: `subprojects/faest-arch-opt/scalar/` in <https://github.com/a1denvalu3/vole-mole/tree/cashu-nut-501>
+- Scalar FAEST backend (third arch, Xtensa/ESP32-S3): branch `pr/scalar-xtensa-backend` in <https://github.com/felixfelix-bot/faest-arch-opt> (`scalar/` directory, commit `db418c9`)
 - Draft spec: <https://github.com/cashubtc/nuts/pull/501>
 - Reference code: <https://github.com/a1denvalu3/vole-mole/tree/cashu-nut-501>
 - Rust mint and wallet draft: <https://github.com/cashubtc/cdk/pull/3150>
